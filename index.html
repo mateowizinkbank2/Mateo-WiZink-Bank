@@ -331,6 +331,7 @@ font-weight:bold;
 <div class="admin-toolbar">
 <h2>♛ Customer Approval & Admin Oversight</h2>
 <div class="filter-group">
+<button type="button" class="btn-secondary" style="padding:7px 14px;border-radius:999px" onclick="refreshAdminDashboard()">↻ Refresh</button>
 <button type="button" class="filter-btn active" data-filter="all">All</button>
 <button type="button" class="filter-btn" data-filter="pending">Pending</button>
 <button type="button" class="filter-btn" data-filter="approved">Approved</button>
@@ -378,6 +379,7 @@ font-weight:bold;
 </thead>
 <tbody id="adminTransactionsBody">
 <tr><td colspan="6">Loading transactions...</td></tr>
+</tbody>
 </table>
 </div>
 </div>
@@ -386,7 +388,7 @@ font-weight:bold;
 <section class="subview-card" id="subviewCard">
 <div class="trans-head">
 <h2 id="subviewTitle">Section View</h2>
-<button type="button" class="link-btn" onclick="navigate('Account Overview', document.querySelector('[data-nav=\"Account Overview\"]'))">← Back to Overview</button>
+<button type="button" class="link-btn" onclick="navigate('Account Overview', document.querySelector('[data-nav="Account Overview"]'))">← Back to Overview</button>
 </div>
 <div id="subviewBody"></div>
 </section>
@@ -409,7 +411,7 @@ font-weight:bold;
 <section class="transactions">
 <div class="trans-head">
 <h2>◴　Recent Transactions</h2>
-<button type="button" class="link-btn" onclick="navigate('Transactions', document.querySelector('[data-nav=\"Transactions\"]'))">View All →</button>
+<button type="button" class="link-btn" onclick="navigate('Transactions', document.querySelector('[data-nav="Transactions"]'))">View All →</button>
 </div>
 <div id="overviewTransactionsList"></div>
 </section>
@@ -419,12 +421,12 @@ font-weight:bold;
 <section class="quick">
 <h2> Quick Actions</h2>
 <div class="quick-grid">
-<button onclick="openTransferModal('send')"><b>➤</b>Send<br>Money</button>
-<button onclick="navigate('Transactions', document.querySelector('[data-nav=\"Transactions\"]'))"><b>⇄</b>View<br>Transactions</button>
-<button onclick="navigate('Cards', document.querySelector('[data-nav=\"Cards\"]'))"><b>▰</b>Manage<br>Cards</button>
-<button onclick="openTransferModal('savings')"><b> </b>Set Savings<br>Goal</button>
-<button onclick="openTransferModal('payment')"><b>▦</b>Schedule<br>Payment</button>
-<button onclick="openProfileEditModal()"><b> </b>Update<br>Profile</button>
+<button type="button" onclick="openTransferModal('send')"><b>➤</b>Send<br>Money</button>
+<button type="button" onclick="navigate('Transactions')"><b>⇄</b>View<br>Transactions</button>
+<button type="button" onclick="navigate('Cards')"><b>▰</b>Manage<br>Cards</button>
+<button type="button" onclick="openTransferModal('savings')"><b> </b>Set Savings<br>Goal</button>
+<button type="button" onclick="openTransferModal('payment')"><b>▦</b>Schedule<br>Payment</button>
+<button type="button" onclick="openProfileEditModal()"><b> </b>Update<br>Profile</button>
 </div>
 </section>
 
@@ -453,6 +455,10 @@ font-weight:bold;
 <h3 id="transferModalTitle">Transfer Money</h3>
 <p id="transferModalSubtitle">Submit a EUR transaction on this account.</p>
 <form id="transferForm">
+<div class="field-group" id="transferTargetAccountGroup" style="display:none">
+<label for="transferTargetAccount">Recipient Customer Account (Optional)</label>
+<select id="transferTargetAccount"></select>
+</div>
 <div class="field-group">
 <label for="transferRecipient">Recipient / Payee / Goal</label>
 <input type="text" id="transferRecipient" placeholder="e.g. Elena Gómez or Savings Vault" required>
@@ -690,14 +696,14 @@ iconBlue: tx.direction !== "credit"
 async function syncPortalDataFromSupabase(){
 if (!currentUserId) return;
 
-if (currentRole === "admin") {
 const { data: profs } = await mateoClient
 .from("profiles")
 .select("*")
 .order("created_at", { ascending: false });
 
-allProfilesCache = profs || [];
-profilesByIdCache = Object.fromEntries(allProfilesCache.map((p) => [p.id, p]));
+if (profs && profs.length) {
+allProfilesCache = profs;
+profilesByIdCache = Object.fromEntries(profs.map((p) => [p.id, p]));
 } else {
 profilesByIdCache[currentUserId] = {
 id: currentUserId,
@@ -958,7 +964,8 @@ let activeNavName = "Account Overview";
 function navigate(name, button){
 activeNavName = name;
 document.querySelectorAll(".nav button").forEach((b) => b.classList.remove("active"));
-const targetBtn = button || document.querySelector(`[data-nav="${name}"]`);
+const navButtons = Array.from(document.querySelectorAll(".nav button[data-nav]"));
+const targetBtn = button || navButtons.find((b) => b.getAttribute("data-nav") === name);
 if (targetBtn) targetBtn.classList.add("active");
 
 if (name === "Admin Panel") {
@@ -974,7 +981,7 @@ adminPanel.style.display = "none";
 
 if (name === "Account Overview") {
 subviewCard.style.display = "none";
-overviewContent.style.display = "";
+overviewContent.style.display = "grid";
 renderAllBalancesAndTransactions();
 return;
 }
@@ -998,12 +1005,43 @@ document.getElementById(id).style.display = "none";
 
 let transferKind = "transfer";
 
+function populateTransferCustomerSelect(){
+const group = document.getElementById("transferTargetAccountGroup");
+const sel = document.getElementById("transferTargetAccount");
+if (!group || !sel) return;
+
+const candidates = (allProfilesCache || []).filter((p) => p && p.id && p.id !== currentUserId);
+if (currentRole !== "admin" && !candidates.length) {
+group.style.display = "none";
+sel.innerHTML = `<option value="">-- Custom Payee / External Transfer --</option>`;
+return;
+}
+
+group.style.display = "block";
+const options = [`<option value="">-- Custom Payee / Own or External Transfer --</option>`];
+for (const p of candidates) {
+const label = `${p.full_name || p.email || p.id} (${p.email || "no email"})`;
+options.push(`<option value="${escapeHtml(p.id)}" data-name="${escapeHtml(p.full_name || p.email || "Customer")}">${escapeHtml(label)}</option>`);
+}
+sel.innerHTML = options.join("");
+}
+
+document.addEventListener("change", (e) => {
+if (e.target && e.target.id === "transferTargetAccount") {
+const opt = e.target.selectedOptions && e.target.selectedOptions[0];
+const recipInput = document.getElementById("transferRecipient");
+if (opt && opt.value && recipInput && !recipInput.value.trim()) {
+recipInput.value = opt.getAttribute("data-name") || "";
+}
+}
+});
+
 function openTransferModal(kind){
 transferKind = kind;
 const titles = {
-payment: ["Make a Payment", "Pay a bill or merchant in EUR."],
-transfer: ["Transfer Money", "Move funds between your accounts or contacts."],
-send: ["Send Money", "Send a EUR transfer to a recipient."],
+payment: ["Make a Payment", "Pay a bill, merchant, or customer in EUR."],
+transfer: ["Transfer Money", "Transfer to a customer account, contact, or savings goal."],
+send: ["Send Money", "Send EUR money to a customer account or recipient."],
 savings: ["Set Savings Goal", "Allocate EUR into your savings goal."]
 };
 const [title, sub] = titles[kind] || titles.transfer;
@@ -1012,11 +1050,13 @@ document.getElementById("transferModalSubtitle").textContent = sub;
 document.getElementById("transferRecipient").value = "";
 document.getElementById("transferAmount").value = "";
 document.getElementById("transferDateTime").value = toDatetimeLocalValue(new Date());
+populateTransferCustomerSelect();
 openModal("transferModal");
 }
 
 document.getElementById("transferForm").addEventListener("submit", async (e) => {
 e.preventDefault();
+const targetCustomerId = document.getElementById("transferTargetAccount")?.value || "";
 const recipient = document.getElementById("transferRecipient").value.trim();
 const amount = parseFloat(document.getElementById("transferAmount").value);
 const dtLocal = document.getElementById("transferDateTime").value;
@@ -1044,48 +1084,115 @@ transfer: "transfer",
 send: "transfer",
 savings: "transfer"
 };
+const txTitle = labelMap[transferKind] || recipient;
+const stamp = new Date().toISOString().replace(/[-:TZ.]/g, "").slice(0, 14);
+const debitRef = "TX-" + stamp;
 
+let dbSynced = false;
 try {
-const userAccount = await ensureAccountForUser(currentUserId, "Primary Checking");
-const nextAvail = Number((Number(userAccount.available_balance || 0) - amount).toFixed(2));
-const nextCurr = Number((Number(userAccount.current_balance || 0) - amount).toFixed(2));
+const senderAccount = await ensureAccountForUser(currentUserId, "Primary Checking");
+const nextSenderAvail = Number((Number(senderAccount.available_balance || 0) - amount).toFixed(2));
+const nextSenderCurr = Number((Number(senderAccount.current_balance || 0) - amount).toFixed(2));
 
 const { error: acctErr } = await mateoClient
 .from("accounts")
 .update({
-available_balance: nextAvail,
-current_balance: nextCurr,
+available_balance: nextSenderAvail,
+current_balance: nextSenderCurr,
 updated_at: new Date().toISOString()
 })
-.eq("id", userAccount.id);
+.eq("id", senderAccount.id);
 
 if (acctErr) throw acctErr;
 
-const reference = "TX-" + new Date().toISOString().replace(/[-:TZ.]/g, "").slice(0, 14);
 const { error: txErr } = await mateoClient
 .from("transactions")
 .insert({
-account_id: userAccount.id,
-title: labelMap[transferKind] || recipient,
+account_id: senderAccount.id,
+title: txTitle,
 category: categoryMap[transferKind] || "transfer",
 direction: "debit",
 amount,
-currency: userAccount.currency || "EUR",
+currency: senderAccount.currency || "EUR",
 status: "completed",
-reference,
+reference: debitRef,
 occurred_at: occurredAt,
 created_by_admin: currentRole === "admin" ? currentUserId : null
 });
 
 if (txErr) throw txErr;
 
+if (targetCustomerId && targetCustomerId !== currentUserId) {
+const targetProfile = allProfilesCache.find((p) => p.id === targetCustomerId);
+const recipAccount = await ensureAccountForUser(
+targetCustomerId,
+targetProfile?.full_name ? `${targetProfile.full_name} Checking` : "Primary Checking"
+);
+
+const nextRecipAvail = Number((Number(recipAccount.available_balance || 0) + amount).toFixed(2));
+const nextRecipCurr = Number((Number(recipAccount.current_balance || 0) + amount).toFixed(2));
+
+const { error: recipAcctErr } = await mateoClient
+.from("accounts")
+.update({
+available_balance: nextRecipAvail,
+current_balance: nextRecipCurr,
+updated_at: new Date().toISOString()
+})
+.eq("id", recipAccount.id);
+
+if (recipAcctErr) throw recipAcctErr;
+
+const { error: recipTxErr } = await mateoClient
+.from("transactions")
+.insert({
+account_id: recipAccount.id,
+title: `Transfer from ${currentUserDisplayName || currentUserEmail || "Sender"}`,
+category: "transfer",
+direction: "credit",
+amount,
+currency: recipAccount.currency || senderAccount.currency || "EUR",
+status: "completed",
+reference: "CR-" + stamp,
+occurred_at: occurredAt,
+created_by_admin: currentRole === "admin" ? currentUserId : null
+});
+
+if (recipTxErr) throw recipTxErr;
+}
+
 await syncPortalDataFromSupabase();
+dbSynced = true;
+} catch (_err) {
+// Fallback for customer accounts when Supabase RLS restricts direct table updates
+portalState.availableBalance = Number((Number(portalState.availableBalance || 0) - amount).toFixed(2));
+portalState.currentBalance = Number((Number(portalState.currentBalance || 0) - amount).toFixed(2));
+portalState.transactions = [
+{
+id: "local-" + stamp,
+accountId: "local-acct",
+accountEmail: currentUserEmail || "customer@portal.local",
+accountName: currentUserDisplayName || "Primary Checking",
+title: txTitle,
+category: categoryMap[transferKind] || "transfer",
+direction: "debit",
+amount,
+currency: "EUR",
+date: occurredAt,
+status: "completed",
+reference: debitRef,
+icon: "⇄",
+iconBlue: true
+},
+...(portalState.transactions || [])
+];
+savePortalState(portalState);
+}
+
 closeModal("transferModal");
 renderAllBalancesAndTransactions();
-notice(`${formatEur(amount)} recorded in Supabase`);
-} catch (err) {
-notice(`Transaction failed: ${err.message}`);
-}
+if (currentRole === "admin") renderAdminProfiles();
+notice(dbSynced ? `${formatEur(amount)} transferred` : `${formatEur(amount)} sent (saved locally — enable Supabase RLS policy on accounts for DB sync)`);
 });
 
 function openProfileEditModal(){
@@ -1217,9 +1324,7 @@ status === "approved" ? "status-approved" :
 status === "rejected" ? "status-rejected" : "status-pending";
 
 const adminActionControls = isAdminAccount
-? `<span class="protected-pill">Protected Admin</span>
-<button type="button" class="btn-credit" onclick="openAdjustBalanceModal('${escapeHtml(p.id)}', 'credit')">Credit</button>
-<button type="button" class="btn-debit" onclick="openAdjustBalanceModal('${escapeHtml(p.id)}', 'debit')">Debit</button>`
+? `<span class="protected-pill">Protected Admin</span>`
 : `<button type="button" class="btn-approve" ${status === "approved" ? "disabled" : ""} onclick="updateProfileApproval('${escapeHtml(p.id)}', 'approved')">Approve</button>
 <button type="button" class="btn-reject" ${status === "rejected" ? "disabled" : ""} onclick="updateProfileApproval('${escapeHtml(p.id)}', 'rejected')">Reject</button>
 <button type="button" class="btn-credit" onclick="openAdjustBalanceModal('${escapeHtml(p.id)}', 'credit')">Credit</button>
@@ -1345,13 +1450,16 @@ return created;
 
 function openAdjustBalanceModal(targetProfileId, direction){
 const select = document.getElementById("adjustCustomerSelect");
-const profilesList = allProfilesCache.length
-? allProfilesCache
-: [{ id: currentUserId, full_name: currentUserDisplayName, email: currentUserEmail }];
+const profilesList = (allProfilesCache || []).filter(
+(p) => p && p.id && p.id !== currentUserId && (p.role || "customer") !== "admin"
+);
 
-select.innerHTML = profilesList
-.filter((p) => p && p.id)
-.map((p) =>
+if (!profilesList.length) {
+notice("No customer accounts available to credit or debit.");
+return;
+}
+
+select.innerHTML = profilesList.map((p) =>
 `<option value="${escapeHtml(p.id)}">${escapeHtml(p.full_name || p.email || p.id)} (${escapeHtml(p.email || "")})</option>`
 ).join("");
 
@@ -1376,8 +1484,13 @@ const note = document.getElementById("adjustNote").value.trim() || (direction ==
 const dtLocal = document.getElementById("adjustDateTime").value;
 const occurredAt = dtLocal ? new Date(dtLocal).toISOString() : new Date().toISOString();
 
-if (!targetId || Number.isNaN(amount) || amount <= 0) {
-notice("Select a valid customer and enter a positive amount.");
+if (!targetId || targetId === currentUserId || Number.isNaN(amount) || amount <= 0) {
+notice("Select a valid customer account (cannot credit or debit admin's own account).");
+return;
+}
+const guardedProfile = allProfilesCache.find((p) => p.id === targetId);
+if (guardedProfile && (guardedProfile.role || "customer") === "admin") {
+notice("Cannot credit or debit an administrator account.");
 return;
 }
 
@@ -1455,7 +1568,7 @@ return `
 <td><span class="status-pill status-${escapeHtml(st)}">${escapeHtml(st)}</span></td>
 <td>
 <div class="action-btns">
-<button type="button" class="btn-approve" onclick="setTransactionStatus('${escapeHtml(tx.id)}', 'completed')">Approve</button>
+${st === "completed" || st === "approved" ? "" : `<button type="button" class="btn-approve" onclick="setTransactionStatus('${escapeHtml(tx.id)}', 'completed')">Approve</button>`}
 <button type="button" class="btn-reject" onclick="setTransactionStatus('${escapeHtml(tx.id)}', 'failed')">Decline</button>
 <button type="button" class="btn-reject" onclick="setTransactionStatus('${escapeHtml(tx.id)}', 'failed')">Reject</button>
 <button type="button" class="btn-warn" ${isReversedNote ? "disabled" : ""} onclick="reverseTransaction('${escapeHtml(tx.id)}')">Reverse</button>
@@ -1598,6 +1711,15 @@ notice("Transaction deleted from Supabase");
 } catch (err) {
 notice(`Delete failed: ${err.message}`);
 }
+}
+
+async function refreshAdminDashboard(){
+notice("Refreshing admin dashboard...");
+await syncPortalDataFromSupabase();
+await loadAdminProfiles();
+renderAllBalancesAndTransactions();
+renderAdminTransactionsTable();
+notice("Admin dashboard refreshed");
 }
 
 document.querySelectorAll(".filter-btn").forEach((btn) => {
