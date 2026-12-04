@@ -122,9 +122,71 @@ button{font:inherit;cursor:pointer}
  .disclaimer{flex-wrap:wrap;font-size:11px}
  .time{margin-left:0}
 }
+#loginScreen {
+  min-height:100vh;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+  background:linear-gradient(135deg,#06143d,#0755db);
+}
+.login-card {
+  width:100%;
+  max-width:420px;
+  background:white;
+  padding:35px;
+  border-radius:22px;
+  box-shadow:0 15px 45px #0003;
+}
+.login-card h1 {color:#06143d;text-align:center}
+.login-card p {color:#72809d;text-align:center}
+.login-card input {
+  width:100%;
+  padding:15px;
+  margin:10px 0;
+  border:1px solid #d9e1f4;
+  border-radius:10px;
+  font-size:16px;
+}
+.login-card button {
+  width:100%;
+  padding:15px;
+  border:0;
+  border-radius:10px;
+  background:#0755db;
+  color:white;
+  font-weight:bold;
+}
+#loginError {color:#c62828;font-size:14px}
 </style>
 </head>
 <body>
+<div id="loginScreen">
+  <div class="login-card">
+    <h1>Mateo WiZink Bank</h1>
+    <p>Sign in to your account</p>
+
+    <form id="loginForm">
+      <input
+        type="email"
+        id="loginEmail"
+        placeholder="Email address"
+        required
+      >
+
+      <input
+        type="password"
+        id="loginPassword"
+        placeholder="Password"
+        required
+      >
+
+      <button type="submit">Sign In</button>
+      <p id="loginError"></p>
+  </form>
+</div>
+</div>
+
 <div class="app">
 <aside class="sidebar">
  <div class="brand"><div class="logo">M</div>Mateo WiZink<br>Bank</div>
@@ -217,6 +279,68 @@ document.getElementById('search').addEventListener('input',e=>{
   row.style.display=row.textContent.toLowerCase().includes(term)?'flex':'none';
  });
 });
+// MATEO WIZINK BANK - SUPABASE AUTHENTICATION
+
+const MATEO_SUPABASE_URL = "https://mlgltwcnoarvksvnkfbv.supabase.co";
+
+const MATEO_SUPABASE_KEY = "sb_publishable_JmYieqHG4UxcHW_QW6ffHQ__XS0brLe";
+
+const mateoClient = window.supabase.createClient(
+  MATEO_SUPABASE_URL,
+  MATEO_SUPABASE_KEY
+);
+
+const loginScreen = document.getElementById("loginScreen");
+const dashboard = document.querySelector(".app");
+const loginForm = document.getElementById("loginForm");
+const loginError = document.getElementById("loginError");
+
+dashboard.style.display = "none";
+
+async function checkLogin() {
+  const { data: { session } } = await mateoClient.auth.getSession();
+
+  if (session) {
+    loginScreen.style.display = "none";
+    dashboard.style.display = "";
+  } else {
+    dashboard.style.display = "none";
+    loginScreen.style.display = "flex";
+  }
+}
+
+loginForm.addEventListener("submit", async function(e) {
+  e.preventDefault();
+
+  loginError.textContent = "Signing in...";
+
+  const email = document.getElementById("loginEmail").value;
+  const password = document.getElementById("loginPassword").value;
+
+  const { error } = await mateoClient.auth.signInWithPassword({
+    email,
+    password
+  });
+
+  if (error) {
+    loginError.textContent = error.message;
+  } else {
+    loginError.textContent = "";
+    await checkLogin();
+  }
+});
+
+mateoClient.auth.onAuthStateChange((_event, session) => {
+  if (session) {
+    loginScreen.style.display = "none";
+    dashboard.style.display = "";
+  } else {
+    dashboard.style.display = "none";
+    loginScreen.style.display = "flex";
+  }
+});
+
+checkLogin();  
 </script>
 </body>
 </html>
