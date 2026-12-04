@@ -122,7 +122,8 @@ button{font:inherit;cursor:pointer}
  .disclaimer{flex-wrap:wrap;font-size:11px}
  .time{margin-left:0}
 }
-#loginScreen {
+#loginScreen,
+#pendingScreen {
   min-height:100vh;
   display:none;
   align-items:center;
@@ -138,8 +139,29 @@ button{font:inherit;cursor:pointer}
   border-radius:22px;
   box-shadow:0 15px 45px #0003;
 }
-.login-card h1 {color:#06143d;text-align:center}
+.login-card h1 {color:#06143d;text-align:center;margin-bottom:8px}
 .login-card p {color:#72809d;text-align:center}
+.auth-tabs {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8px;
+  background:#f1f4ff;
+  padding:5px;
+  border-radius:12px;
+  margin:16px 0 18px;
+}
+.auth-tabs button {
+  padding:10px;
+  border:0;
+  border-radius:9px;
+  background:transparent;
+  color:#06143d;
+  font-weight:bold;
+}
+.auth-tabs button.active {
+  background:#0755db;
+  color:white;
+}
 .login-card input {
   width:100%;
   padding:15px;
@@ -148,25 +170,63 @@ button{font:inherit;cursor:pointer}
   border-radius:10px;
   font-size:16px;
 }
-.login-card button {
+.login-card button.submit-btn {
   width:100%;
   padding:15px;
+  margin-top:6px;
   border:0;
   border-radius:10px;
   background:#0755db;
   color:white;
   font-weight:bold;
 }
-#loginError {color:#c62828;font-size:14px}
+#loginError {color:#c62828;font-size:14px;min-height:20px}
+#loginNotice {color:#07843d;font-size:14px;min-height:20px}
+.pending-badge {
+  display:inline-block;
+  background:#fff4d6;
+  color:#8a5a00;
+  font-weight:bold;
+  font-size:13px;
+  padding:6px 14px;
+  border-radius:20px;
+  margin:8px auto 12px;
+}
+.pending-actions {
+  display:grid;
+  gap:10px;
+  margin-top:18px;
+}
+.pending-actions .secondary-btn {
+  width:100%;
+  padding:13px;
+  border:1px solid #d9e1f4;
+  border-radius:10px;
+  background:#f8faff;
+  color:#06143d;
+  font-weight:bold;
+}
 </style>
 </head>
 <body>
 <div id="loginScreen">
   <div class="login-card">
     <h1>Mateo WiZink Bank</h1>
-    <p>Sign in to your account</p>
+    <p id="authSubtitle">Sign in to your account</p>
+
+    <div class="auth-tabs" role="tablist">
+      <button type="button" id="tabSignIn" class="active">Sign In</button>
+      <button type="button" id="tabRegister">Create Account</button>
+    </div>
 
     <form id="loginForm">
+      <input
+        type="text"
+        id="registerName"
+        placeholder="Full name"
+        style="display:none"
+      >
+
       <input
         type="email"
         id="loginEmail"
@@ -177,14 +237,27 @@ button{font:inherit;cursor:pointer}
       <input
         type="password"
         id="loginPassword"
-        placeholder="Password"
+        placeholder="Password (min. 6 characters)"
         required
       >
 
-      <button type="submit">Sign In</button>
+      <button type="submit" id="authSubmitBtn" class="submit-btn">Sign In</button>
       <p id="loginError"></p>
-  </form>
+      <p id="loginNotice"></p>
+    </form>
+  </div>
 </div>
+
+<div id="pendingScreen">
+  <div class="login-card" style="text-align:center">
+    <h1>Mateo WiZink Bank</h1>
+    <div class="pending-badge">Awaiting Admin Review</div>
+    <p id="pendingMessage">Your account has been registered and is currently awaiting admin approval before portal access is enabled.</p>
+    <div class="pending-actions">
+      <button type="button" id="refreshApprovalBtn" class="submit-btn">Check Approval Status</button>
+      <button type="button" id="pendingLogoutBtn" class="secondary-btn">Sign Out</button>
+    </div>
+  </div>
 </div>
 
 <div class="app">
@@ -200,7 +273,7 @@ button{font:inherit;cursor:pointer}
   <button onclick="navigate('Support',this)"><span class="ico">☏</span>Support</button>
  </nav>
  <div class="security"><div class="shield">🛡</div><strong>Your security<br>is our priority</strong><p>Bank with confidence.</p><a href="#" onclick="notice('Security information')">Learn more →</a></div>
- <div class="logout"><button onclick="notice('Demo sign-out action')" style="background:none;border:0;color:white">⇥　Log Out</button></div>
+ <div class="logout"><button onclick="signOutUser()" style="background:none;border:0;color:white">⇥　Log Out</button></div>
 </aside>
 <main class="main">
  <header class="topbar">
@@ -279,7 +352,8 @@ document.getElementById('search').addEventListener('input',e=>{
   row.style.display=row.textContent.toLowerCase().includes(term)?'flex':'none';
  });
 });
-// MATEO WIZINK BANK - SUPABASE AUTHENTICATION
+
+// MATEO WIZINK BANK - SUPABASE AUTHENTICATION & REGISTRATION
 
 const MATEO_SUPABASE_URL = "https://mlgltwcnoarvksvnkfbv.supabase.co";
 
@@ -291,36 +365,147 @@ const mateoClient = window.supabase.createClient(
 );
 
 const loginScreen = document.getElementById("loginScreen");
+const pendingScreen = document.getElementById("pendingScreen");
+const pendingMessage = document.getElementById("pendingMessage");
 const dashboard = document.querySelector(".app");
 const loginForm = document.getElementById("loginForm");
+const registerNameInput = document.getElementById("registerName");
+const loginEmailInput = document.getElementById("loginEmail");
+const loginPasswordInput = document.getElementById("loginPassword");
 const loginError = document.getElementById("loginError");
+const loginNotice = document.getElementById("loginNotice");
+const tabSignIn = document.getElementById("tabSignIn");
+const tabRegister = document.getElementById("tabRegister");
+const authSubtitle = document.getElementById("authSubtitle");
+const authSubmitBtn = document.getElementById("authSubmitBtn");
+const refreshApprovalBtn = document.getElementById("refreshApprovalBtn");
+const pendingLogoutBtn = document.getElementById("pendingLogoutBtn");
+
+let authMode = "signin";
 
 dashboard.style.display = "none";
+pendingScreen.style.display = "none";
+loginScreen.style.display = "none";
+
+function setAuthMode(mode) {
+  authMode = mode;
+  const isRegister = mode === "register";
+  tabSignIn.classList.toggle("active", !isRegister);
+  tabRegister.classList.toggle("active", isRegister);
+  registerNameInput.style.display = isRegister ? "block" : "none";
+  registerNameInput.required = isRegister;
+  authSubtitle.textContent = isRegister
+    ? "Create a customer account (awaiting admin review)"
+    : "Sign in to your account";
+  authSubmitBtn.textContent = isRegister ? "Create Account" : "Sign In";
+  loginError.textContent = "";
+  loginNotice.textContent = "";
+}
+
+tabSignIn.addEventListener("click", () => setAuthMode("signin"));
+tabRegister.addEventListener("click", () => setAuthMode("register"));
+
+function showScreen(screenName, userEmail) {
+  loginScreen.style.display = screenName === "login" ? "flex" : "none";
+  pendingScreen.style.display = screenName === "pending" ? "flex" : "none";
+  dashboard.style.display = screenName === "app" ? "" : "none";
+
+  if (screenName === "pending") {
+    pendingMessage.textContent = userEmail
+      ? `${userEmail} is registered and awaiting admin review before portal access is enabled.`
+      : "Your account is registered and awaiting admin review before portal access is enabled.";
+  }
+}
+
+async function resolveUserAccess(session) {
+  if (!session || !session.user) {
+    showScreen("login");
+    return;
+  }
+
+  const { data: profile, error } = await mateoClient
+    .from("profiles")
+    .select("role, approval_status, full_name")
+    .eq("id", session.user.id)
+    .maybeSingle();
+
+  if (error || !profile) {
+    showScreen("pending", session.user.email);
+    return;
+  }
+
+  const isApprovedCustomer = profile.approval_status === "approved";
+  const isAdmin = profile.role === "admin";
+
+  if (isApprovedCustomer || isAdmin) {
+    showScreen("app");
+  } else {
+    showScreen("pending", session.user.email);
+  }
+}
 
 async function checkLogin() {
   const { data: { session } } = await mateoClient.auth.getSession();
+  await resolveUserAccess(session);
+}
 
-  if (session) {
-    loginScreen.style.display = "none";
-    dashboard.style.display = "";
-  } else {
-    dashboard.style.display = "none";
-    loginScreen.style.display = "flex";
-  }
+async function signOutUser() {
+  await mateoClient.auth.signOut();
+  setAuthMode("signin");
+  showScreen("login");
 }
 
 loginForm.addEventListener("submit", async function(e) {
   e.preventDefault();
+  loginError.textContent = "";
+  loginNotice.textContent = "";
 
+  const email = loginEmailInput.value.trim();
+  const password = loginPasswordInput.value;
+  const fullName = registerNameInput.value.trim();
+
+  if (authMode === "register") {
+    authSubmitBtn.disabled = true;
+    loginNotice.textContent = "Creating account...";
+
+    const { data, error } = await mateoClient.auth.signUp({
+      email,
+      password,
+      options: {
+        data: {
+          full_name: fullName
+        }
+      }
+    });
+
+    authSubmitBtn.disabled = false;
+
+    if (error) {
+      loginNotice.textContent = "";
+      loginError.textContent = error.message;
+      return;
+    }
+
+    loginNotice.textContent = "Account created. Awaiting admin review.";
+    loginForm.reset();
+
+    if (data && data.session) {
+      await resolveUserAccess(data.session);
+    } else {
+      showScreen("pending", email);
+    }
+    return;
+  }
+
+  authSubmitBtn.disabled = true;
   loginError.textContent = "Signing in...";
-
-  const email = document.getElementById("loginEmail").value;
-  const password = document.getElementById("loginPassword").value;
 
   const { error } = await mateoClient.auth.signInWithPassword({
     email,
     password
   });
+
+  authSubmitBtn.disabled = false;
 
   if (error) {
     loginError.textContent = error.message;
@@ -330,17 +515,19 @@ loginForm.addEventListener("submit", async function(e) {
   }
 });
 
-mateoClient.auth.onAuthStateChange((_event, session) => {
-  if (session) {
-    loginScreen.style.display = "none";
-    dashboard.style.display = "";
-  } else {
-    dashboard.style.display = "none";
-    loginScreen.style.display = "flex";
-  }
+refreshApprovalBtn.addEventListener("click", async () => {
+  refreshApprovalBtn.disabled = true;
+  await checkLogin();
+  refreshApprovalBtn.disabled = false;
 });
 
-checkLogin();  
+pendingLogoutBtn.addEventListener("click", signOutUser);
+
+mateoClient.auth.onAuthStateChange((_event, session) => {
+  resolveUserAccess(session);
+});
+
+checkLogin();
 </script>
 </body>
 </html>
