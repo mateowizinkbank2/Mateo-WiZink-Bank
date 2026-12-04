@@ -35,6 +35,7 @@ button{font:inherit;cursor:pointer}
 .search input{border:0;outline:0;width:100%;font-size:14px}
 .user{display:flex;align-items:center;gap:12px;font-size:14px;font-weight:600}
 .avatar{width:41px;height:41px;background:#0755d8;color:white;border-radius:50%;display:grid;place-items:center;font-weight:bold;font-size:17px}
+.role-badge{background:#e3edff;color:#0755db;font-size:11px;font-weight:700;padding:4px 9px;border-radius:999px;text-transform:uppercase}
 .notification{font-size:25px;position:relative;margin-right:18px}
 .notification span{position:absolute;top:-7px;right:-8px;background:#e31b42;color:white;font-size:11px;border-radius:50%;padding:4px 6px}
 .welcome{height:193px;border-radius:19px;background:linear-gradient(90deg,rgba(4,20,65,.97),rgba(4,39,104,.45)),url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1800&q=85') center 48%/cover;color:white;padding:38px 50px;margin-bottom:17px;overflow:hidden}
@@ -57,14 +58,14 @@ button{font:inherit;cursor:pointer}
 .actions{display:flex;gap:14px;margin-top:19px;position:relative;z-index:2}
 .pill{padding:12px 24px;border-radius:30px;border:1px solid white;background:white;color:#091c4c;font-weight:bold}
 .pill.outline{background:transparent;color:white}
-.quick,.transactions{background:white;border:1px solid #e0e6f4;border-radius:19px;padding:17px 20px;box-shadow:0 3px 12px #142c5c0a}
-.quick h2,.transactions h2{font-size:22px;margin:0 0 14px}
+.quick,.transactions,.admin-panel{background:white;border:1px solid #e0e6f4;border-radius:19px;padding:17px 20px;box-shadow:0 3px 12px #142c5c0a}
+.quick h2,.transactions h2,.admin-panel h2{font-size:22px;margin:0 0 14px}
 .quick-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .quick-grid button{height:96px;border:1px solid #dfe6f7;border-radius:16px;background:#f4f6ff;color:#091a47;font-weight:bold;font-size:13px}
 .quick-grid button:hover{background:#e1eaff}
 .quick-grid b{display:block;font-size:27px;color:#0755d8;margin-bottom:5px}
 .transactions{margin-top:17px;min-height:215px}
-.trans-head{display:flex;align-items:center;justify-content:space-between}
+.trans-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .trans-head a{color:#0755ce;font-weight:bold;text-decoration:none}
 .transaction{display:flex;align-items:center;border-bottom:1px solid #e7ebf5;padding:9px 2px;gap:15px}
 .trans-icon{width:43px;height:43px;border-radius:50%;display:grid;place-items:center;background:#e8f6ed;color:#07843d;font-size:23px}
@@ -83,6 +84,23 @@ button{font:inherit;cursor:pointer}
 .disclaimer b{font-size:19px;color:#0755d8}
 .time{margin-left:auto;white-space:nowrap}
 .toast{position:fixed;bottom:25px;right:25px;background:#071943;color:white;padding:14px 20px;border-radius:12px;display:none;z-index:10;box-shadow:0 5px 25px #0003}
+.admin-panel{margin-top:17px;display:none}
+.admin-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.filter-group{display:flex;gap:8px;flex-wrap:wrap}
+.filter-btn{border:1px solid #d9e1f4;background:#f8faff;color:#06143d;padding:7px 14px;border-radius:999px;font-size:13px;font-weight:700}
+.filter-btn.active{background:#0755db;color:white;border-color:#0755db}
+.admin-table-wrap{overflow-x:auto}
+.admin-table{width:100%;border-collapse:collapse;font-size:14px}
+.admin-table th,.admin-table td{text-align:left;padding:11px 10px;border-bottom:1px solid #e7ebf5;vertical-align:middle}
+.admin-table th{color:#687895;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+.status-pill{display:inline-block;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700;text-transform:capitalize}
+.status-pending{background:#fff4d6;color:#8a5a00}
+.status-approved{background:#e6f6ec;color:#077a38}
+.status-rejected{background:#fde8e8;color:#b91c1c}
+.action-btns{display:flex;gap:8px;flex-wrap:wrap}
+.btn-approve{border:0;background:#07843d;color:white;padding:6px 12px;border-radius:8px;font-size:12px;font-weight:700}
+.btn-reject{border:0;background:#c62828;color:white;padding:6px 12px;border-radius:8px;font-size:12px;font-weight:700}
+.btn-approve:disabled,.btn-reject:disabled{opacity:.5;cursor:not-allowed}
 @media(max-width:1000px){
  .sidebar{width:205px}
  .content{grid-template-columns:1fr}
@@ -282,6 +300,7 @@ button{font:inherit;cursor:pointer}
   <button onclick="navigate('Cards',this)"><span class="ico">▤</span>Cards</button>
   <button onclick="navigate('Settings',this)"><span class="ico">⚙</span>Settings</button>
   <button onclick="navigate('Support',this)"><span class="ico">☏</span>Support</button>
+  <button id="adminNavBtn" style="display:none" onclick="navigate('Admin Panel',this)"><span class="ico">♛</span>Admin Panel</button>
  </nav>
  <div class="security"><div class="shield">🛡</div><strong>Your security<br>is our priority</strong><p>Bank with confidence.</p><a href="#" onclick="notice('Security information')">Learn more →</a></div>
  <div class="logout"><button onclick="signOutUser()" style="background:none;border:0;color:white">⇥　Log Out</button></div>
@@ -289,15 +308,45 @@ button{font:inherit;cursor:pointer}
 <main class="main">
  <header class="topbar">
   <div class="search">⌕ <input id="search" placeholder="Search transactions, payments..."></div>
-  <div class="user"><span class="notification">♧<span>2</span></span><div class="avatar">DC</div>Demo Customer　⌄</div>
+  <div class="user"><span class="notification">♧<span>2</span></span><div class="avatar" id="userAvatar">DC</div><span id="userNameLabel">Demo Customer</span><span class="role-badge" id="userRoleBadge" style="display:none">Admin</span>　⌄</div>
  </header>
  <section class="welcome">
   <small>Good morning,</small>
-  <h1>Demo Customer 👋</h1>
-  <p>Here's your account overview.</p>
+  <h1 id="welcomeHeading">Demo Customer 👋</h1>
+  <p id="welcomeSubtext">Here's your account overview.</p>
   <div class="line"></div>
  </section>
- <section class="content">
+
+ <section class="admin-panel" id="adminPanel">
+  <div class="admin-toolbar">
+   <h2>♛ Customer Approval & Admin Oversight</h2>
+   <div class="filter-group">
+    <button type="button" class="filter-btn active" data-filter="all">All</button>
+    <button type="button" class="filter-btn" data-filter="pending">Pending</button>
+    <button type="button" class="filter-btn" data-filter="approved">Approved</button>
+    <button type="button" class="filter-btn" data-filter="rejected">Rejected</button>
+   </div>
+  </div>
+  <div class="admin-table-wrap">
+   <table class="admin-table">
+    <thead>
+     <tr>
+      <th>Name</th>
+      <th>Email</th>
+      <th>Phone</th>
+      <th>Role</th>
+      <th>Status</th>
+      <th>Actions</th>
+     </tr>
+    </thead>
+    <tbody id="adminProfilesBody">
+     <tr><td colspan="6">Loading profiles...</td></tr>
+    </tbody>
+   </table>
+  </div>
+ </section>
+
+ <section class="content" id="overviewContent">
   <div>
    <section class="balance">
     <div class="account-title"><span class="wallet">▱</span><span>Premium Checking Account <small>Premium</small></span></div>
@@ -352,11 +401,26 @@ function notice(message){
  clearTimeout(window.toastTimer);
  window.toastTimer=setTimeout(()=>box.style.display='none',2800);
 }
+
+const adminPanel = document.getElementById('adminPanel');
+const overviewContent = document.getElementById('overviewContent');
+
 function navigate(name,button){
  document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));
- button.classList.add('active');
+ if(button) button.classList.add('active');
+
+ if(name==='Admin Panel'){
+  adminPanel.style.display='block';
+  overviewContent.style.display='none';
+  loadAdminProfiles();
+  return;
+ }
+
+ adminPanel.style.display='none';
+ overviewContent.style.display='';
  if(name!=='Account Overview') notice(name+' section selected');
 }
+
 document.getElementById('search').addEventListener('input',e=>{
  const term=e.target.value.toLowerCase();
  document.querySelectorAll('.transaction').forEach(row=>{
@@ -392,12 +456,148 @@ const authSubtitle = document.getElementById("authSubtitle");
 const authSubmitBtn = document.getElementById("authSubmitBtn");
 const refreshApprovalBtn = document.getElementById("refreshApprovalBtn");
 const pendingLogoutBtn = document.getElementById("pendingLogoutBtn");
+const adminNavBtn = document.getElementById("adminNavBtn");
+const userAvatar = document.getElementById("userAvatar");
+const userNameLabel = document.getElementById("userNameLabel");
+const userRoleBadge = document.getElementById("userRoleBadge");
+const welcomeHeading = document.getElementById("welcomeHeading");
+const welcomeSubtext = document.getElementById("welcomeSubtext");
+const adminProfilesBody = document.getElementById("adminProfilesBody");
 
 let authMode = "signin";
+let currentRole = "customer";
+let activeFilter = "all";
+let allProfilesCache = [];
 
 dashboard.style.display = "none";
 pendingScreen.style.display = "none";
 loginScreen.style.display = "none";
+
+function getInitials(label) {
+  const parts = String(label || "MW").trim().split(/\s+/);
+  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+  return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+}
+
+function applyUserHeader(profile, userEmail) {
+  const displayName =
+    (profile && profile.full_name && profile.full_name.trim()) ||
+    userEmail ||
+    "Account Holder";
+  const role = (profile && profile.role) || "customer";
+  currentRole = role;
+
+  userAvatar.textContent = getInitials(displayName);
+  userNameLabel.textContent = displayName;
+  welcomeHeading.textContent = `${displayName} 👋`;
+
+  if (role === "admin") {
+    userRoleBadge.style.display = "inline-block";
+    userRoleBadge.textContent = "Admin";
+    adminNavBtn.style.display = "block";
+    welcomeSubtext.textContent = "Administrator overview — manage approvals and EUR portal activity.";
+  } else {
+    userRoleBadge.style.display = "none";
+    adminNavBtn.style.display = "none";
+    welcomeSubtext.textContent = "Here's your account overview.";
+    if (adminPanel.style.display === "block") {
+      navigate("Account Overview", document.querySelector(".nav button"));
+    }
+  }
+}
+
+function escapeHtml(value) {
+  return String(value ?? "")
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;");
+}
+
+function renderAdminProfiles() {
+  const filtered =
+    activeFilter === "all"
+      ? allProfilesCache
+      : allProfilesCache.filter((p) => (p.approval_status || "pending") === activeFilter);
+
+  if (!filtered.length) {
+    adminProfilesBody.innerHTML = `<tr><td colspan="6">No profiles found for "${escapeHtml(activeFilter)}".</td></tr>`;
+    return;
+  }
+
+  adminProfilesBody.innerHTML = filtered
+    .map((p) => {
+      const status = p.approval_status || "pending";
+      const role = p.role || "customer";
+      const badgeClass =
+        status === "approved"
+          ? "status-approved"
+          : status === "rejected"
+          ? "status-rejected"
+          : "status-pending";
+
+      return `
+        <tr>
+          <td>${escapeHtml(p.full_name || "—")}</td>
+          <td>${escapeHtml(p.email || "—")}</td>
+          <td>${escapeHtml(p.phone || "—")}</td>
+          <td>${escapeHtml(role)}</td>
+          <td><span class="status-pill ${badgeClass}">${escapeHtml(status)}</span></td>
+          <td>
+            <div class="action-btns">
+              <button type="button" class="btn-approve" ${status === "approved" ? "disabled" : ""} onclick="updateProfileApproval('${escapeHtml(p.id)}', 'approved')">Approve</button>
+              <button type="button" class="btn-reject" ${status === "rejected" ? "disabled" : ""} onclick="updateProfileApproval('${escapeHtml(p.id)}', 'rejected')">Reject</button>
+            </div>
+          </td>
+        </tr>
+      `;
+    })
+    .join("");
+}
+
+async function loadAdminProfiles() {
+  if (currentRole !== "admin") return;
+  adminProfilesBody.innerHTML = `<tr><td colspan="6">Loading profiles...</td></tr>`;
+
+  const { data, error } = await mateoClient
+    .from("profiles")
+    .select("*")
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    adminProfilesBody.innerHTML = `<tr><td colspan="6">Could not load profiles: ${escapeHtml(error.message)}</td></tr>`;
+    return;
+  }
+
+  allProfilesCache = data || [];
+  renderAdminProfiles();
+}
+
+async function updateProfileApproval(profileId, nextStatus) {
+  if (currentRole !== "admin") return;
+
+  const { error } = await mateoClient
+    .from("profiles")
+    .update({ approval_status: nextStatus })
+    .eq("id", profileId);
+
+  if (error) {
+    notice(`Approval update failed: ${error.message}`);
+    return;
+  }
+
+  notice(`Account marked as ${nextStatus}`);
+  await loadAdminProfiles();
+}
+
+document.querySelectorAll(".filter-btn").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+    btn.classList.add("active");
+    activeFilter = btn.getAttribute("data-filter") || "all";
+    renderAdminProfiles();
+  });
+});
 
 function setAuthMode(mode) {
   authMode = mode;
@@ -456,7 +656,11 @@ async function resolveUserAccess(session) {
   const isAdmin = profile.role === "admin";
 
   if (isApprovedCustomer || isAdmin) {
+    applyUserHeader(profile, session.user.email);
     showScreen("app");
+    if (isAdmin && adminPanel.style.display === "block") {
+      await loadAdminProfiles();
+    }
   } else {
     showScreen("pending", session.user.email);
   }
