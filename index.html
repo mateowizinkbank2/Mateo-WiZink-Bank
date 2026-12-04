@@ -714,6 +714,7 @@ function normalizeDbTransaction(tx, account){
  currency: tx.currency || account?.currency || "EUR",
  date: tx.occurred_at || tx.created_at || new Date().toISOString(),
  status: tx.status || "pending",
+ balanceApplied: Boolean(tx.balance_applied),
  reference: tx.reference || "",
  icon: tx.direction === "credit" ? "↓" : "⇄",
  iconBlue: tx.direction !== "credit"
@@ -1186,7 +1187,6 @@ document.getElementById("transferForm").addEventListener("submit", async (e) => 
  try {
  const senderAccount = await ensureAccountForUser(currentUserId, currentUserAccountName || "Primary Checking");
 
- // Record as 'pending' without immediately settling/completing balances
  const { error: txErr } = await mateoClient
  .from("transactions")
  .insert({
@@ -1199,6 +1199,7 @@ document.getElementById("transferForm").addEventListener("submit", async (e) => 
  amount,
  currency: senderAccount.currency || "EUR",
  status: "pending",
+ balance_applied: false,
  reference: debitRef,
  occurred_at: occurredAt,
  created_by_admin: null
@@ -1224,6 +1225,7 @@ document.getElementById("transferForm").addEventListener("submit", async (e) => 
  currency: "EUR",
  date: occurredAt,
  status: "pending",
+ balanceApplied: false,
  reference: debitRef,
  icon: "⇄",
  iconBlue: true
@@ -1612,6 +1614,7 @@ document.getElementById("adjustBalanceForm").addEventListener("submit", async (e
  amount,
  currency: updatedAcct.currency || targetAccount.currency || "EUR",
  status: "completed",
+ balance_applied: true,
  reference,
  occurred_at: occurredAt,
  created_by_admin: currentUserId
@@ -1641,6 +1644,7 @@ function renderAdminTransactionsTable(){
  const isSettled = st === "completed" || st === "approved";
  const isFinalNegative = st === "declined" || st === "rejected" || st === "reversed" || st === "failed";
  const isReversedNote = st === "reversed" || String(tx.title || "").startsWith("Reversal –");
+ const canReverse = tx.balanceApplied && isSettled && !isReversedNote;
  const receiverLabel = tx.recipientName ? `<br><small style="color:#0755db">Receiver: ${escapeHtml(tx.recipientName)}</small>` : "";
  return `
  <tr>
@@ -1651,10 +1655,10 @@ function renderAdminTransactionsTable(){
  <td><span class="status-pill status-${escapeHtml(st)}">${escapeHtml(st)}</span></td>
  <td>
  <div class="action-btns">
- <button type="button" class="btn-approve" ${isSettled ? "disabled" : ""} onclick="approveTransaction('${escapeHtml(tx.id)}')">Approve</button>
- <button type="button" class="btn-reject" ${isSettled || isFinalNegative ? "disabled" : ""} onclick="declineOrRejectTransaction('${escapeHtml(tx.id)}', 'declined')">Decline</button>
- <button type="button" class="btn-reject" ${isSettled || isFinalNegative ? "disabled" : ""} onclick="declineOrRejectTransaction('${escapeHtml(tx.id)}', 'rejected')">Reject</button>
- <button type="button" class="btn-warn" ${!isSettled || isReversedNote ? "disabled" : ""} onclick="reverseTransaction('${escapeHtml(tx.id)}')">Reverse</button>
+ <button type="button" class="btn-approve" ${isSettled || tx.balanceApplied ? "disabled" : ""} onclick="approveTransaction('${escapeHtml(tx.id)}')">Approve</button>
+ <button type="button" class="btn-reject" ${isSettled || isFinalNegative || tx.balanceApplied ? "disabled" : ""} onclick="declineOrRejectTransaction('${escapeHtml(tx.id)}', 'declined')">Decline</button>
+ <button type="button" class="btn-reject" ${isSettled || isFinalNegative || tx.balanceApplied ? "disabled" : ""} onclick="declineOrRejectTransaction('${escapeHtml(tx.id)}', 'rejected')">Reject</button>
+ <button type="button" class="btn-warn" ${!canReverse ? "disabled" : ""} onclick="reverseTransaction('${escapeHtml(tx.id)}')">Reverse</button>
  <button type="button" class="btn-secondary" onclick="openEditTxDateModal('${escapeHtml(tx.id)}')">Date/Time</button>
  <button type="button" class="btn-delete" onclick="deleteTransaction('${escapeHtml(tx.id)}')">Delete</button>
  </div>
@@ -1666,10 +1670,16 @@ function renderAdminTransactionsTable(){
 
 async function applyBalanceDeltaToAccount(accountId, delta){
  if (!accountId || !Number.isFinite(delta) || delta === 0) return null;
- const acct = accountsCache.find((a) => a.id === accountId);
- if (!acct) return null;
- const nextAvail = Number((Number(acct.available_balance || 0) + delta).toFixed(2));
- const nextCurr = Number((Number(acct.current_balance || 0) + delta).toFixed(2));
+ const { data: freshAcct, error: fetchErr } = await mateoClient
+ .from("accounts")
+ .select("*")
+ .eq("id", accountId)
+ .single();
+
+ if (fetchErr || !freshAcct) throw fetchErr || new Error("Account not found");
+
+ const nextAvail = Number((Number(freshAcct.available_balance || 0) + delta).toFixed(2));
+ const nextCurr = Number((Number(freshAcct.current_balance || 0) + delta).toFixed(2));
  const { error } = await mateoClient
  .from("accounts")
  .update({
@@ -1677,31 +1687,39 @@ async function applyBalanceDeltaToAccount(accountId, delta){
  current_balance: nextCurr,
  updated_at: new Date().toISOString()
  })
- .eq("id", acct.id);
+ .eq("id", freshAcct.id);
  if (error) throw error;
- return acct;
+ return freshAcct;
 }
 
 async function approveTransaction(txId){
- const tx = portalState.transactions.find((t) => t.id === txId);
- if (!tx) return;
- const currentSt = String(tx.status || "pending").toLowerCase();
- if (currentSt === "completed" || currentSt === "approved") {
- notice("Transaction is already approved/completed.");
+ try {
+ const { data: freshTx, error: fetchErr } = await mateoClient
+ .from("transactions")
+ .select("*")
+ .eq("id", txId)
+ .single();
+
+ if (fetchErr || !freshTx) throw fetchErr || new Error("Transaction not found");
+
+ const currentSt = String(freshTx.status || "pending").toLowerCase();
+ if (currentSt === "completed" || currentSt === "approved" || freshTx.balance_applied) {
+ notice("Transaction is already approved and applied.");
+ await syncPortalDataFromSupabase();
+ renderAllBalancesAndTransactions();
  return;
  }
 
- const amt = Number(tx.amount) || 0;
- const senderDelta = tx.direction === "credit" ? amt : -amt;
+ const amt = Number(freshTx.amount) || 0;
+ const senderDelta = freshTx.direction === "credit" ? amt : -amt;
 
- try {
- if (currentSt === "pending" && amt > 0) {
- await applyBalanceDeltaToAccount(tx.accountId, senderDelta);
+ if (amt > 0) {
+ await applyBalanceDeltaToAccount(freshTx.account_id, senderDelta);
 
- if (tx.targetUserId && tx.targetUserId !== currentUserId) {
- const targetProf = allProfilesCache.find((p) => p.id === tx.targetUserId);
- const targetAcctName = resolveAccountName(targetProf, null, targetProf?.email, tx.recipientName || "Recipient");
- const recipAcct = await ensureAccountForUser(tx.targetUserId, targetAcctName);
+ if (freshTx.target_user_id && freshTx.target_user_id !== currentUserId) {
+ const targetProf = allProfilesCache.find((p) => p.id === freshTx.target_user_id);
+ const targetAcctName = resolveAccountName(targetProf, null, targetProf?.email, freshTx.recipient_name || "Recipient");
+ const recipAcct = await ensureAccountForUser(freshTx.target_user_id, targetAcctName);
  await applyBalanceDeltaToAccount(recipAcct.id, amt);
 
  const ref = "CR-" + new Date().toISOString().replace(/[-:TZ.]/g, "").slice(0, 14);
@@ -1714,8 +1732,9 @@ async function approveTransaction(txId){
  category: "transfer",
  direction: "credit",
  amount: amt,
- currency: recipAcct.currency || tx.currency || "EUR",
+ currency: recipAcct.currency || freshTx.currency || "EUR",
  status: "completed",
+ balance_applied: true,
  reference: ref,
  occurred_at: new Date().toISOString(),
  created_by_admin: currentUserId
@@ -1727,10 +1746,11 @@ async function approveTransaction(txId){
  .from("transactions")
  .update({
  status: "completed",
+ balance_applied: true,
  updated_by_admin: currentUserId,
  updated_at: new Date().toISOString()
  })
- .eq("id", tx.id);
+ .eq("id", freshTx.id);
 
  if (error) throw error;
  await syncPortalDataFromSupabase();
@@ -1745,10 +1765,23 @@ async function approveTransaction(txId){
 async function declineOrRejectTransaction(txId, decision){
  const nextStatus = decision === "rejected" ? "rejected" : "declined";
  try {
+ const { data: freshTx, error: fetchErr } = await mateoClient
+ .from("transactions")
+ .select("*")
+ .eq("id", txId)
+ .single();
+
+ if (fetchErr || !freshTx) throw fetchErr || new Error("Transaction not found");
+ if (freshTx.balance_applied) {
+ notice("This transaction already affected a balance — use Reverse instead.");
+ return;
+ }
+
  const { error } = await mateoClient
  .from("transactions")
  .update({
  status: nextStatus,
+ balance_applied: false,
  updated_by_admin: currentUserId,
  updated_at: new Date().toISOString()
  })
@@ -1757,50 +1790,68 @@ async function declineOrRejectTransaction(txId, decision){
  if (error) throw error;
  await syncPortalDataFromSupabase();
  renderAllBalancesAndTransactions();
- notice(`Transaction ${nextStatus}`);
+ notice(`Transaction ${nextStatus} (balance unchanged)`);
  } catch (err) {
  notice(`Status update failed: ${err.message}`);
  }
 }
 
 async function reverseTransaction(txId){
- const target = portalState.transactions.find((t) => t.id === txId);
- if (!target || !target.accountId || String(target.title || "").startsWith("Reversal –")) return;
+ try {
+ const { data: freshTx, error: fetchErr } = await mateoClient
+ .from("transactions")
+ .select("*")
+ .eq("id", txId)
+ .single();
 
- const st = String(target.status || "").toLowerCase();
- if (st !== "completed" && st !== "approved") {
- notice("Only approved or completed transactions can be reversed.");
+ if (fetchErr || !freshTx) throw fetchErr || new Error("Transaction not found");
+
+ const st = String(freshTx.status || "").toLowerCase();
+ if (st === "reversed" || String(freshTx.title || "").startsWith("Reversal –")) {
+ notice("This transaction has already been reversed.");
  return;
  }
 
- const amt = Number(target.amount) || 0;
- const reversalDelta = target.direction === "credit" ? -amt : amt;
+ if (!freshTx.balance_applied || (st !== "completed" && st !== "approved")) {
+ notice("Cannot reverse a pending/unapplied transaction — use Decline or Reject instead.");
+ return;
+ }
 
- try {
- await applyBalanceDeltaToAccount(target.accountId, reversalDelta);
+ const amt = Number(freshTx.amount) || 0;
+ const reversalDelta = freshTx.direction === "credit" ? -amt : amt;
+ await applyBalanceDeltaToAccount(freshTx.account_id, reversalDelta);
+
+ if (freshTx.target_user_id) {
+ const recipAcct = accountsCache.find((a) => a.user_id === freshTx.target_user_id);
+ if (recipAcct) {
+ await applyBalanceDeltaToAccount(recipAcct.id, -amt);
+ }
+ }
 
  const { error: updErr } = await mateoClient
  .from("transactions")
  .update({
  status: "reversed",
+ balance_applied: false,
  updated_by_admin: currentUserId,
  updated_at: new Date().toISOString()
  })
- .eq("id", target.id);
+ .eq("id", freshTx.id);
  if (updErr) throw updErr;
 
  const ref = "REV-" + new Date().toISOString().replace(/[-:TZ.]/g, "").slice(0, 14);
  const { error: insErr } = await mateoClient
  .from("transactions")
  .insert({
- account_id: target.accountId,
- recipient_name: target.recipientName || target.accountName || null,
- title: `Reversal – ${target.title}`,
- category: target.category || "transfer",
- direction: target.direction === "credit" ? "debit" : "credit",
+ account_id: freshTx.account_id,
+ recipient_name: freshTx.recipient_name || null,
+ title: `Reversal – ${freshTx.title}`,
+ category: freshTx.category || "transfer",
+ direction: freshTx.direction === "credit" ? "debit" : "credit",
  amount: amt,
- currency: target.currency || "EUR",
+ currency: freshTx.currency || "EUR",
  status: "completed",
+ balance_applied: true,
  reference: ref,
  occurred_at: new Date().toISOString(),
  created_by_admin: currentUserId
@@ -1810,7 +1861,7 @@ async function reverseTransaction(txId){
  await syncPortalDataFromSupabase();
  renderAllBalancesAndTransactions();
  renderAdminProfiles();
- notice("Transaction reversed and balance updated in Supabase");
+ notice("Transaction reversed and original balance restored");
  } catch (err) {
  notice(`Reversal failed: ${err.message}`);
  }
