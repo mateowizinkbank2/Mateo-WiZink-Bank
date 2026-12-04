@@ -224,6 +224,15 @@ button{font:inherit;cursor:pointer}
         type="text"
         id="registerName"
         placeholder="Full name"
+        autocomplete="name"
+        style="display:none"
+      >
+
+      <input
+        type="tel"
+        id="registerPhone"
+        placeholder="Phone number (e.g. +34 612 345 678)"
+        autocomplete="tel"
         style="display:none"
       >
 
@@ -231,6 +240,7 @@ button{font:inherit;cursor:pointer}
         type="email"
         id="loginEmail"
         placeholder="Email address"
+        autocomplete="email"
         required
       >
 
@@ -238,6 +248,7 @@ button{font:inherit;cursor:pointer}
         type="password"
         id="loginPassword"
         placeholder="Password (min. 6 characters)"
+        autocomplete="current-password"
         required
       >
 
@@ -370,6 +381,7 @@ const pendingMessage = document.getElementById("pendingMessage");
 const dashboard = document.querySelector(".app");
 const loginForm = document.getElementById("loginForm");
 const registerNameInput = document.getElementById("registerName");
+const registerPhoneInput = document.getElementById("registerPhone");
 const loginEmailInput = document.getElementById("loginEmail");
 const loginPasswordInput = document.getElementById("loginPassword");
 const loginError = document.getElementById("loginError");
@@ -394,6 +406,12 @@ function setAuthMode(mode) {
   tabRegister.classList.toggle("active", isRegister);
   registerNameInput.style.display = isRegister ? "block" : "none";
   registerNameInput.required = isRegister;
+  registerPhoneInput.style.display = isRegister ? "block" : "none";
+  registerPhoneInput.required = isRegister;
+  loginPasswordInput.setAttribute(
+    "autocomplete",
+    isRegister ? "new-password" : "current-password"
+  );
   authSubtitle.textContent = isRegister
     ? "Create a customer account (awaiting admin review)"
     : "Sign in to your account";
@@ -463,6 +481,7 @@ loginForm.addEventListener("submit", async function(e) {
   const email = loginEmailInput.value.trim();
   const password = loginPasswordInput.value;
   const fullName = registerNameInput.value.trim();
+  const phone = registerPhoneInput.value.trim();
 
   if (authMode === "register") {
     authSubmitBtn.disabled = true;
@@ -473,7 +492,8 @@ loginForm.addEventListener("submit", async function(e) {
       password,
       options: {
         data: {
-          full_name: fullName
+          full_name: fullName,
+          phone
         }
       }
     });
