@@ -2818,39 +2818,39 @@ notice(`Approve failed: ${err.message}`);
 }
 
 async function declineOrRejectTransaction(txId, decision) {
-if (currentRole !== "admin") return;
-const nextStatus = decision === "rejected" ? "rejected" : "declined";
-try {
-const { data: freshTx, error: fetchErr } = await mateoClient
-.from("transactions")
-.select("*")
-.eq("id", txId)
-.single();
+  if (currentRole !== "admin") return;
+  const nextStatus = decision === "rejected" ? "rejected" : "declined";
+  try {
+    const { data: freshTx, error: fetchErr } = await mateoClient
+      .from("transactions")
+      .select("*")
+      .eq("id", txId)
+      .single();
 
-if (fetchErr || !fetchTx) throw fetchErr || new Error("Transaction not found");
-if (freshTx.balance_applied) {
-notice("This transaction already affected a balance — use Reverse instead.");
-return;
-}
+    if (fetchErr || !freshTx) throw fetchErr || new Error("Transaction not found");
+    if (freshTx.balance_applied) {
+      notice("This transaction already affected a balance — use Reverse instead.");
+      return;
+    }
 
-const { error } = await mateoClient
-.from("transactions")
-.update({
-status: nextStatus,
-balance_applied: false,
-updated_by_admin: currentUserId,
-updated_at: new Date().toISOString()
-})
-.eq("id", txId);
+    const { error } = await mateoClient
+      .from("transactions")
+      .update({
+        status: nextStatus,
+        balance_applied: false,
+        updated_by_admin: currentUserId,
+        updated_at: new Date().toISOString()
+      })
+      .eq("id", txId);
 
-if (error) throw error;
-await recalculateAvailableBalanceInDb(freshTx.account_id);
-await syncPortalDataFromSupabase();
-renderAllBalancesAndTransactions();
-notice(`Transaction ${nextStatus} (balance unchanged)`);
-} catch (err) {
-notice(`Status update failed: ${err.message}`);
-}
+    if (error) throw error;
+    await recalculateAvailableBalanceInDb(freshTx.account_id);
+    await syncPortalDataFromSupabase();
+    renderAllBalancesAndTransactions();
+    notice(`Transaction ${nextStatus} (balance unchanged)`);
+  } catch (err) {
+    notice(`Status update failed: ${err.message}`);
+  }
 }
 
 async function reverseTransaction(txId) {
