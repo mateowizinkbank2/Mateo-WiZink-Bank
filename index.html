@@ -7,32 +7,32 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 :root {
---navy: #06143d;
---navy-mid: #0b2053;
---blue: #0755db;
---blue-hover: #0646b5;
---accent: #39baff;
---bg: #f1f4ff;
---surface: #ffffff;
---border: #dfe6f5;
---text: #101d43;
---muted: #64748b;
---success-bg: #e6f6ec;
---success-text: #077a38;
---warn-bg: #fff4d6;
---warn-text: #8a5a00;
---danger-bg: #fde8e8;
---danger-text: #b91c1c;
---purple-bg: #ede9fe;
---purple-text: #5b21b6;
+ --navy: #06143d;
+ --navy-mid: #0b2053;
+ --blue: #0755db;
+ --blue-hover: #0646b5;
+ --accent: #39baff;
+ --bg: #f1f4ff;
+ --surface: #ffffff;
+ --border: #dfe6f5;
+ --text: #101d43;
+ --muted: #64748b;
+ --success-bg: #e6f6ec;
+ --success-text: #077a38;
+ --warn-bg: #fff4d6;
+ --warn-text: #8a5a00;
+ --danger-bg: #fde8e8;
+ --danger-text: #b91c1c;
+ --purple-bg: #ede9fe;
+ --purple-text: #5b21b6;
 }
 * { box-sizing: border-box; }
 body {
-margin: 0;
-background: var(--bg);
-font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
-color: var(--text);
--webkit-font-smoothing: antialiased;
+ margin: 0;
+ background: var(--bg);
+ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+ color: var(--text);
+ -webkit-font-smoothing: antialiased;
 }
 button, input, select { font: inherit; }
 button { cursor: pointer; transition: background-color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease; }
@@ -41,81 +41,81 @@ button { cursor: pointer; transition: background-color 0.15s ease, border-color 
 
 /* Sidebar */
 .sidebar {
-width: 256px;
-background: var(--navy);
-color: #fff;
-padding: 26px 18px 18px;
-display: flex;
-flex-direction: column;
-flex-shrink: 0;
+ width: 256px;
+ background: var(--navy);
+ color: #fff;
+ padding: 26px 18px 18px;
+ display: flex;
+ flex-direction: column;
+ flex-shrink: 0;
 }
 .brand {
-text-align: center;
-font-size: 20px;
-font-weight: 800;
-letter-spacing: -0.02em;
-line-height: 1.2;
-margin-bottom: 32px;
+ text-align: center;
+ font-size: 20px;
+ font-weight: 800;
+ letter-spacing: -0.02em;
+ line-height: 1.2;
+ margin-bottom: 32px;
 }
 .logo {
-width: 54px;
-height: 54px;
-margin: 0 auto 10px;
-border-radius: 16px;
-background: linear-gradient(135deg, #0788ff, #0755db);
-display: grid;
-place-items: center;
-font-size: 30px;
-font-weight: 900;
-color: #fff;
-box-shadow: 0 8px 20px rgba(7, 136, 255, 0.35);
+ width: 54px;
+ height: 54px;
+ margin: 0 auto 10px;
+ border-radius: 16px;
+ background: linear-gradient(135deg, #0788ff, #0755db);
+ display: grid;
+ place-items: center;
+ font-size: 30px;
+ font-weight: 900;
+ color: #fff;
+ box-shadow: 0 8px 20px rgba(7, 136, 255, 0.35);
 }
 .nav { display: grid; gap: 6px; }
 .nav button {
-border: 0;
-background: transparent;
-color: #dbe6ff;
-text-align: left;
-padding: 13px 14px;
-border-radius: 12px;
-font-size: 14px;
-font-weight: 600;
-display: flex;
-align-items: center;
-gap: 12px;
+ border: 0;
+ background: transparent;
+ color: #dbe6ff;
+ text-align: left;
+ padding: 13px 14px;
+ border-radius: 12px;
+ font-size: 14px;
+ font-weight: 600;
+ display: flex;
+ align-items: center;
+ gap: 12px;
 }
 .nav button.active, .nav button:hover {
-background: var(--blue);
-color: #fff;
+ background: var(--blue);
+ color: #fff;
 }
 .nav .ico {
-width: 20px;
-height: 20px;
-display: inline-flex;
-align-items: center;
-justify-content: center;
-flex-shrink: 0;
+ width: 20px;
+ height: 20px;
+ display: inline-flex;
+ align-items: center;
+ justify-content: center;
+ flex-shrink: 0;
 }
 .nav svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
 .security {
-margin-top: auto;
-border: 1px solid #16448e;
-border-radius: 18px;
-text-align: center;
-padding: 20px 14px;
-margin-bottom: 18px;
-background: var(--navy-mid);
+ margin-top: auto;
+ border: 1px solid #16448e;
+ border-radius: 18px;
+ text-align: center;
+ padding: 20px 14px;
+ margin-bottom: 18px;
+ background: var(--navy-mid);
 }
 .security .shield {
-width: 42px;
-height: 42px;
-margin: 0 auto 10px;
-border-radius: 12px;
-background: rgba(70, 160, 255, 0.14);
-color: #46a0ff;
-display: grid;
-place-items: center;
+ width: 42px;
+ height: 42px;
+ margin: 0 auto 10px;
+ border-radius: 12px;
+ background: rgba(70, 160, 255, 0.14);
+ color: #46a0ff;
+ display: grid;
+ place-items: center;
 }
 .security .shield svg { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 2; }
 .security p { font-size: 12px; line-height: 1.5; color: #bfd2f8; margin: 6px 0 8px; }
@@ -123,21 +123,21 @@ place-items: center;
 .security a:hover { text-decoration: underline; }
 
 .logout {
-border-top: 1px solid #23365d;
-padding: 16px 8px 4px;
+ border-top: 1px solid #23365d;
+ padding: 16px 8px 4px;
 }
 .logout button {
-width: 100%;
-background: none;
-border: 0;
-color: #dbe6ff;
-font-size: 14px;
-font-weight: 600;
-display: flex;
-align-items: center;
-gap: 10px;
-padding: 8px 6px;
-border-radius: 8px;
+ width: 100%;
+ background: none;
+ border: 0;
+ color: #dbe6ff;
+ font-size: 14px;
+ font-weight: 600;
+ display: flex;
+ align-items: center;
+ gap: 10px;
+ padding: 8px 6px;
+ border-radius: 8px;
 }
 .logout button:hover { background: rgba(255,255,255,0.08); color: #fff; }
 .logout svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2; }
@@ -145,128 +145,128 @@ border-radius: 8px;
 /* Main Layout */
 .main { min-width: 0; flex: 1; padding: 20px 24px 16px; }
 .topbar {
-min-height: 52px;
-display: flex;
-align-items: center;
-justify-content: space-between;
-gap: 16px;
-margin-bottom: 18px;
-flex-wrap: wrap;
+ min-height: 52px;
+ display: flex;
+ align-items: center;
+ justify-content: space-between;
+ gap: 16px;
+ margin-bottom: 18px;
+ flex-wrap: wrap;
 }
 .search {
-height: 46px;
-border: 1px solid var(--border);
-border-radius: 999px;
-background: var(--surface);
-max-width: 480px;
-width: 50%;
-display: flex;
-align-items: center;
-padding: 0 18px;
-gap: 10px;
-color: var(--muted);
+ height: 46px;
+ border: 1px solid var(--border);
+ border-radius: 999px;
+ background: var(--surface);
+ max-width: 480px;
+ width: 50%;
+ display: flex;
+ align-items: center;
+ padding: 0 18px;
+ gap: 10px;
+ color: var(--muted);
 }
 .search svg { width: 17px; height: 17px; stroke: currentColor; fill: none; stroke-width: 2; flex-shrink: 0; }
 .search input { border: 0; outline: 0; width: 100%; font-size: 14px; color: var(--text); background: transparent; }
 
 .user {
-display: flex;
-align-items: center;
-gap: 10px;
-font-size: 14px;
-font-weight: 600;
-flex-wrap: wrap;
-position: relative;
+ display: flex;
+ align-items: center;
+ gap: 10px;
+ font-size: 14px;
+ font-weight: 600;
+ flex-wrap: wrap;
+ position: relative;
 }
 .avatar {
-width: 40px;
-height: 40px;
-background: var(--blue);
-color: #fff;
-border-radius: 50%;
-display: grid;
-place-items: center;
-font-weight: 700;
-font-size: 15px;
+ width: 40px;
+ height: 40px;
+ background: var(--blue);
+ color: #fff;
+ border-radius: 50%;
+ display: grid;
+ place-items: center;
+ font-weight: 700;
+ font-size: 15px;
 }
 .role-badge {
-background: #e3edff;
-color: var(--blue);
-font-size: 11px;
-font-weight: 700;
-padding: 4px 10px;
-border-radius: 999px;
-text-transform: uppercase;
-letter-spacing: 0.03em;
+ background: #e3edff;
+ color: var(--blue);
+ font-size: 11px;
+ font-weight: 700;
+ padding: 4px 10px;
+ border-radius: 999px;
+ text-transform: uppercase;
+ letter-spacing: 0.03em;
 }
 .protected-pill {
-background: var(--success-bg);
-color: var(--success-text);
-font-size: 11px;
-font-weight: 700;
-padding: 4px 10px;
-border-radius: 999px;
+ background: var(--success-bg);
+ color: var(--success-text);
+ font-size: 11px;
+ font-weight: 700;
+ padding: 4px 10px;
+ border-radius: 999px;
 }
 .last-login-pill {
-background: #e8eefc;
-color: #1b3675;
-font-size: 12px;
-font-weight: 600;
-padding: 6px 12px;
-border-radius: 999px;
+ background: #e8eefc;
+ color: #1b3675;
+ font-size: 12px;
+ font-weight: 600;
+ padding: 6px 12px;
+ border-radius: 999px;
 }
 
 /* Notification Bell & Dropdown */
 .notif-wrap { position: relative; }
 .notif-btn {
-width: 40px;
-height: 40px;
-border-radius: 50%;
-border: 1px solid var(--border);
-background: var(--surface);
-color: var(--text);
-display: grid;
-place-items: center;
-position: relative;
+ width: 40px;
+ height: 40px;
+ border-radius: 50%;
+ border: 1px solid var(--border);
+ background: var(--surface);
+ color: var(--text);
+ display: grid;
+ place-items: center;
+ position: relative;
 }
 .notif-btn svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2; }
 .notif-badge {
-position: absolute;
-top: -3px;
-right: -3px;
-background: #e11d48;
-color: #fff;
-font-size: 10px;
-font-weight: 700;
-min-width: 18px;
-height: 18px;
-border-radius: 999px;
-display: grid;
-place-items: center;
-padding: 0 4px;
+ position: absolute;
+ top: -3px;
+ right: -3px;
+ background: #e11d48;
+ color: #fff;
+ font-size: 10px;
+ font-weight: 700;
+ min-width: 18px;
+ height: 18px;
+ border-radius: 999px;
+ display: grid;
+ place-items: center;
+ padding: 0 4px;
 }
 .notif-dropdown {
-position: absolute;
-right: 0;
-top: 48px;
-width: 320px;
-background: var(--surface);
-border: 1px solid var(--border);
-border-radius: 16px;
-box-shadow: 0 14px 36px rgba(6, 20, 61, 0.14);
-padding: 14px;
-z-index: 35;
-display: none;
+ position: absolute;
+ right: 0;
+ top: 48px;
+ width: 320px;
+ background: var(--surface);
+ border: 1px solid var(--border);
+ border-radius: 16px;
+ box-shadow: 0 14px 36px rgba(6, 20, 61, 0.14);
+ padding: 14px;
+ z-index: 35;
+ display: none;
 }
 .notif-dropdown.open { display: block; }
 .notif-dropdown h4 { margin: 0 0 10px; font-size: 14px; color: var(--navy); }
 .notif-item {
-padding: 9px 10px;
-border-radius: 10px;
-background: #f8faff;
-border: 1px solid #e7edf9;
-font-size: 12px;
-margin-bottom: 8px;
+ padding: 9px 10px;
+ border-radius: 10px;
+ background: #f8faff;
+ border: 1px solid #e7edf9;
+ font-size: 12px;
+ margin-bottom: 8px;
 }
 .notif-item:last-child { margin-bottom: 0; }
 .notif-item strong { display: block; color: var(--text); margin-bottom: 2px; }
@@ -274,14 +274,14 @@ margin-bottom: 8px;
 
 /* Hero Welcome Banner */
 .welcome {
-min-height: 184px;
-border-radius: 20px;
-background: linear-gradient(90deg, rgba(4, 20, 65, 0.96), rgba(4, 39, 104, 0.58)),
-url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1800&q=85') center 48%/cover;
-color: #fff;
-padding: 30px 40px;
-margin-bottom: 18px;
-overflow: hidden;
+ min-height: 184px;
+ border-radius: 20px;
+ background: linear-gradient(90deg, rgba(4, 20, 65, 0.96), rgba(4, 39, 104, 0.58)),
+ url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1800&q=85') center 48%/cover;
+ color: #fff;
+ padding: 30px 40px;
+ margin-bottom: 18px;
+ overflow: hidden;
 }
 .welcome small { font-size: 16px; color: #dbe7ff; font-weight: 500; }
 .welcome h1 { font-size: 34px; margin: 4px 0 8px; letter-spacing: -0.02em; }
@@ -293,63 +293,63 @@ overflow: hidden;
 .content { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(320px, 0.85fr); gap: 18px; }
 
 .balance {
-min-height: 256px;
-border-radius: 20px;
-padding: 26px 34px;
-color: #fff;
-background: radial-gradient(ellipse at 78% 20%, #075ed8 0%, transparent 40%),
-linear-gradient(125deg, #06143d, #001e64 75%, #0755ce);
-position: relative;
-overflow: hidden;
+ min-height: 256px;
+ border-radius: 20px;
+ padding: 26px 34px;
+ color: #fff;
+ background: radial-gradient(ellipse at 78% 20%, #075ed8 0%, transparent 40%),
+ linear-gradient(125deg, #06143d, #001e64 75%, #0755ce);
+ position: relative;
+ overflow: hidden;
 }
 .balance:after {
-content: "";
-position: absolute;
-width: 340px;
-height: 190px;
-border: 1px solid rgba(40, 119, 255, 0.5);
-border-radius: 50%;
-right: -120px;
-bottom: -115px;
-transform: rotate(-25deg);
-pointer-events: none;
+ content: "";
+ position: absolute;
+ width: 340px;
+ height: 190px;
+ border: 1px solid rgba(40, 119, 255, 0.5);
+ border-radius: 50%;
+ right: -120px;
+ bottom: -115px;
+ transform: rotate(-25deg);
+ pointer-events: none;
 }
 .account-header-row {
-display: flex;
-align-items: center;
-justify-content: space-between;
-gap: 12px;
-flex-wrap: wrap;
-position: relative;
-z-index: 2;
+ display: flex;
+ align-items: center;
+ justify-content: space-between;
+ gap: 12px;
+ flex-wrap: wrap;
+ position: relative;
+ z-index: 2;
 }
 .account-title { display: flex; align-items: center; gap: 14px; font-size: 20px; font-weight: 700; }
 .wallet-icon {
-width: 44px;
-height: 44px;
-border-radius: 12px;
-background: rgba(255, 255, 255, 0.12);
-display: grid;
-place-items: center;
+ width: 44px;
+ height: 44px;
+ border-radius: 12px;
+ background: rgba(255, 255, 255, 0.12);
+ display: grid;
+ place-items: center;
 }
 .wallet-icon svg { width: 22px; height: 22px; stroke: #fff; fill: none; stroke-width: 2; }
 .tier-badge {
-font-size: 12px;
-background: #e9f1ff;
-color: #071b50;
-padding: 5px 12px;
-border-radius: 999px;
-font-weight: 700;
+ font-size: 12px;
+ background: #e9f1ff;
+ color: #071b50;
+ padding: 5px 12px;
+ border-radius: 999px;
+ font-weight: 700;
 }
 .account-switcher {
-background: rgba(255, 255, 255, 0.14);
-color: #fff;
-border: 1px solid rgba(255, 255, 255, 0.28);
-border-radius: 10px;
-padding: 7px 12px;
-font-size: 13px;
-font-weight: 600;
-outline: none;
+ background: rgba(255, 255, 255, 0.14);
+ color: #fff;
+ border: 1px solid rgba(255, 255, 255, 0.28);
+ border-radius: 10px;
+ padding: 7px 12px;
+ font-size: 13px;
+ font-weight: 600;
+ outline: none;
 }
 .account-switcher option { color: var(--navy); background: #fff; }
 .number { margin: 8px 0 24px 58px; color: #dbe6ff; font-size: 14px; letter-spacing: 0.02em; }
@@ -360,16 +360,16 @@ outline: none;
 .amount { font-size: 36px; font-weight: 800; margin-top: 4px; white-space: nowrap; letter-spacing: -0.02em; }
 .actions { display: flex; gap: 12px; margin-top: 22px; position: relative; z-index: 2; flex-wrap: wrap; }
 .pill {
-padding: 11px 22px;
-border-radius: 999px;
-border: 1px solid #fff;
-background: #fff;
-color: #091c4c;
-font-weight: 700;
-font-size: 14px;
-display: inline-flex;
-align-items: center;
-gap: 8px;
+ padding: 11px 22px;
+ border-radius: 999px;
+ border: 1px solid #fff;
+ background: #fff;
+ color: #091c4c;
+ font-weight: 700;
+ font-size: 14px;
+ display: inline-flex;
+ align-items: center;
+ gap: 8px;
 }
 .pill:hover { background: #eef4ff; }
 .pill.outline { background: transparent; color: #fff; }
@@ -377,89 +377,89 @@ gap: 8px;
 
 /* Cards & Panels */
 .quick, .transactions, .admin-panel, .subview-card {
-background: var(--surface);
-border: 1px solid var(--border);
-border-radius: 20px;
-padding: 20px 22px;
-box-shadow: 0 4px 16px rgba(16, 29, 67, 0.04);
+ background: var(--surface);
+ border: 1px solid var(--border);
+ border-radius: 20px;
+ padding: 20px 22px;
+ box-shadow: 0 4px 16px rgba(16, 29, 67, 0.04);
 }
 .quick h2, .transactions h2, .admin-panel h2, .subview-card h2 {
-font-size: 18px;
-margin: 0 0 14px;
-color: var(--navy);
-display: flex;
-align-items: center;
-gap: 8px;
+ font-size: 18px;
+ margin: 0 0 14px;
+ color: var(--navy);
+ display: flex;
+ align-items: center;
+ gap: 8px;
 }
 .quick-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
 .quick-grid button {
-height: 94px;
-border: 1px solid var(--border);
-border-radius: 14px;
-background: #f6f8ff;
-color: var(--navy);
-font-weight: 600;
-font-size: 12px;
-display: flex;
-flex-direction: column;
-align-items: center;
-justify-content: center;
-gap: 8px;
-padding: 8px;
+ height: 94px;
+ border: 1px solid var(--border);
+ border-radius: 14px;
+ background: #f6f8ff;
+ color: var(--navy);
+ font-weight: 600;
+ font-size: 12px;
+ display: flex;
+ flex-direction: column;
+ align-items: center;
+ justify-content: center;
+ gap: 8px;
+ padding: 8px;
 }
 .quick-grid button:hover { background: #e6eeff; border-color: #c2d4fa; }
 .quick-grid .q-ico {
-width: 34px;
-height: 34px;
-border-radius: 10px;
-background: #e4edff;
-color: var(--blue);
-display: grid;
-place-items: center;
+ width: 34px;
+ height: 34px;
+ border-radius: 10px;
+ background: #e4edff;
+ color: var(--blue);
+ display: grid;
+ place-items: center;
 }
 .quick-grid svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2; }
 
 /* Transactions List */
 .transactions { margin-top: 18px; min-height: 220px; }
 .trans-head {
-display: flex;
-align-items: center;
-justify-content: space-between;
-gap: 12px;
-flex-wrap: wrap;
-margin-bottom: 10px;
+ display: flex;
+ align-items: center;
+ justify-content: space-between;
+ gap: 12px;
+ flex-wrap: wrap;
+ margin-bottom: 10px;
 }
 .trans-head button.link-btn {
-color: var(--blue);
-font-weight: 700;
-font-size: 13px;
-background: none;
-border: 0;
-padding: 4px 0;
+ color: var(--blue);
+ font-weight: 700;
+ font-size: 13px;
+ background: none;
+ border: 0;
+ padding: 4px 0;
 }
 .trans-head button.link-btn:hover { text-decoration: underline; }
 
 .transaction {
-display: flex;
-align-items: center;
-border-bottom: 1px solid #edf1fa;
-padding: 12px 6px;
-gap: 14px;
-flex-wrap: wrap;
-border-radius: 10px;
-cursor: pointer;
+ display: flex;
+ align-items: center;
+ border-bottom: 1px solid #edf1fa;
+ padding: 12px 6px;
+ gap: 14px;
+ flex-wrap: wrap;
+ border-radius: 10px;
+ cursor: pointer;
 }
 .transaction:hover { background: #f8faff; }
 .transaction:last-child { border-bottom: 0; }
 .trans-icon {
-width: 42px;
-height: 42px;
-border-radius: 12px;
-display: grid;
-place-items: center;
-background: var(--success-bg);
-color: var(--success-text);
-flex-shrink: 0;
+ width: 42px;
+ height: 42px;
+ border-radius: 12px;
+ display: grid;
+ place-items: center;
+ background: var(--success-bg);
+ color: var(--success-text);
+ flex-shrink: 0;
 }
 .trans-icon.blue { background: #eaf0ff; color: var(--blue); }
 .trans-icon svg { width: 19px; height: 19px; stroke: currentColor; fill: none; stroke-width: 2; }
@@ -467,13 +467,13 @@ flex-shrink: 0;
 .trans-detail strong { display: block; font-size: 14px; color: var(--text); }
 .trans-detail small { color: var(--muted); display: block; font-size: 12px; margin-top: 2px; }
 .tx-status {
-display: inline-block;
-margin-top: 5px;
-padding: 2px 9px;
-border-radius: 999px;
-font-size: 11px;
-font-weight: 700;
-text-transform: capitalize;
+ display: inline-block;
+ margin-top: 5px;
+ padding: 2px 9px;
+ border-radius: 999px;
+ font-size: 11px;
+ font-weight: 700;
+ text-transform: capitalize;
 }
 .tx-approved, .tx-completed { background: var(--success-bg); color: var(--success-text); }
 .tx-pending { background: var(--warn-bg); color: var(--warn-text); }
@@ -484,128 +484,128 @@ text-transform: capitalize;
 
 /* Promo Card */
 .promo {
-margin-top: 18px;
-min-height: 210px;
-border-radius: 20px;
-background: linear-gradient(125deg, #071943, #075bd8);
-color: #fff;
-padding: 24px;
-position: relative;
-overflow: hidden;
+ margin-top: 18px;
+ min-height: 210px;
+ border-radius: 20px;
+ background: linear-gradient(125deg, #071943, #075bd8);
+ color: #fff;
+ padding: 24px;
+ position: relative;
+ overflow: hidden;
 }
 .promo h2 { font-size: 20px; margin: 0 0 12px; max-width: 220px; line-height: 1.25; }
 .promo p { font-size: 13px; margin: 6px 0; color: #dbe7ff; }
 .promo button {
-border: 0;
-background: #ffffff;
-color: var(--navy);
-border-radius: 999px;
-padding: 10px 18px;
-margin-top: 12px;
-font-weight: 700;
-font-size: 13px;
+ border: 0;
+ background: #ffffff;
+ color: var(--navy);
+ border-radius: 999px;
+ padding: 10px 18px;
+ margin-top: 12px;
+ font-weight: 700;
+ font-size: 13px;
 }
 .promo button:hover { background: #e8f0ff; }
 .phone-graphic {
-position: absolute;
-right: 18px;
-bottom: 16px;
-width: 78px;
-height: 118px;
-border-radius: 16px;
-border: 2px solid rgba(255, 255, 255, 0.35);
-background: rgba(255, 255, 255, 0.1);
-display: grid;
-place-items: center;
-color: rgba(255, 255, 255, 0.85);
+ position: absolute;
+ right: 18px;
+ bottom: 16px;
+ width: 78px;
+ height: 118px;
+ border-radius: 16px;
+ border: 2px solid rgba(255, 255, 255, 0.35);
+ background: rgba(255, 255, 255, 0.1);
+ display: grid;
+ place-items: center;
+ color: rgba(255, 255, 255, 0.85);
 }
 .phone-graphic svg { width: 34px; height: 34px; stroke: currentColor; fill: none; stroke-width: 1.8; }
 
 /* Footer Disclaimer */
 .disclaimer {
-margin-top: 18px;
-border: 1px solid #cbd8f6;
-background: #f8faff;
-border-radius: 16px;
-padding: 12px 18px;
-font-size: 12px;
-display: flex;
-align-items: center;
-gap: 10px;
-color: #182a50;
+ margin-top: 18px;
+ border: 1px solid #cbd8f6;
+ background: #f8faff;
+ border-radius: 16px;
+ padding: 12px 18px;
+ font-size: 12px;
+ display: flex;
+ align-items: center;
+ gap: 10px;
+ color: #182a50;
 }
 .disclaimer .dot {
-width: 9px;
-height: 9px;
-border-radius: 50%;
-background: var(--blue);
-flex-shrink: 0;
+ width: 9px;
+ height: 9px;
+ border-radius: 50%;
+ background: var(--blue);
+ flex-shrink: 0;
 }
 .time { margin-left: auto; white-space: nowrap; font-weight: 600; color: var(--muted); }
 
 /* Toast */
 .toast {
-position: fixed;
-bottom: 24px;
-right: 24px;
-background: var(--navy);
-color: #fff;
-padding: 14px 20px;
-border-radius: 12px;
-display: none;
-z-index: 60;
-box-shadow: 0 10px 30px rgba(6, 20, 61, 0.25);
-max-width: 380px;
-font-size: 14px;
-font-weight: 500;
+ position: fixed;
+ bottom: 24px;
+ right: 24px;
+ background: var(--navy);
+ color: #fff;
+ padding: 14px 20px;
+ border-radius: 12px;
+ display: none;
+ z-index: 60;
+ box-shadow: 0 10px 30px rgba(6, 20, 61, 0.25);
+ max-width: 380px;
+ font-size: 14px;
+ font-weight: 500;
 }
 
 /* Admin Panel & Subviews */
 .admin-panel, .subview-card { margin-top: 18px; display: none; }
 .admin-section { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--border); }
 .admin-toolbar {
-display: flex;
-align-items: center;
-justify-content: space-between;
-gap: 12px;
-flex-wrap: wrap;
-margin-bottom: 14px;
+ display: flex;
+ align-items: center;
+ justify-content: space-between;
+ gap: 12px;
+ flex-wrap: wrap;
+ margin-bottom: 14px;
 }
 .filter-group { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
 .filter-btn {
-border: 1px solid var(--border);
-background: #f8faff;
-color: var(--navy);
-padding: 6px 13px;
-border-radius: 999px;
-font-size: 12px;
-font-weight: 700;
+ border: 1px solid var(--border);
+ background: #f8faff;
+ color: var(--navy);
+ padding: 6px 13px;
+ border-radius: 999px;
+ font-size: 12px;
+ font-weight: 700;
 }
 .filter-btn.active { background: var(--blue); color: #fff; border-color: var(--blue); }
 
 .admin-table-wrap { overflow-x: auto; }
 .admin-table { width: 100%; border-collapse: collapse; font-size: 13px; }
 .admin-table th, .admin-table td {
-text-align: left;
-padding: 11px 10px;
-border-bottom: 1px solid #edf1fa;
-vertical-align: middle;
+ text-align: left;
+ padding: 11px 10px;
+ border-bottom: 1px solid #edf1fa;
+ vertical-align: middle;
 }
 .admin-table th {
-color: var(--muted);
-font-size: 11px;
-font-weight: 700;
-text-transform: uppercase;
-letter-spacing: 0.05em;
-background: #f8faff;
+ color: var(--muted);
+ font-size: 11px;
+ font-weight: 700;
+ text-transform: uppercase;
+ letter-spacing: 0.05em;
+ background: #f8faff;
 }
 .status-pill {
-display: inline-block;
-padding: 4px 10px;
-border-radius: 999px;
-font-size: 11px;
-font-weight: 700;
-text-transform: capitalize;
+ display: inline-block;
+ padding: 4px 10px;
+ border-radius: 999px;
+ font-size: 11px;
+ font-weight: 700;
+ text-transform: capitalize;
 }
 .status-pending { background: var(--warn-bg); color: var(--warn-text); }
 .status-approved, .status-completed { background: var(--success-bg); color: var(--success-text); }
@@ -623,67 +623,67 @@ button:disabled { opacity: 0.42; cursor: not-allowed; }
 
 /* Modals */
 .modal-backdrop {
-position: fixed;
-inset: 0;
-background: rgba(6, 20, 61, 0.58);
-backdrop-filter: blur(2px);
-display: none;
-align-items: center;
-justify-content: center;
-padding: 16px;
-z-index: 50;
+ position: fixed;
+ inset: 0;
+ background: rgba(6, 20, 61, 0.58);
+ backdrop-filter: blur(2px);
+ display: none;
+ align-items: center;
+ justify-content: center;
+ padding: 16px;
+ z-index: 50;
 }
 .modal-card {
-width: 100%;
-max-width: 460px;
-background: var(--surface);
-border-radius: 20px;
-padding: 26px;
-box-shadow: 0 24px 60px rgba(6, 20, 61, 0.28);
+ width: 100%;
+ max-width: 460px;
+ background: var(--surface);
+ border-radius: 20px;
+ padding: 26px;
+ box-shadow: 0 24px 60px rgba(6, 20, 61, 0.28);
 }
 .modal-card h3 { margin: 0 0 6px; font-size: 20px; color: var(--navy); }
 .modal-card p { margin: 0 0 16px; color: var(--muted); font-size: 13px; line-height: 1.45; }
 .field-group { margin-bottom: 13px; }
 .field-group label { display: block; font-size: 12px; font-weight: 700; color: var(--text); margin-bottom: 5px; }
 .field-group input, .field-group select {
-width: 100%;
-padding: 11px 13px;
-border: 1px solid var(--border);
-border-radius: 10px;
-font-size: 14px;
-color: var(--text);
-background: #fff;
+ width: 100%;
+ padding: 11px 13px;
+ border: 1px solid var(--border);
+ border-radius: 10px;
+ font-size: 14px;
+ color: var(--text);
+ background: #fff;
 }
 .field-group input:focus, .field-group select:focus {
-outline: none;
-border-color: var(--blue);
-box-shadow: 0 0 0 3px rgba(7, 85, 219, 0.12);
+ outline: none;
+ border-color: var(--blue);
+ box-shadow: 0 0 0 3px rgba(7, 85, 219, 0.12);
 }
 .preview-box {
-margin-top: 6px;
-padding: 8px 12px;
-border-radius: 9px;
-background: #f4f7ff;
-border: 1px solid #dce5fa;
-font-size: 12px;
-color: var(--navy);
+ margin-top: 6px;
+ padding: 8px 12px;
+ border-radius: 999px;
+ background: #f4f7ff;
+ border: 1px solid #dce5fa;
+ font-size: 12px;
+ color: var(--navy);
 }
 .modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px; }
 
 /* Receipt Grid */
 .receipt-box {
-border: 1px solid var(--border);
-border-radius: 14px;
-padding: 16px;
-background: #f9fbff;
+ border: 1px solid var(--border);
+ border-radius: 14px;
+ padding: 16px;
+ background: #f9fbff;
 }
 .receipt-row {
-display: flex;
-justify-content: space-between;
-gap: 12px;
-padding: 8px 0;
-border-bottom: 1px dashed #dce4f5;
-font-size: 13px;
+ display: flex;
+ justify-content: space-between;
+ gap: 12px;
+ padding: 8px 0;
+ border-bottom: 1px dashed #dce4f5;
+ font-size: 13px;
 }
 .receipt-row:last-child { border-bottom: 0; }
 .receipt-row span { color: var(--muted); }
@@ -692,125 +692,125 @@ font-size: 13px;
 /* Cards Grid */
 .cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
 .bank-card {
-border-radius: 18px;
-padding: 22px;
-color: #fff;
-background: linear-gradient(135deg, #06143d, #0755db);
-box-shadow: 0 10px 24px rgba(7, 85, 219, 0.2);
+ border-radius: 18px;
+ padding: 22px;
+ color: #fff;
+ background: linear-gradient(135deg, #06143d, #0755db);
+ box-shadow: 0 10px 24px rgba(7, 85, 219, 0.2);
 }
 .bank-card.locked { background: linear-gradient(135deg, #334155, #64748b); box-shadow: none; }
 
 /* Auth & Pending Screens */
 #loginScreen, #pendingScreen {
-min-height: 100vh;
-display: none;
-align-items: center;
-justify-content: center;
-padding: 20px;
-background: linear-gradient(135deg, #06143d, #0755db);
+ min-height: 100vh;
+ display: none;
+ align-items: center;
+ justify-content: center;
+ padding: 20px;
+ background: linear-gradient(135deg, #06143d, #0755db);
 }
 .login-card {
-width: 100%;
-max-width: 420px;
-background: #fff;
-padding: 36px;
-border-radius: 22px;
-box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+ width: 100%;
+ max-width: 420px;
+ background: #fff;
+ padding: 36px;
+ border-radius: 22px;
+ box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
 }
 .login-card h1 { color: var(--navy); text-align: center; margin: 0 0 6px; font-size: 24px; }
 .login-card p { color: var(--muted); text-align: center; font-size: 14px; margin: 0 0 14px; }
 .auth-tabs {
-display: grid;
-grid-template-columns: 1fr 1fr;
-gap: 6px;
-background: var(--bg);
-padding: 5px;
-border-radius: 12px;
-margin: 16px 0 18px;
+ display: grid;
+ grid-template-columns: 1fr 1fr;
+ gap: 6px;
+ background: var(--bg);
+ padding: 5px;
+ border-radius: 12px;
+ margin: 16px 0 18px;
 }
 .auth-tabs button {
-padding: 10px;
-border: 0;
-border-radius: 9px;
-background: transparent;
-color: var(--navy);
-font-weight: 700;
-font-size: 14px;
+ padding: 10px;
+ border: 0;
+ border-radius: 9px;
+ background: transparent;
+ color: var(--navy);
+ font-weight: 700;
+ font-size: 14px;
 }
 .auth-tabs button.active { background: var(--blue); color: #fff; }
 .login-card input {
-width: 100%;
-padding: 13px 14px;
-margin: 8px 0;
-border: 1px solid var(--border);
-border-radius: 10px;
-font-size: 15px;
+ width: 100%;
+ padding: 13px 14px;
+ margin: 8px 0;
+ border: 1px solid var(--border);
+ border-radius: 10px;
+ font-size: 15px;
 }
 .login-card input:focus { outline: none; border-color: var(--blue); }
 .login-card button.submit-btn {
-width: 100%;
-padding: 14px;
-margin-top: 8px;
-border: 0;
-border-radius: 10px;
-background: var(--blue);
-color: #fff;
-font-weight: 700;
-font-size: 15px;
+ width: 100%;
+ padding: 14px;
+ margin-top: 8px;
+ border: 0;
+ border-radius: 10px;
+ background: var(--blue);
+ color: #fff;
+ font-weight: 700;
+ font-size: 15px;
 }
 .login-card button.submit-btn:hover { background: var(--blue-hover); }
 #loginError { color: #c62828; font-size: 13px; min-height: 18px; margin: 8px 0 0; }
 #loginNotice { color: #07843d; font-size: 13px; min-height: 18px; margin: 4px 0 0; }
 .pending-badge {
-display: inline-block;
-background: var(--warn-bg);
-color: var(--warn-text);
-font-weight: 700;
-font-size: 13px;
-padding: 6px 14px;
-border-radius: 999px;
-margin: 8px auto 14px;
+ display: inline-block;
+ background: var(--warn-bg);
+ color: var(--warn-text);
+ font-weight: 700;
+ font-size: 13px;
+ padding: 6px 14px;
+ border-radius: 999px;
+ margin: 8px auto 14px;
 }
 .pending-actions { display: grid; gap: 10px; margin-top: 18px; }
 .pending-actions .secondary-btn {
-width: 100%;
-padding: 13px;
-border: 1px solid var(--border);
-border-radius: 10px;
-background: #f8faff;
-color: var(--navy);
-font-weight: 700;
+ width: 100%;
+ padding: 13px;
+ border: 1px solid var(--border);
+ border-radius: 10px;
+ background: #f8faff;
+ color: var(--navy);
+ font-weight: 700;
 }
 
 @media (max-width: 1024px) {
-.sidebar { width: 215px; }
-.content { grid-template-columns: 1fr; }
+ .sidebar { width: 215px; }
+ .content { grid-template-columns: 1fr; }
 }
 @media (max-width: 680px) {
-.app { display: block; }
-.sidebar { width: 100%; padding: 14px; display: block; }
-.brand { margin: 0 0 12px; font-size: 18px; }
-.logo { width: 40px; height: 40px; font-size: 22px; margin-bottom: 6px; }
-.nav { display: flex; overflow-x: auto; gap: 6px; padding-bottom: 4px; }
-.nav button { white-space: nowrap; padding: 9px 12px; }
-.security, .logout { display: none; }
-.main { padding: 14px; }
-.search { width: 100%; max-width: none; }
-.welcome { padding: 22px 20px; }
-.welcome h1 { font-size: 26px; }
-.balance { padding: 22px 18px; }
-.number { margin-left: 0; }
-.balances { gap: 16px; }
-.balances > div + div { padding-left: 16px; }
-.amount { font-size: clamp(22px, 5vw, 30px); }
-.disclaimer { flex-wrap: wrap; }
-.time { margin-left: 0; }
+ .app { display: block; }
+ .sidebar { width: 100%; padding: 14px; display: block; }
+ .brand { margin: 0 0 12px; font-size: 18px; }
+ .logo { width: 40px; height: 40px; font-size: 22px; margin-bottom: 6px; }
+ .nav { display: flex; overflow-x: auto; gap: 6px; padding-bottom: 4px; }
+ .nav button { white-space: nowrap; padding: 9px 12px; }
+ .security, .logout { display: none; }
+ .main { padding: 14px; }
+ .search { width: 100%; max-width: none; }
+ .welcome { padding: 22px 20px; }
+ .welcome h1 { font-size: 26px; }
+ .balance { padding: 22px 18px; }
+ .number { margin-left: 0; }
+ .balances { gap: 16px; }
+ .balances > div + div { padding-left: 16px; }
+ .amount { font-size: clamp(22px, 5vw, 30px); }
+ .disclaimer { flex-wrap: wrap; }
+ .time { margin-left: 0; }
 }
 @media print {
-body * { visibility: hidden; }
-#receiptModal, #receiptModal * { visibility: visible; }
-#receiptModal { position: fixed; inset: 0; background: #fff; }
-#receiptModal .no-print { display: none !important; }
+ body * { visibility: hidden; }
+ #receiptModal, #receiptModal * { visibility: visible; }
+ #receiptModal { position: fixed; inset: 0; background: #fff; }
+ #receiptModal .no-print { display: none !important; }
 }
 </style>
 </head>
@@ -818,434 +818,448 @@ body * { visibility: hidden; }
 
 <!-- Authentication Screen -->
 <div id="loginScreen">
-<div class="login-card">
-<div class="logo">M</div>
-<h1>Mateo WiZink Bank</h1>
-<p id="authSubtitle">Sign in to your digital banking portal</p>
+ <div class="login-card">
+ <div class="logo">M</div>
+ <h1>Mateo WiZink Bank</h1>
+ <p id="authSubtitle">Sign in to your digital banking portal</p>
 
-<div class="auth-tabs" role="tablist">
-<button type="button" id="tabSignIn" class="active">Sign In</button>
-<button type="button" id="tabRegister">Create Account</button>
-</div>
+ <div class="auth-tabs" role="tablist">
+ <button type="button" id="tabSignIn" class="active">Sign In</button>
+ <button type="button" id="tabRegister">Create Account</button>
+ </div>
 
-<form id="loginForm">
-<input type="text" id="registerName" placeholder="Full legal name" autocomplete="name" style="display:none">
-<input type="text" id="registerAccountName" placeholder="Account label (e.g. Mateo Checking)" style="display:none">
-<input type="tel" id="registerPhone" placeholder="Phone number (e.g. +34 612 345 678)" autocomplete="tel" style="display:none">
-<input type="email" id="loginEmail" placeholder="Email address" autocomplete="email" required>
-<input type="password" id="loginPassword" placeholder="Password (min. 6 characters)" autocomplete="current-password" required>
-<button type="submit" id="authSubmitBtn" class="submit-btn">Sign In</button>
-<p id="loginError"></p>
-<p id="loginNotice"></p>
-</form>
-</div>
+ <form id="loginForm">
+ <input type="text" id="registerName" placeholder="Full legal name" autocomplete="name" style="display:none">
+ <input type="text" id="registerAccountName" placeholder="Account label (e.g. Mateo Checking)" style="display:none">
+ <input type="tel" id="registerPhone" placeholder="Phone number (e.g. +34 612 345 678)" autocomplete="tel" style="display:none">
+ <input type="email" id="loginEmail" placeholder="Email address" autocomplete="email" required>
+ <input type="password" id="loginPassword" placeholder="Password (min. 6 characters)" autocomplete="current-password" required>
+ <button type="submit" id="authSubmitBtn" class="submit-btn">Sign In</button>
+ <p id="loginError"></p>
+ <p id="loginNotice"></p>
+ </form>
+ </div>
 </div>
 
 <!-- Pending Approval Screen -->
 <div id="pendingScreen">
-<div class="login-card" style="text-align:center">
-<div class="logo">M</div>
-<h1>Mateo WiZink Bank</h1>
-<div class="pending-badge">Awaiting Compliance Review</div>
-<p id="pendingMessage">Your account has been registered and is currently awaiting administrator approval before portal access is enabled.</p>
-<div class="pending-actions">
-<button type="button" id="refreshApprovalBtn" class="submit-btn">Check Approval Status</button>
-<button type="button" id="pendingLogoutBtn" class="secondary-btn">Sign Out</button>
-</div>
-</div>
+ <div class="login-card" style="text-align:center">
+ <div class="logo">M</div>
+ <h1>Mateo WiZink Bank</h1>
+ <div class="pending-badge">Awaiting Compliance Review</div>
+ <p id="pendingMessage">Your account has been registered and is currently awaiting administrator approval before portal access is enabled.</p>
+ <div class="pending-actions">
+ <button type="button" id="refreshApprovalBtn" class="submit-btn">Check Approval Status</button>
+ <button type="button" id="pendingLogoutBtn" class="secondary-btn">Sign Out</button>
+ </div>
+ </div>
 </div>
 
 <!-- Main Portal Shell -->
 <div class="app">
-<aside class="sidebar">
-<div class="brand">
-<div class="logo">M</div>
-Mateo WiZink<br>Bank
+ <aside class="sidebar">
+ <div class="brand">
+ <div class="logo">M</div>
+ Mateo WiZink<br>Bank
+ </div>
+
+ <nav class="nav">
+ <button class="active" data-nav="Account Overview" onclick="navigate('Account Overview', this)">
+ <span class="ico"><svg viewBox="0 0 24 24"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1V9.5z"/></svg></span>
+ Account Overview
+ </button>
+ <button data-nav="Transactions" onclick="navigate('Transactions', this)">
+ <span class="ico"><svg viewBox="0 0 24 24"><path d="M7 10l5-5 5 5M17 14l-5 5-5-5"/></svg></span>
+ Transactions
+ </button>
+ <button data-nav="My Accounts" onclick="navigate('My Accounts', this)">
+ <span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18"/></svg></span>
+ My Accounts
+ </button>
+ <button data-nav="Payments" onclick="navigate('Payments', this)">
+ <span class="ico"><svg viewBox="0 0 24 24"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg></span>
+ Payments
+ </button>
+ <button data-nav="Cards" onclick="navigate('Cards', this)">
+ <span class="ico"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg></span>
+ Cards
+ </button>
+ <button data-nav="Settings" onclick="navigate('Settings', this)">
+ <span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span>
+ Settings
+ </button>
+ <button data-nav="Support" onclick="navigate('Support', this)">
+ <span class="ico"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
+ Support
+ </button>
+ <button id="adminNavBtn" data-nav="Admin Panel" style="display:none" onclick="navigate('Admin Panel', this)">
+ <span class="ico"><svg viewBox="0 0 24 24"><path d="M12 2l3 7 7-3-3 12H5L2 6l7 3 3-7z"/></svg></span>
+ Admin Panel
+ </button>
+ </nav>
+
+ <div class="security">
+ <div class="shield">
+ <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+ </div>
+ <strong>Your security<br>is our priority</strong>
+ <p>Bank with confidence.</p>
+ <a href="#" onclick="event.preventDefault(); notice('256-bit TLS encryption and Supabase Row-Level Security (RLS) are active.')">Learn more →</a>
+ </div>
+
+ <div class="logout">
+ <button type="button" onclick="signOutUser()">
+ <svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+ Log Out
+ </button>
+ </div>
+ </aside>
+
+ <main class="main">
+ <header class="topbar">
+ <div class="search">
+ <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+ <input id="search" placeholder="Search transactions, references, recipients...">
+ </div>
+
+ <div class="user">
+ <div class="notif-wrap">
+ <button type="button" class="notif-btn" id="notifToggleBtn" aria-label="Notifications">
+ <svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+ <span class="notif-badge" id="notifCountBadge">0</span>
+ </button>
+ <div class="notif-dropdown" id="notifDropdown">
+ <h4>Account Notifications</h4>
+ <div id="notifList"></div>
+ </div>
+ </div>
+
+ <span class="last-login-pill" id="topbarLastLogin">Last login: First session</span>
+ <div class="avatar" id="userAvatar">MW</div>
+ <span id="userNameLabel">Account Holder</span>
+ <span class="role-badge" id="userRoleBadge" style="display:none">Admin</span>
+ </div>
+ </header>
+
+ <section class="welcome">
+ <small id="greetingTimeLabel">Good evening,</small>
+ <h1 id="welcomeHeading">Account Holder</h1>
+ <p id="welcomeSubtext">Here is your financial overview.</p>
+ <div class="meta-login" id="welcomeLastLogin">Last login: First session</div>
+ <div class="line"></div>
+ </section>
+
+ <!-- Administrator Panel -->
+ <section class="admin-panel" id="adminPanel">
+ <div class="admin-toolbar">
+ <h2>Customer Approval & Account Oversight</h2>
+ <div class="filter-group">
+ <button type="button" class="btn-secondary" style="border-radius:999px" onclick="refreshAdminDashboard()">↻ Refresh</button>
+ <button type="button" class="filter-btn active" data-filter="all">All</button>
+ <button type="button" class="filter-btn" data-filter="pending">Pending</button>
+ <button type="button" class="filter-btn" data-filter="approved">Approved</button>
+ <button type="button" class="filter-btn" data-filter="rejected">Rejected</button>
+ </div>
+ </div>
+
+ <div class="admin-table-wrap">
+ <table class="admin-table">
+ <thead>
+ <tr>
+ <th>Account Name</th>
+ <th>Customer Name</th>
+ <th>Email</th>
+ <th>Phone</th>
+ <th>Role</th>
+ <th>Available Balance</th>
+ <th>Status</th>
+ <th>Actions</th>
+ </tr>
+ </thead>
+ <tbody id="adminProfilesBody">
+ <tr><td colspan="8">Loading profiles...</td></tr>
+ </tbody>
+ </table>
+ </div>
+
+ <div class="admin-section">
+ <div class="admin-toolbar">
+ <h2>Admin Transaction Ledger Controls</h2>
+ <div class="filter-group">
+ <button type="button" class="filter-btn tx-filter-btn active" data-tx-filter="all">All</button>
+ <button type="button" class="filter-btn tx-filter-btn" data-tx-filter="pending">Pending</button>
+ <button type="button" class="filter-btn tx-filter-btn" data-tx-filter="completed">Completed</button>
+ <button type="button" class="filter-btn tx-filter-btn" data-tx-filter="declined">Declined/Rejected</button>
+ <button type="button" class="filter-btn tx-filter-btn" data-tx-filter="reversed">Reversed</button>
+ <button type="button" class="btn-primary" onclick="openAdjustBalanceModal(null, 'credit')">+ Credit Account</button>
+ <button type="button" class="btn-debit" style="padding:10px 14px;border-radius:10px" onclick="openAdjustBalanceModal(null, 'debit')">− Debit Account</button>
+ </div>
+ </div>
+
+ <div class="admin-table-wrap">
+ <table class="admin-table">
+ <thead>
+ <tr>
+ <th>Account / Customer</th>
+ <th>Description / Counterparty</th>
+ <th>Date & Time</th>
+ <th>Amount</th>
+ <th>Status</th>
+ <th>Admin Controls</th>
+ </tr>
+ </thead>
+ <tbody id="adminTransactionsBody">
+ <tr><td colspan="6">Loading transactions...</td></tr>
+ </tbody>
+ </table>
+ </div>
+ </div>
+ </section>
+
+ <!-- Subview Panel -->
+ <section class="subview-card" id="subviewCard">
+ <div class="trans-head">
+ <h2 id="subviewTitle">Section View</h2>
+ <button type="button" class="link-btn" onclick="navigate('Account Overview', document.querySelector('[data-nav=&quot;Account Overview&quot;]'))">← Back to Overview</button>
+ </div>
+ <div id="subviewBody"></div>
+ </section>
+
+ <!-- Overview Content -->
+ <section class="content" id="overviewContent">
+ <div>
+ <section class="balance">
+ <div class="account-header-row">
+ <div class="account-title">
+ <span class="wallet-icon">
+ <svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M16 12h.01"/></svg>
+ </span>
+ <span>
+ <span id="overviewAccountName">Premium Checking Account</span>
+ <span class="tier-badge" id="overviewTierBadge">Standard</span>
+ </span>
+ </div>
+ <select id="activeAccountSelect" class="account-switcher" style="display:none" aria-label="Select active account"></select>
+ </div>
+
+ <div class="number" id="overviewAccountMeta">•••• 4821　|　EUR</div>
+
+ <div class="balances">
+ <div>
+ <label>Available Balance</label>
+ <div class="amount" id="availableBalanceEl">€0.00</div>
+ </div>
+ <div>
+ <label>Current Balance</label>
+ <div class="amount" id="currentBalanceEl">€0.00</div>
+ </div>
+ </div>
+
+ <div class="actions">
+ <button type="button" class="pill" onclick="openTransferModal('payment')">Make a Payment</button>
+ <button type="button" class="pill outline" onclick="openTransferModal('transfer')">Transfer Money</button>
+ </div>
+ </section>
+
+ <section class="transactions">
+ <div class="trans-head">
+ <h2>Recent Transactions</h2>
+ <button type="button" class="link-btn" onclick="navigate('Transactions', document.querySelector('[data-nav=&quot;Transactions&quot;]'))">View All →</button>
+ </div>
+ <div id="overviewTransactionsList"></div>
+ </section>
+ </div>
+
+ <div>
+ <section class="quick">
+ <h2>Quick Actions</h2>
+ <div class="quick-grid">
+ <button type="button" onclick="openTransferModal('send')">
+ <span class="q-ico"><svg viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></span>
+ Send Money
+ </button>
+ <button type="button" onclick="navigate('Transactions')">
+ <span class="q-ico"><svg viewBox="0 0 24 24"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg></span>
+ Transactions
+ </button>
+ <button type="button" onclick="navigate('Cards')">
+ <span class="q-ico"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg></span>
+ Manage Cards
+ </button>
+ <button type="button" onclick="openTransferModal('savings')">
+ <span class="q-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span>
+ Savings Goal
+ </button>
+ <button type="button" onclick="openTransferModal('payment')">
+ <span class="q-ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span>
+ Pay a Bill
+ </button>
+ <button type="button" onclick="openProfileEditModal()">
+ <span class="q-ico"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
+ Update Profile
+ </button>
+ </div>
+ </section>
+
+ <section class="promo">
+ <h2>Bank Smarter<br>with Our Mobile App</h2>
+ <p>✓ Real-time balance & instant alerts</p>
+ <p>✓ Biometric card freeze & limits</p>
+ <p>✓ Instant SEPA & EUR transfers</p>
+ <button type="button" onclick="notice('Mateo WiZink Mobile is available for iOS and Android.')">Download the App →</button>
+ <div class="phone-graphic" aria-hidden="true">
+ <svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+ </div>
+ </section>
+ </div>
+ </section>
+
+ <footer class="disclaimer">
+ <span class="dot"></span>
+ <strong>Simulated Banking Environment: All account balances and ledger entries are for demonstration purposes and hold no real monetary value.</strong>
+ <span class="time" id="footerClock">Loading time...</span>
+ </footer>
+ </main>
 </div>
 
-<nav class="nav">
-<button class="active" data-nav="Account Overview" onclick="navigate('Account Overview', this)">
-<span class="ico"><svg viewBox="0 0 24 24"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1V9.5z"/></svg></span>
-Account Overview
-</button>
-<button data-nav="Transactions" onclick="navigate('Transactions', this)">
-<span class="ico"><svg viewBox="0 0 24 24"><path d="M7 10l5-5 5 5M17 14l-5 5-5-5"/></svg></span>
-Transactions
-</button>
-<button data-nav="My Accounts" onclick="navigate('My Accounts', this)">
-<span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18"/></svg></span>
-My Accounts
-</button>
-<button data-nav="Payments" onclick="navigate('Payments', this)">
-<span class="ico"><svg viewBox="0 0 24 24"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg></span>
-Payments
-</button>
-<button data-nav="Cards" onclick="navigate('Cards', this)">
-<span class="ico"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg></span>
-Cards
-</button>
-<button data-nav="Settings" onclick="navigate('Settings', this)">
-<span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span>
-Settings
-</button>
-<button data-nav="Support" onclick="navigate('Support', this)">
-<span class="ico"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
-Support
-</button>
-<button id="adminNavBtn" data-nav="Admin Panel" style="display:none" onclick="navigate('Admin Panel', this)">
-<span class="ico"><svg viewBox="0 0 24 24"><path d="M12 2l3 7 7-3-3 12H5L2 6l7 3 3-7z"/></svg></span>
-Admin Panel
-</button>
-</nav>
-
-<div class="security">
-<div class="shield">
-<svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
-</div>
-<strong>Your security<br>is our priority</strong>
-<p>Bank with confidence.</p>
-<a href="#" onclick="event.preventDefault(); notice('256-bit TLS encryption and Supabase Row-Level Security (RLS) are active.')">Learn more →</a>
-</div>
-
-<div class="logout">
-<button type="button" onclick="signOutUser()">
-<svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
-Log Out
-</button>
-</div>
-</aside>
-
-<main class="main">
-<header class="topbar">
-<div class="search">
-<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-<input id="search" placeholder="Search transactions, references, recipients...">
-</div>
-
-<div class="user">
-<div class="notif-wrap">
-<button type="button" class="notif-btn" id="notifToggleBtn" aria-label="Notifications">
-<svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
-<span class="notif-badge" id="notifCountBadge">0</span>
-</button>
-<div class="notif-dropdown" id="notifDropdown">
-<h4>Account Notifications</h4>
-<div id="notifList"></div>
-</div>
-</div>
-
-<span class="last-login-pill" id="topbarLastLogin">Last login: First session</span>
-<div class="avatar" id="userAvatar">MW</div>
-<span id="userNameLabel">Account Holder</span>
-<span class="role-badge" id="userRoleBadge" style="display:none">Admin</span>
-</div>
-</header>
-
-<section class="welcome">
-<small id="greetingTimeLabel">Good evening,</small>
-<h1 id="welcomeHeading">Account Holder</h1>
-<p id="welcomeSubtext">Here is your financial overview.</p>
-<div class="meta-login" id="welcomeLastLogin">Last login: First session</div>
-<div class="line"></div>
-</section>
-
-<!-- Administrator Panel -->
-<section class="admin-panel" id="adminPanel">
-<div class="admin-toolbar">
-<h2>Customer Approval & Account Oversight</h2>
-<div class="filter-group">
-<button type="button" class="btn-secondary" style="border-radius:999px" onclick="refreshAdminDashboard()">↻ Refresh</button>
-<button type="button" class="filter-btn active" data-filter="all">All</button>
-<button type="button" class="filter-btn" data-filter="pending">Pending</button>
-<button type="button" class="filter-btn" data-filter="approved">Approved</button>
-<button type="button" class="filter-btn" data-filter="rejected">Rejected</button>
-</div>
-</div>
-
-<div class="admin-table-wrap">
-<table class="admin-table">
-<thead>
-<tr>
-<th>Account Name</th>
-<th>Customer Name</th>
-<th>Email</th>
-<th>Phone</th>
-<th>Role</th>
-<th>Available Balance</th>
-<th>Status</th>
-<th>Actions</th>
-</tr>
-</thead>
-<tbody id="adminProfilesBody">
-<tr><td colspan="8">Loading profiles...</td></tr>
-</tbody>
-</table>
-</div>
-
-<div class="admin-section">
-<div class="admin-toolbar">
-<h2>Admin Transaction Ledger Controls</h2>
-<div class="filter-group">
-<button type="button" class="filter-btn tx-filter-btn active" data-tx-filter="all">All</button>
-<button type="button" class="filter-btn tx-filter-btn" data-tx-filter="pending">Pending</button>
-<button type="button" class="filter-btn tx-filter-btn" data-tx-filter="completed">Completed</button>
-<button type="button" class="filter-btn tx-filter-btn" data-tx-filter="declined">Declined/Rejected</button>
-<button type="button" class="filter-btn tx-filter-btn" data-tx-filter="reversed">Reversed</button>
-<button type="button" class="btn-primary" onclick="openAdjustBalanceModal(null, 'credit')">+ Credit Account</button>
-<button type="button" class="btn-debit" style="padding:10px 14px;border-radius:10px" onclick="openAdjustBalanceModal(null, 'debit')">− Debit Account</button>
-</div>
-</div>
-
-<div class="admin-table-wrap">
-<table class="admin-table">
-<thead>
-<tr>
-<th>Account / Customer</th>
-<th>Description / Counterparty</th>
-<th>Date & Time</th>
-<th>Amount</th>
-<th>Status</th>
-<th>Admin Controls</th>
-</tr>
-</thead>
-<tbody id="adminTransactionsBody">
-<tr><td colspan="6">Loading transactions...</td></tr>
-</tbody>
-</table>
-</div>
-</div>
-</section>
-
-<!-- Subview Panel -->
-<section class="subview-card" id="subviewCard">
-<div class="trans-head">
-<h2 id="subviewTitle">Section View</h2>
-<button type="button" class="link-btn" onclick="navigate('Account Overview', document.querySelector('[data-nav=&quot;Account Overview&quot;]'))">← Back to Overview</button>
-</div>
-<div id="subviewBody"></div>
-</section>
-
-<!-- Overview Content -->
-<section class="content" id="overviewContent">
-<div>
-<section class="balance">
-<div class="account-header-row">
-<div class="account-title">
-<span class="wallet-icon">
-<svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M16 12h.01"/></svg>
-</span>
-<span>
-<span id="overviewAccountName">Premium Checking Account</span>
-<span class="tier-badge" id="overviewTierBadge">Standard</span>
-</span>
-</div>
-<select id="activeAccountSelect" class="account-switcher" style="display:none" aria-label="Select active account"></select>
-</div>
-
-<div class="number" id="overviewAccountMeta">•••• 4821　|　EUR</div>
-
-<div class="balances">
-<div>
-<label>Available Balance</label>
-<div class="amount" id="availableBalanceEl">€0.00</div>
-</div>
-<div>
-<label>Current Balance</label>
-<div class="amount" id="currentBalanceEl">€0.00</div>
-</div>
-</div>
-
-<div class="actions">
-<button type="button" class="pill" onclick="openTransferModal('payment')">Make a Payment</button>
-<button type="button" class="pill outline" onclick="openTransferModal('transfer')">Transfer Money</button>
-</div>
-</section>
-
-<section class="transactions">
-<div class="trans-head">
-<h2>Recent Transactions</h2>
-<button type="button" class="link-btn" onclick="navigate('Transactions', document.querySelector('[data-nav=&quot;Transactions&quot;]'))">View All →</button>
-</div>
-<div id="overviewTransactionsList"></div>
-</section>
-</div>
-
-<div>
-<section class="quick">
-<h2>Quick Actions</h2>
-<div class="quick-grid">
-<button type="button" onclick="openTransferModal('send')">
-<span class="q-ico"><svg viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></span>
-Send Money
-</button>
-<button type="button" onclick="navigate('Transactions')">
-<span class="q-ico"><svg viewBox="0 0 24 24"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg></span>
-Transactions
-</button>
-<button type="button" onclick="navigate('Cards')">
-<span class="q-ico"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg></span>
-Manage Cards
-</button>
-<button type="button" onclick="openTransferModal('savings')">
-<span class="q-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span>
-Savings Goal
-</button>
-<button type="button" onclick="openTransferModal('payment')">
-<span class="q-ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span>
-Pay a Bill
-</button>
-<button type="button" onclick="openProfileEditModal()">
-<span class="q-ico"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
-Update Profile
-</button>
-</div>
-</section>
-
-<section class="promo">
-<h2>Bank Smarter<br>with Our Mobile App</h2>
-<p>✓ Real-time balance & instant alerts</p>
-<p>✓ Biometric card freeze & limits</p>
-<p>✓ Instant SEPA & EUR transfers</p>
-<button type="button" onclick="notice('Mateo WiZink Mobile is available for iOS and Android.')">Download the App →</button>
-<div class="phone-graphic" aria-hidden="true">
-<svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
-</div>
-</section>
-</div>
-</section>
-
-<footer class="disclaimer">
-<span class="dot"></span>
-<strong>Simulated Banking Environment: All account balances and ledger entries are for demonstration purposes and hold no real monetary value.</strong>
-<span class="time" id="footerClock">Loading time...</span>
-</footer>
-</main>
-</div>
-
-<!-- Customer Transfer / Payment Modal (No Date/Time Picker for Customers) -->
+<!-- Customer Send Money / Transfer Modal with Expanded Fields -->
 <div class="modal-backdrop" id="transferModal">
-<div class="modal-card">
-<h3 id="transferModalTitle">Transfer Money</h3>
-<p id="transferModalSubtitle">Transfers are timestamped automatically upon submission and start as pending until reviewed by an administrator.</p>
-<form id="transferForm">
-<div class="field-group" id="transferSourceAccountGroup" style="display:none">
-<label for="transferSourceAccount">From Account</label>
-<select id="transferSourceAccount"></select>
-</div>
-<div class="field-group" id="transferTargetAccountGroup" style="display:none">
-<label for="transferTargetAccount">Recipient Customer Account (Optional)</label>
-<select id="transferTargetAccount"></select>
-</div>
-<div class="field-group">
-<label for="transferRecipient">Recipient / Payee / Goal</label>
-<input type="text" id="transferRecipient" placeholder="e.g. Elena Gómez or Savings Vault" required>
-<div class="preview-box" id="recipientPreviewBox">Receiver Account Name: <strong>—</strong></div>
-</div>
-<div class="field-group">
-<label for="transferAmount">Amount (EUR)</label>
-<input type="number" id="transferAmount" step="0.01" min="0.01" placeholder="100.00" required>
-</div>
-<div class="modal-actions">
-<button type="button" class="btn-secondary" onclick="closeModal('transferModal')">Cancel</button>
-<button type="submit" class="btn-primary">Submit Transaction</button>
-</div>
-</form>
-</div>
+ <div class="modal-card">
+ <h3 id="transferModalTitle">Send Money</h3>
+ <p id="transferModalSubtitle">Enter recipient details, account number, amount, and description below. Submitted transfers start as pending until compliance review.</p>
+ <form id="transferForm">
+ <div class="field-group" id="transferSourceAccountGroup" style="display:none">
+ <label for="transferSourceAccount">From Account</label>
+ <select id="transferSourceAccount"></select>
+ </div>
+ <div class="field-group" id="transferTargetAccountGroup" style="display:none">
+ <label for="transferTargetAccount">Select Registered Recipient Account (Optional)</label>
+ <select id="transferTargetAccount"></select>
+ </div>
+
+ <!-- Explicit Required Customer Transfer Fields -->
+ <div class="field-group">
+ <label for="transferRecipient">Account Name (Beneficiary)</label>
+ <input type="text" id="transferRecipient" placeholder="e.g. Elena Gómez or Mateo Savings Vault" required>
+ <div class="preview-box" id="recipientPreviewBox">Receiver Account Name: <strong>—</strong></div>
+ </div>
+
+ <div class="field-group">
+ <label for="transferAccountNumber">Account Number (IBAN / Internal ID)</label>
+ <input type="text" id="transferAccountNumber" placeholder="e.g. ES91 2100 0418 4502 0005 6789 or MWB-4821" required>
+ </div>
+
+ <div class="field-group">
+ <label for="transferAmount">Amount (EUR)</label>
+ <input type="number" id="transferAmount" step="0.01" min="0.01" placeholder="100.00" required>
+ </div>
+
+ <div class="field-group">
+ <label for="transferDescription">Description / Reference Note</label>
+ <input type="text" id="transferDescription" placeholder="e.g. Invoice payment, rent settlement, or personal transfer" required>
+ </div>
+
+ <div class="modal-actions">
+ <button type="button" class="btn-secondary" onclick="closeModal('transferModal')">Cancel</button>
+ <button type="submit" class="btn-primary">Submit Transaction</button>
+ </div>
+ </form>
+ </div>
 </div>
 
 <!-- Transaction Receipt Modal -->
 <div class="modal-backdrop" id="receiptModal">
-<div class="modal-card">
-<h3>Transaction Receipt</h3>
-<p>Official Mateo WiZink Bank simulated ledger record.</p>
-<div class="receipt-box" id="receiptBody"></div>
-<div class="modal-actions no-print">
-<button type="button" class="btn-secondary" onclick="closeModal('receiptModal')">Close</button>
-<button type="button" class="btn-primary" onclick="window.print()">Print / Save PDF</button>
-</div>
-</div>
+ <div class="modal-card">
+ <h3>Transaction Receipt</h3>
+ <p>Official Mateo WiZink Bank simulated ledger record.</p>
+ <div class="receipt-box" id="receiptBody"></div>
+ <div class="modal-actions no-print">
+ <button type="button" class="btn-secondary" onclick="closeModal('receiptModal')">Close</button>
+ <button type="button" class="btn-primary" onclick="window.print()">Print / Save PDF</button>
+ </div>
+ </div>
 </div>
 
 <!-- Admin Credit / Debit Customer Modal -->
 <div class="modal-backdrop" id="adjustBalanceModal">
-<div class="modal-card">
-<h3 id="adjustBalanceTitle">Credit / Debit Customer Account</h3>
-<p>Adjust a customer account balance and record an administrative ledger transaction.</p>
-<form id="adjustBalanceForm">
-<div class="field-group">
-<label for="adjustCustomerSelect">Customer Account</label>
-<select id="adjustCustomerSelect" required></select>
-</div>
-<div class="field-group">
-<label for="adjustDirection">Operation Type</label>
-<select id="adjustDirection" required>
-<option value="credit">Credit (+ Add Funds)</option>
-<option value="debit">Debit (− Deduct Funds)</option>
-</select>
-</div>
-<div class="field-group">
-<label for="adjustAmount">Amount (EUR)</label>
-<input type="number" id="adjustAmount" step="0.01" min="0.01" placeholder="250.00" required>
-</div>
-<div class="field-group">
-<label for="adjustNote">Reason / Description</label>
-<input type="text" id="adjustNote" placeholder="Administrative adjustment" required>
-</div>
-<div class="field-group">
-<label for="adjustDateTime">Transaction Date & Time</label>
-<input type="datetime-local" id="adjustDateTime" required>
-</div>
-<div class="modal-actions">
-<button type="button" class="btn-secondary" onclick="closeModal('adjustBalanceModal')">Cancel</button>
-<button type="submit" class="btn-primary">Apply Adjustment</button>
-</div>
-</form>
-</div>
+ <div class="modal-card">
+ <h3 id="adjustBalanceTitle">Credit / Debit Customer Account</h3>
+ <p>Adjust a customer account balance and record an administrative ledger transaction.</p>
+ <form id="adjustBalanceForm">
+ <div class="field-group">
+ <label for="adjustCustomerSelect">Customer Account</label>
+ <select id="adjustCustomerSelect" required></select>
+ </div>
+ <div class="field-group">
+ <label for="adjustDirection">Operation Type</label>
+ <select id="adjustDirection" required>
+ <option value="credit">Credit (+ Add Funds)</option>
+ <option value="debit">Debit (− Deduct Funds)</option>
+ </select>
+ </div>
+ <div class="field-group">
+ <label for="adjustAmount">Amount (EUR)</label>
+ <input type="number" id="adjustAmount" step="0.01" min="0.01" placeholder="250.00" required>
+ </div>
+ <div class="field-group">
+ <label for="adjustNote">Reason / Description</label>
+ <input type="text" id="adjustNote" placeholder="Administrative adjustment" required>
+ </div>
+ <div class="field-group">
+ <label for="adjustDateTime">Transaction Date & Time</label>
+ <input type="datetime-local" id="adjustDateTime" required>
+ </div>
+ <div class="modal-actions">
+ <button type="button" class="btn-secondary" onclick="closeModal('adjustBalanceModal')">Cancel</button>
+ <button type="submit" class="btn-primary">Apply Adjustment</button>
+ </div>
+ </form>
+ </div>
 </div>
 
 <!-- Admin-Only Edit Transaction Date/Time Modal -->
 <div class="modal-backdrop" id="editTxDateModal">
-<div class="modal-card">
-<h3>Edit Transaction Date & Time (Admin)</h3>
-<p id="editTxDescLabel">Update ledger timestamp for this transaction.</p>
-<form id="editTxDateForm">
-<input type="hidden" id="editTxId">
-<div class="field-group">
-<label for="editTxDateTimeInput">New Date & Time</label>
-<input type="datetime-local" id="editTxDateTimeInput" required>
-</div>
-<div class="modal-actions">
-<button type="button" class="btn-secondary" onclick="closeModal('editTxDateModal')">Cancel</button>
-<button type="submit" class="btn-primary">Save Date & Time</button>
-</div>
-</form>
-</div>
+ <div class="modal-card">
+ <h3>Edit Transaction Date & Time (Admin)</h3>
+ <p id="editTxDescLabel">Update ledger timestamp for this transaction.</p>
+ <form id="editTxDateForm">
+ <input type="hidden" id="editTxId">
+ <div class="field-group">
+ <label for="editTxDateTimeInput">New Date & Time</label>
+ <input type="datetime-local" id="editTxDateTimeInput" required>
+ </div>
+ <div class="modal-actions">
+ <button type="button" class="btn-secondary" onclick="closeModal('editTxDateModal')">Cancel</button>
+ <button type="submit" class="btn-primary">Save Date & Time</button>
+ </div>
+ </form>
+ </div>
 </div>
 
 <!-- Profile Edit Modal -->
 <div class="modal-backdrop" id="profileModal">
-<div class="modal-card">
-<h3>Update Profile & Account Name</h3>
-<p>Update your primary account display label, legal name, and phone number.</p>
-<form id="profileForm">
-<div class="field-group">
-<label for="profileAccountNameInput">Account Name</label>
-<input type="text" id="profileAccountNameInput" placeholder="e.g. Mateo Premium Checking" required>
-</div>
-<div class="field-group">
-<label for="profileNameInput">Full Name</label>
-<input type="text" id="profileNameInput" required>
-</div>
-<div class="field-group">
-<label for="profilePhoneInput">Phone</label>
-<input type="text" id="profilePhoneInput">
-</div>
-<div class="modal-actions">
-<button type="button" class="btn-secondary" onclick="closeModal('profileModal')">Cancel</button>
-<button type="submit" class="btn-primary">Save Profile</button>
-</div>
-</form>
-</div>
+ <div class="modal-card">
+ <h3>Update Profile & Account Name</h3>
+ <p>Update your primary account display label, legal name, and phone number.</p>
+ <form id="profileForm">
+ <div class="field-group">
+ <label for="profileAccountNameInput">Account Name</label>
+ <input type="text" id="profileAccountNameInput" placeholder="e.g. Mateo Premium Checking" required>
+ </div>
+ <div class="field-group">
+ <label for="profileNameInput">Full Name</label>
+ <input type="text" id="profileNameInput" required>
+ </div>
+ <div class="field-group">
+ <label for="profilePhoneInput">Phone</label>
+ <input type="text" id="profilePhoneInput">
+ </div>
+ <div class="modal-actions">
+ <button type="button" class="btn-secondary" onclick="closeModal('profileModal')">Cancel</button>
+ <button type="submit" class="btn-primary">Save Profile</button>
+ </div>
+ </form>
+ </div>
 </div>
 
 <div class="toast" id="toast"></div>
@@ -1259,113 +1273,113 @@ const STORAGE_PREFIX_STATE = "mateo_wizink_portal_state_v3_";
 const STORAGE_PREFIX_LOGIN = "mateo_wizink_last_login_v3_";
 
 function notice(message) {
-const box = document.getElementById("toast");
-box.textContent = message;
-box.style.display = "block";
-clearTimeout(window.toastTimer);
-window.toastTimer = setTimeout(() => { box.style.display = "none"; }, 3600);
+ const box = document.getElementById("toast");
+ box.textContent = message;
+ box.style.display = "block";
+ clearTimeout(window.toastTimer);
+ window.toastTimer = setTimeout(() => { box.style.display = "none"; }, 3600);
 }
 
 function escapeHtml(value) {
-return String(value ?? "")
-.replaceAll("&", "&amp;")
-.replaceAll("<", "&lt;")
-.replaceAll(">", "&gt;")
-.replaceAll('"', "&quot;");
+ return String(value ?? "")
+ .replaceAll("&", "&amp;")
+ .replaceAll("<", "&lt;")
+ .replaceAll(">", "&gt;")
+ .replaceAll('"', "&quot;");
 }
 
 function formatEur(amount) {
-const num = Number(amount);
-const safe = Number.isFinite(num) ? num : 0;
-return "€" + safe.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+ const num = Number(amount);
+ const safe = Number.isFinite(num) ? num : 0;
+ return "€" + safe.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 }
 
 function resolveAccountName(profile, account, fallbackEmail, fallbackName) {
-return (
-(account && account.account_name && String(account.account_name).trim()) ||
-(profile && profile.account_name && String(profile.account_name).trim()) ||
-(profile && profile.full_name && String(profile.full_name).trim()) ||
-(fallbackName && String(fallbackName).trim()) ||
-(fallbackEmail ? String(fallbackEmail).split("@")[0] : "Customer Account")
-);
+ return (
+ (account && account.account_name && String(account.account_name).trim()) ||
+ (profile && profile.account_name && String(profile.account_name).trim()) ||
+ (profile && profile.full_name && String(profile.full_name).trim()) ||
+ (fallbackName && String(fallbackName).trim()) ||
+ (fallbackEmail ? String(fallbackEmail).split("@")[0] : "Customer Account")
+ );
 }
 
 function getTimeGreeting(date = new Date()) {
-const hour = date.getHours();
-if (hour < 12) return "Good morning,";
-if (hour < 18) return "Good afternoon,";
-if (hour < 22) return "Good evening,";
-return "Good night,";
+ const hour = date.getHours();
+ if (hour < 12) return "Good morning,";
+ if (hour < 18) return "Good afternoon,";
+ if (hour < 22) return "Good evening,";
+ return "Good night,";
 }
 
 function formatDateTimeDisplay(isoOrLocal) {
-const d = isoOrLocal ? new Date(isoOrLocal) : new Date();
-if (Number.isNaN(d.getTime())) return String(isoOrLocal || "—");
-return d.toLocaleString("en-US", {
-month: "short",
-day: "numeric",
-year: "numeric",
-hour: "2-digit",
-minute: "2-digit"
-});
+ const d = isoOrLocal ? new Date(isoOrLocal) : new Date();
+ if (Number.isNaN(d.getTime())) return String(isoOrLocal || "—");
+ return d.toLocaleString("en-US", {
+ month: "short",
+ day: "numeric",
+ year: "numeric",
+ hour: "2-digit",
+ minute: "2-digit"
+ });
 }
 
 function toDatetimeLocalValue(isoOrLocal) {
-const d = isoOrLocal ? new Date(isoOrLocal) : new Date();
-const valid = Number.isNaN(d.getTime()) ? new Date() : d;
-const pad = (n) => String(n).padStart(2, "0");
-return `${valid.getFullYear()}-${pad(valid.getMonth() + 1)}-${pad(valid.getDate())}T${pad(valid.getHours())}:${pad(valid.getMinutes())}`;
+ const d = isoOrLocal ? new Date(isoOrLocal) : new Date();
+ const valid = Number.isNaN(d.getTime()) ? new Date() : d;
+ const pad = (n) => String(n).padStart(2, "0");
+ return `${valid.getFullYear()}-${pad(valid.getMonth() + 1)}-${pad(valid.getDate())}T${pad(valid.getHours())}:${pad(valid.getMinutes())}`;
 }
 
 function updateClockAndGreeting() {
-const now = new Date();
-document.getElementById("greetingTimeLabel").textContent = getTimeGreeting(now);
-document.getElementById("footerClock").textContent = now.toLocaleString("en-US", {
-month: "short",
-day: "numeric",
-year: "numeric",
-hour: "2-digit",
-minute: "2-digit"
-});
+ const now = new Date();
+ document.getElementById("greetingTimeLabel").textContent = getTimeGreeting(now);
+ document.getElementById("footerClock").textContent = now.toLocaleString("en-US", {
+ month: "short",
+ day: "numeric",
+ year: "numeric",
+ hour: "2-digit",
+ minute: "2-digit"
+ });
 }
 updateClockAndGreeting();
 setInterval(updateClockAndGreeting, 30000);
 
 function getDefaultPortalState() {
-return {
-availableBalance: 0.00,
-currentBalance: 0.00,
-cards: [
-{ id: "card-1", label: "WiZink Platinum Debit", last4: "4821", limit: 5000, locked: false },
-{ id: "card-2", label: "EUR Virtual Travel Card", last4: "9034", limit: 2500, locked: false }
-],
-transactions: []
-};
+ return {
+ availableBalance: 0.00,
+ currentBalance: 0.00,
+ cards: [
+ { id: "card-1", label: "WiZink Platinum Debit", last4: "4821", limit: 5000, locked: false },
+ { id: "card-2", label: "EUR Virtual Travel Card", last4: "9034", limit: 2500, locked: false }
+ ],
+ transactions: []
+ };
 }
 
 function loadPortalState(userId) {
-if (!userId) return getDefaultPortalState();
-try {
-const raw = localStorage.getItem(STORAGE_PREFIX_STATE + userId);
-if (!raw) return getDefaultPortalState();
-const parsed = JSON.parse(raw);
-const defaults = getDefaultPortalState();
-return {
-...defaults,
-...parsed,
-availableBalance: Number.isFinite(Number(parsed.availableBalance)) ? Number(parsed.availableBalance) : 0,
-currentBalance: Number.isFinite(Number(parsed.currentBalance)) ? Number(parsed.currentBalance) : 0,
-cards: Array.isArray(parsed.cards) && parsed.cards.length ? parsed.cards : defaults.cards,
-transactions: Array.isArray(parsed.transactions) ? parsed.transactions : []
-};
-} catch {
-return getDefaultPortalState();
-}
+ if (!userId) return getDefaultPortalState();
+ try {
+ const raw = localStorage.getItem(STORAGE_PREFIX_STATE + userId);
+ if (!raw) return getDefaultPortalState();
+ const parsed = JSON.parse(raw);
+ const defaults = getDefaultPortalState();
+ return {
+ ...defaults,
+ ...parsed,
+ availableBalance: Number.isFinite(Number(parsed.availableBalance)) ? Number(parsed.availableBalance) : 0,
+ currentBalance: Number.isFinite(Number(parsed.currentBalance)) ? Number(parsed.currentBalance) : 0,
+ cards: Array.isArray(parsed.cards) && parsed.cards.length ? parsed.cards : defaults.cards,
+ transactions: Array.isArray(parsed.transactions) ? parsed.transactions : []
+ };
+ } catch {
+ return getDefaultPortalState();
+ }
 }
 
 function savePortalState(state) {
-if (!currentUserId) return;
-localStorage.setItem(STORAGE_PREFIX_STATE + currentUserId, JSON.stringify(state));
+ if (!currentUserId) return;
+ localStorage.setItem(STORAGE_PREFIX_STATE + currentUserId, JSON.stringify(state));
 }
 
 let portalState = getDefaultPortalState();
@@ -1375,262 +1389,264 @@ let profilesByIdCache = {};
 let realtimeChannel = null;
 
 function normalizeDbTransaction(tx, account) {
-const ownerProfile = account ? profilesByIdCache[account.user_id] : null;
-const resolvedAcctName = resolveAccountName(
-ownerProfile,
-account,
-ownerProfile?.email || (account?.user_id === currentUserId ? currentUserEmail : ""),
-ownerProfile?.full_name || (account?.user_id === currentUserId ? currentUserDisplayName : "Customer Account")
-);
-return {
-id: tx.id,
-accountId: tx.account_id,
-targetUserId: tx.target_user_id || null,
-accountEmail: ownerProfile?.email || (account?.user_id === currentUserId ? currentUserEmail : "") || "account@portal.local",
-accountName: resolvedAcctName,
-recipientName: tx.recipient_name || "",
-title: tx.title || "Transaction",
-category: tx.category || "transfer",
-direction: tx.direction === "credit" ? "credit" : "debit",
-amount: Number(tx.amount) || 0,
-currency: tx.currency || account?.currency || "EUR",
-date: tx.occurred_at || tx.created_at || new Date().toISOString(),
-status: tx.status || "pending",
-balanceApplied: Boolean(tx.balance_applied),
-reference: tx.reference || tx.id?.slice(0, 12)?.toUpperCase() || "N/A"
-};
+ const ownerProfile = account ? profilesByIdCache[account.user_id] : null;
+ const resolvedAcctName = resolveAccountName(
+ ownerProfile,
+ account,
+ ownerProfile?.email || (account?.user_id === currentUserId ? currentUserEmail : ""),
+ ownerProfile?.full_name || (account?.user_id === currentUserId ? currentUserDisplayName : "Customer Account")
+ );
+ return {
+ id: tx.id,
+ accountId: tx.account_id,
+ targetUserId: tx.target_user_id || null,
+ accountEmail: ownerProfile?.email || (account?.user_id === currentUserId ? currentUserEmail : "") || "account@portal.local",
+ accountName: resolvedAcctName,
+ recipientName: tx.recipient_name || "",
+ accountNumber: tx.account_number || tx.target_account_number || "",
+ description: tx.description || tx.title || "Transaction",
+ title: tx.title || tx.description || "Transaction",
+ category: tx.category || "transfer",
+ direction: tx.direction === "credit" ? "credit" : "debit",
+ amount: Number(tx.amount) || 0,
+ currency: tx.currency || account?.currency || "EUR",
+ date: tx.occurred_at || tx.created_at || new Date().toISOString(),
+ status: tx.status || "pending",
+ balanceApplied: Boolean(tx.balance_applied),
+ reference: tx.reference || tx.id?.slice(0, 12)?.toUpperCase() || "N/A"
+ };
 }
 
 function getOwnAccounts() {
-return accountsCache.filter((a) => a.user_id === currentUserId);
+ return accountsCache.filter((a) => a.user_id === currentUserId);
 }
 
 function getActiveAccount() {
-const own = getOwnAccounts();
-if (!own.length) return accountsCache[0] || null;
-if (selectedAccountId) {
-const found = own.find((a) => a.id === selectedAccountId);
-if (found) return found;
-}
-const primary = own.find((a) => a.is_primary) || own[0];
-selectedAccountId = primary.id;
-return primary;
+ const own = getOwnAccounts();
+ if (!own.length) return accountsCache[0] || null;
+ if (selectedAccountId) {
+ const found = own.find((a) => a.id === selectedAccountId);
+ if (found) return found;
+ }
+ const primary = own.find((a) => a.is_primary) || own[0];
+ selectedAccountId = primary.id;
+ return primary;
 }
 
 function updateActiveAccountDisplay() {
-const ownAccounts = getOwnAccounts();
-const switcher = document.getElementById("activeAccountSelect");
-if (ownAccounts.length > 1) {
-switcher.style.display = "inline-block";
-switcher.innerHTML = ownAccounts.map((a) => {
-const label = `${a.account_name || "Checking"} (•••• ${a.last_four || "4821"})`;
-return `<option value="${escapeHtml(a.id)}" ${a.id === selectedAccountId ? "selected" : ""}>${escapeHtml(label)}</option>`;
-}).join("");
-} else {
-switcher.style.display = "none";
-}
+ const ownAccounts = getOwnAccounts();
+ const switcher = document.getElementById("activeAccountSelect");
+ if (ownAccounts.length > 1) {
+ switcher.style.display = "inline-block";
+ switcher.innerHTML = ownAccounts.map((a) => {
+ const label = `${a.account_name || "Checking"} (•••• ${a.last_four || "4821"})`;
+ return `<option value="${escapeHtml(a.id)}" ${a.id === selectedAccountId ? "selected" : ""}>${escapeHtml(label)}</option>`;
+ }).join("");
+ } else {
+ switcher.style.display = "none";
+ }
 
-const activeAcct = getActiveAccount();
-const activeProfile = profilesByIdCache[currentUserId] || null;
-currentUserAccountName = resolveAccountName(activeProfile, activeAcct, currentUserEmail, currentUserDisplayName);
+ const activeAcct = getActiveAccount();
+ const activeProfile = profilesByIdCache[currentUserId] || null;
+ currentUserAccountName = resolveAccountName(activeProfile, activeAcct, currentUserEmail, currentUserDisplayName);
 
-if (activeAcct) {
-const pendingDebits = portalState.transactions
-.filter((tx) =>
-tx.accountId === activeAcct.id &&
-String(tx.status).toLowerCase() === "pending" &&
-tx.direction === "debit"
-)
-.reduce((sum, tx) => sum + (Number(tx.amount) || 0), 0);
+ if (activeAcct) {
+ const pendingDebits = portalState.transactions
+ .filter((tx) =>
+ tx.accountId === activeAcct.id &&
+ String(tx.status).toLowerCase() === "pending" &&
+ tx.direction === "debit"
+ )
+ .reduce((sum, tx) => sum + (Number(tx.amount) || 0), 0);
 
-portalState.currentBalance = Number(activeAcct.current_balance ?? 0);
-portalState.availableBalance = Number((portalState.currentBalance - pendingDebits).toFixed(2));
-document.getElementById("overviewAccountName").textContent = currentUserAccountName;
-document.getElementById("overviewTierBadge").textContent = activeAcct.tier || "Standard";
-const last4 = activeAcct.last_four || "4821";
-const curr = activeAcct.currency || "EUR";
-document.getElementById("overviewAccountMeta").textContent = `•••• ${last4}　|　${curr}　|　${activeAcct.account_type || "checking"}`;
-} else {
-portalState.availableBalance = 0;
-portalState.currentBalance = 0;
-document.getElementById("overviewAccountName").textContent = currentUserAccountName;
-document.getElementById("overviewTierBadge").textContent = "Standard";
-document.getElementById("overviewAccountMeta").textContent = `•••• 4821　|　EUR`;
-}
+ portalState.currentBalance = Number(activeAcct.current_balance ?? 0);
+ portalState.availableBalance = Number((portalState.currentBalance - pendingDebits).toFixed(2));
+ document.getElementById("overviewAccountName").textContent = currentUserAccountName;
+ document.getElementById("overviewTierBadge").textContent = activeAcct.tier || "Standard";
+ const last4 = activeAcct.last_four || "4821";
+ const curr = activeAcct.currency || "EUR";
+ document.getElementById("overviewAccountMeta").textContent = `•••• ${last4}　|　${curr}　|　${activeAcct.account_type || "checking"}`;
+ } else {
+ portalState.availableBalance = 0;
+ portalState.currentBalance = 0;
+ document.getElementById("overviewAccountName").textContent = currentUserAccountName;
+ document.getElementById("overviewTierBadge").textContent = "Standard";
+ document.getElementById("overviewAccountMeta").textContent = `•••• 4821　|　EUR`;
+ }
 }
 
 document.getElementById("activeAccountSelect").addEventListener("change", (e) => {
-selectedAccountId = e.target.value;
-updateActiveAccountDisplay();
-renderAllBalancesAndTransactions();
+ selectedAccountId = e.target.value;
+ updateActiveAccountDisplay();
+ renderAllBalancesAndTransactions();
 });
 
 async function syncPortalDataFromSupabase() {
-if (!currentUserId) return;
+ if (!currentUserId) return;
 
-const { data: profs } = await mateoClient
-.from("profiles")
-.select("*")
-.order("created_at", { ascending: false });
+ const { data: profs } = await mateoClient
+ .from("profiles")
+ .select("*")
+ .order("created_at", { ascending: false });
 
-if (profs && profs.length) {
-allProfilesCache = profs;
-profilesByIdCache = Object.fromEntries(profs.map((p) => [p.id, p]));
-} else {
-profilesByIdCache[currentUserId] = {
-id: currentUserId,
-email: currentUserEmail,
-full_name: currentUserDisplayName,
-account_name: currentUserAccountName
-};
-}
+ if (profs && profs.length) {
+ allProfilesCache = profs;
+ profilesByIdCache = Object.fromEntries(profs.map((p) => [p.id, p]));
+ } else {
+ profilesByIdCache[currentUserId] = {
+ id: currentUserId,
+ email: currentUserEmail,
+ full_name: currentUserDisplayName,
+ account_name: currentUserAccountName
+ };
+ }
 
-let accountsQuery = mateoClient
-.from("accounts")
-.select("id, user_id, account_name, tier, account_type, account_number_full, last_four, currency, available_balance, current_balance, is_primary, status, created_at")
-.order("created_at", { ascending: true });
+ let accountsQuery = mateoClient
+ .from("accounts")
+ .select("id, user_id, account_name, tier, account_type, account_number_full, last_four, currency, available_balance, current_balance, is_primary, status, created_at")
+ .order("created_at", { ascending: true });
 
-if (currentRole !== "admin") {
-accountsQuery = accountsQuery.eq("user_id", currentUserId);
-}
+ if (currentRole !== "admin") {
+ accountsQuery = accountsQuery.eq("user_id", currentUserId);
+ }
 
-const { data: accts, error: acctsErr } = await accountsQuery;
-if (acctsErr) {
-notice(`Could not load accounts: ${acctsErr.message}`);
-return;
-}
+ const { data: accts, error: acctsErr } = await accountsQuery;
+ if (acctsErr) {
+ notice(`Could not load accounts: ${acctsErr.message}`);
+ return;
+ }
 
-accountsCache = accts || [];
-const accountsById = Object.fromEntries(accountsCache.map((a) => [a.id, a]));
-const accountIds = accountsCache.map((a) => a.id);
+ accountsCache = accts || [];
+ const accountsById = Object.fromEntries(accountsCache.map((a) => [a.id, a]));
+ const accountIds = accountsCache.map((a) => a.id);
 
-if (accountIds.length > 0) {
-const { data: txRows, error: txErr } = await mateoClient
-.from("transactions")
-.select("*")
-.in("account_id", accountIds)
-.order("occurred_at", { ascending: false });
+ if (accountIds.length > 0) {
+ const { data: txRows, error: txErr } = await mateoClient
+ .from("transactions")
+ .select("*")
+ .in("account_id", accountIds)
+ .order("occurred_at", { ascending: false });
 
-if (txErr) {
-notice(`Could not load transactions: ${txErr.message}`);
-return;
-}
+ if (txErr) {
+ notice(`Could not load transactions: ${txErr.message}`);
+ return;
+ }
 
-portalState.transactions = (txRows || []).map((tx) =>
-normalizeDbTransaction(tx, accountsById[tx.account_id])
-);
-} else {
-portalState.transactions = [];
-}
+ portalState.transactions = (txRows || []).map((tx) =>
+ normalizeDbTransaction(tx, accountsById[tx.account_id])
+ );
+ } else {
+ portalState.transactions = [];
+ }
 
-updateActiveAccountDisplay();
-updateNotificationsUI();
-savePortalState(portalState);
+ updateActiveAccountDisplay();
+ updateNotificationsUI();
+ savePortalState(portalState);
 }
 
 function updateNotificationsUI() {
-const items = [];
-if (currentRole === "admin") {
-const pendingUsers = allProfilesCache.filter((p) => (p.approval_status || "pending") === "pending").length;
-const pendingTxs = portalState.transactions.filter((t) => String(t.status).toLowerCase() === "pending").length;
-if (pendingUsers > 0) {
-items.push({ title: `${pendingUsers} Customer Approval(s) Pending`, sub: "Review newly registered users in Admin Panel." });
-}
-if (pendingTxs > 0) {
-items.push({ title: `${pendingTxs} Transaction(s) Awaiting Review`, sub: "Pending customer transfers require action." });
-}
-} else {
-const pendingOwn = portalState.transactions.filter((t) => String(t.status).toLowerCase() === "pending");
-pendingOwn.slice(0, 3).forEach((t) => {
-items.push({
-title: `Pending: ${t.title}`,
-sub: `${formatEur(t.amount)} · Submitted ${formatDateTimeDisplay(t.date)}`
-});
-});
-const recentCompleted = portalState.transactions.filter((t) => String(t.status).toLowerCase() === "completed").slice(0, 2);
-recentCompleted.forEach((t) => {
-items.push({
-title: `Settled: ${t.title}`,
-sub: `${t.direction === "credit" ? "+" : "-"}${formatEur(t.amount)} · ${formatDateTimeDisplay(t.date)}`
-});
-});
-}
+ const items = [];
+ if (currentRole === "admin") {
+ const pendingUsers = allProfilesCache.filter((p) => (p.approval_status || "pending") === "pending").length;
+ const pendingTxs = portalState.transactions.filter((t) => String(t.status).toLowerCase() === "pending").length;
+ if (pendingUsers > 0) {
+ items.push({ title: `${pendingUsers} Customer Approval(s) Pending`, sub: "Review newly registered users in Admin Panel." });
+ }
+ if (pendingTxs > 0) {
+ items.push({ title: `${pendingTxs} Transaction(s) Awaiting Review`, sub: "Pending customer transfers require action." });
+ }
+ } else {
+ const pendingOwn = portalState.transactions.filter((t) => String(t.status).toLowerCase() === "pending");
+ pendingOwn.slice(0, 3).forEach((t) => {
+ items.push({
+ title: `Pending: ${t.title}`,
+ sub: `${formatEur(t.amount)} · Submitted ${formatDateTimeDisplay(t.date)}`
+ });
+ });
+ const recentCompleted = portalState.transactions.filter((t) => String(t.status).toLowerCase() === "completed").slice(0, 2);
+ recentCompleted.forEach((t) => {
+ items.push({
+ title: `Settled: ${t.title}`,
+ sub: `${t.direction === "credit" ? "+" : "-"}${formatEur(t.amount)} · ${formatDateTimeDisplay(t.date)}`
+ });
+ });
+ }
 
-if (!items.length) {
-items.push({ title: "All caught up", sub: "No new alerts or pending items." });
-}
+ if (!items.length) {
+ items.push({ title: "All caught up", sub: "No new alerts or pending items." });
+ }
 
-const badgeCount = currentRole === "admin"
-? allProfilesCache.filter((p) => (p.approval_status || "pending") === "pending").length +
-portalState.transactions.filter((t) => String(t.status).toLowerCase() === "pending").length
-: portalState.transactions.filter((t) => String(t.status).toLowerCase() === "pending").length;
+ const badgeCount = currentRole === "admin"
+ ? allProfilesCache.filter((p) => (p.approval_status || "pending") === "pending").length +
+ portalState.transactions.filter((t) => String(t.status).toLowerCase() === "pending").length
+ : portalState.transactions.filter((t) => String(t.status).toLowerCase() === "pending").length;
 
-document.getElementById("notifCountBadge").textContent = String(badgeCount);
-document.getElementById("notifList").innerHTML = items.map((i) => `
-<div class="notif-item">
-<strong>${escapeHtml(i.title)}</strong>
-<span>${escapeHtml(i.sub)}</span>
-</div>
-`).join("");
+ document.getElementById("notifCountBadge").textContent = String(badgeCount);
+ document.getElementById("notifList").innerHTML = items.map((i) => `
+ <div class="notif-item">
+ <strong>${escapeHtml(i.title)}</strong>
+ <span>${escapeHtml(i.sub)}</span>
+ </div>
+ `).join("");
 }
 
 document.getElementById("notifToggleBtn").addEventListener("click", (e) => {
-e.stopPropagation();
-document.getElementById("notifDropdown").classList.toggle("open");
+ e.stopPropagation();
+ document.getElementById("notifDropdown").classList.toggle("open");
 });
 document.addEventListener("click", () => {
-document.getElementById("notifDropdown").classList.remove("open");
+ document.getElementById("notifDropdown").classList.remove("open");
 });
 
 function setupRealtimeSubscriptions() {
-if (realtimeChannel) {
-mateoClient.removeChannel(realtimeChannel);
-realtimeChannel = null;
-}
-if (!currentUserId) return;
+ if (realtimeChannel) {
+ mateoClient.removeChannel(realtimeChannel);
+ realtimeChannel = null;
+ }
+ if (!currentUserId) return;
 
-realtimeChannel = mateoClient
-.channel("mateo-wizink-live-" + currentUserId)
-.on("postgres_changes", { event: "*", schema: "public", table: "profiles" }, async () => {
-const { data: { session } } = await mateoClient.auth.getSession();
-if (session) await resolveUserAccess(session);
-})
-.on("postgres_changes", { event: "*", schema: "public", table: "accounts" }, async () => {
-await syncPortalDataFromSupabase();
-renderAllBalancesAndTransactions();
-if (currentRole === "admin") renderAdminProfiles();
-})
-.on("postgres_changes", { event: "*", schema: "public", table: "transactions" }, async () => {
-await syncPortalDataFromSupabase();
-renderAllBalancesAndTransactions();
-if (currentRole === "admin") renderAdminTransactionsTable();
-})
-.subscribe();
+ realtimeChannel = mateoClient
+ .channel("mateo-wizink-live-" + currentUserId)
+ .on("postgres_changes", { event: "*", schema: "public", table: "profiles" }, async () => {
+ const { data: { session } } = await mateoClient.auth.getSession();
+ if (session) await resolveUserAccess(session);
+ })
+ .on("postgres_changes", { event: "*", schema: "public", table: "accounts" }, async () => {
+ await syncPortalDataFromSupabase();
+ renderAllBalancesAndTransactions();
+ if (currentRole === "admin") renderAdminProfiles();
+ })
+ .on("postgres_changes", { event: "*", schema: "public", table: "transactions" }, async () => {
+ await syncPortalDataFromSupabase();
+ renderAllBalancesAndTransactions();
+ if (currentRole === "admin") renderAdminTransactionsTable();
+ })
+ .subscribe();
 }
 
 function recordUserLoginTimestamp(userId) {
-if (!userId) return "First session";
-try {
-const key = STORAGE_PREFIX_LOGIN + userId;
-const prevIso = localStorage.getItem(key);
-const nowIso = new Date().toISOString();
-localStorage.setItem(key, nowIso);
+ if (!userId) return "First session";
+ try {
+ const key = STORAGE_PREFIX_LOGIN + userId;
+ const prevIso = localStorage.getItem(key);
+ const nowIso = new Date().toISOString();
+ localStorage.setItem(key, nowIso);
 
-mateoClient
-.from("profiles")
-.update({ previous_login_at: prevIso || nowIso, last_login_at: nowIso })
-.eq("id", userId)
-.then(() => {});
+ mateoClient
+ .from("profiles")
+ .update({ previous_login_at: prevIso || nowIso, last_login_at: nowIso })
+ .eq("id", userId)
+ .then(() => {});
 
-return prevIso ? formatDateTimeDisplay(prevIso) : "First login recorded today";
-} catch {
-return "First session";
-}
+ return prevIso ? formatDateTimeDisplay(prevIso) : "First login recorded today";
+ } catch {
+ return "First session";
+ }
 }
 
 function setLastLoginLabel(formattedText) {
-document.getElementById("topbarLastLogin").textContent = "Last login: " + formattedText;
-document.getElementById("welcomeLastLogin").textContent = "Last login: " + formattedText;
+ document.getElementById("topbarLastLogin").textContent = "Last login: " + formattedText;
+ document.getElementById("welcomeLastLogin").textContent = "Last login: " + formattedText;
 }
 
 const adminPanel = document.getElementById("adminPanel");
@@ -1640,542 +1656,550 @@ const subviewTitle = document.getElementById("subviewTitle");
 const subviewBody = document.getElementById("subviewBody");
 
 function getFilteredTransactionsForUser() {
-const filterTerm = (document.getElementById("search").value || "").toLowerCase().trim();
-const activeAcct = getActiveAccount();
-const baseList = currentRole === "admin"
-? (portalState.transactions || [])
-: (portalState.transactions || []).filter((tx) => !activeAcct || tx.accountId === activeAcct.id);
+ const filterTerm = (document.getElementById("search").value || "").toLowerCase().trim();
+ const activeAcct = getActiveAccount();
+ const baseList = currentRole === "admin"
+ ? (portalState.transactions || [])
+ : (portalState.transactions || []).filter((tx) => !activeAcct || tx.accountId === activeAcct.id);
 
-return baseList.filter((tx) => {
-if (!filterTerm) return true;
-return `${tx.title || ""} ${tx.recipientName || ""} ${tx.accountName || ""} ${tx.reference || ""} ${tx.status || ""} ${formatDateTimeDisplay(tx.date)}`
-.toLowerCase()
-.includes(filterTerm);
-});
+ return baseList.filter((tx) => {
+ if (!filterTerm) return true;
+ return `${tx.title || ""} ${tx.description || ""} ${tx.recipientName || ""} ${tx.accountNumber || ""} ${tx.accountName || ""} ${tx.reference || ""} ${tx.status || ""} ${formatDateTimeDisplay(tx.date)}`
+ .toLowerCase()
+ .includes(filterTerm);
+ });
 }
 
 function openReceiptModal(txId) {
-const tx = (portalState.transactions || []).find((t) => t.id === txId);
-if (!tx) return;
-const isCredit = tx.direction === "credit";
-document.getElementById("receiptBody").innerHTML = `
-<div class="receipt-row"><span>Reference ID</span><strong>${escapeHtml(tx.reference || tx.id)}</strong></div>
-<div class="receipt-row"><span>Status</span><strong>${escapeHtml(String(tx.status || "pending").toUpperCase())}</strong></div>
-<div class="receipt-row"><span>Description</span><strong>${escapeHtml(tx.title)}</strong></div>
-<div class="receipt-row"><span>Account</span><strong>${escapeHtml(tx.accountName)}</strong></div>
-<div class="receipt-row"><span>Counterparty</span><strong>${escapeHtml(tx.recipientName || "—")}</strong></div>
-<div class="receipt-row"><span>Date & Time</span><strong>${escapeHtml(formatDateTimeDisplay(tx.date))}</strong></div>
-<div class="receipt-row"><span>Amount</span><strong class="${isCredit ? "positive" : "negative"}">${isCredit ? "+" : "-"}${formatEur(tx.amount)} ${escapeHtml(tx.currency || "EUR")}</strong></div>
-`;
-openModal("receiptModal");
+ const tx = (portalState.transactions || []).find((t) => t.id === txId);
+ if (!tx) return;
+ const isCredit = tx.direction === "credit";
+ document.getElementById("receiptBody").innerHTML = `
+ <div class="receipt-row"><span>Reference ID</span><strong>${escapeHtml(tx.reference || tx.id)}</strong></div>
+ <div class="receipt-row"><span>Status</span><strong>${escapeHtml(String(tx.status || "pending").toUpperCase())}</strong></div>
+ <div class="receipt-row"><span>Account Name</span><strong>${escapeHtml(tx.accountName)}</strong></div>
+ <div class="receipt-row"><span>Beneficiary / Counterparty</span><strong>${escapeHtml(tx.recipientName || "—")}</strong></div>
+ <div class="receipt-row"><span>Target Account Number</span><strong>${escapeHtml(tx.accountNumber || "—")}</strong></div>
+ <div class="receipt-row"><span>Description</span><strong>${escapeHtml(tx.description || tx.title)}</strong></div>
+ <div class="receipt-row"><span>Date & Time</span><strong>${escapeHtml(formatDateTimeDisplay(tx.date))}</strong></div>
+ <div class="receipt-row"><span>Amount</span><strong class="${isCredit ? "positive" : "negative"}">${isCredit ? "+" : "-"}${formatEur(tx.amount)} ${escapeHtml(tx.currency || "EUR")}</strong></div>
+ `;
+ openModal("receiptModal");
 }
 
 function renderAllBalancesAndTransactions() {
-document.getElementById("availableBalanceEl").textContent = formatEur(portalState.availableBalance);
-document.getElementById("currentBalanceEl").textContent = formatEur(portalState.currentBalance);
-document.getElementById("overviewAccountName").textContent = currentUserAccountName || "Premium Checking Account";
+ document.getElementById("availableBalanceEl").textContent = formatEur(portalState.availableBalance);
+ document.getElementById("currentBalanceEl").textContent = formatEur(portalState.currentBalance);
+ document.getElementById("overviewAccountName").textContent = currentUserAccountName || "Premium Checking Account";
 
-const visibleTxs = getFilteredTransactionsForUser();
-const overviewList = document.getElementById("overviewTransactionsList");
+ const visibleTxs = getFilteredTransactionsForUser();
+ const overviewList = document.getElementById("overviewTransactionsList");
 
-if (!visibleTxs.length) {
-overviewList.innerHTML = `<div class="transaction" style="cursor:default"><div class="trans-detail"><strong>No transactions found</strong><small>Submit a payment or transfer to record activity on this account.</small></div></div>`;
-} else {
-overviewList.innerHTML = visibleTxs.slice(0, 6).map((tx) => {
-const isCredit = tx.direction === "credit";
-const statusClass = "tx-" + String(tx.status || "pending").toLowerCase();
-const subtitle = tx.recipientName
-? `Counterparty: ${tx.recipientName} · ${formatDateTimeDisplay(tx.date)}`
-: `${tx.accountName} · ${formatDateTimeDisplay(tx.date)}`;
-const iconSvg = isCredit
-? `<svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg>`
-: `<svg viewBox="0 0 24 24"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>`;
-return `
-<div class="transaction" onclick="openReceiptModal('${escapeHtml(tx.id)}')" title="Click to view receipt">
-<div class="trans-icon ${isCredit ? "" : "blue"}">${iconSvg}</div>
-<div class="trans-detail">
-<strong>${escapeHtml(tx.title || "Transaction")}</strong>
-<small>${escapeHtml(subtitle)}</small>
-<span class="tx-status ${statusClass}">${escapeHtml(tx.status || "pending")}</span>
-</div>
-<span class="${isCredit ? "positive" : "negative"}">${isCredit ? "+" : "-"}${formatEur(tx.amount)}</span>
-</div>
-`;
-}).join("");
-}
+ if (!visibleTxs.length) {
+ overviewList.innerHTML = `<div class="transaction" style="cursor:default"><div class="trans-detail"><strong>No transactions found</strong><small>Submit a payment or transfer to record activity on this account.</small></div></div>`;
+ } else {
+ overviewList.innerHTML = visibleTxs.slice(0, 6).map((tx) => {
+ const isCredit = tx.direction === "credit";
+ const statusClass = "tx-" + String(tx.status || "pending").toLowerCase();
+ const acctNumText = tx.accountNumber ? ` (${tx.accountNumber})` : "";
+ const subtitle = tx.recipientName
+ ? `Counterparty: ${tx.recipientName}${acctNumText} · ${formatDateTimeDisplay(tx.date)}`
+ : `${tx.accountName} · ${formatDateTimeDisplay(tx.date)}`;
+ const iconSvg = isCredit
+ ? `<svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg>`
+ : `<svg viewBox="0 0 24 24"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>`;
+ return `
+ <div class="transaction" onclick="openReceiptModal('${escapeHtml(tx.id)}')" title="Click to view receipt">
+ <div class="trans-icon ${isCredit ? "" : "blue"}">${iconSvg}</div>
+ <div class="trans-detail">
+ <strong>${escapeHtml(tx.title || "Transaction")}</strong>
+ <small>${escapeHtml(subtitle)}</small>
+ <span class="tx-status ${statusClass}">${escapeHtml(tx.status || "pending")}</span>
+ </div>
+ <span class="${isCredit ? "positive" : "negative"}">${isCredit ? "+" : "-"}${formatEur(tx.amount)}</span>
+ </div>
+ `;
+ }).join("");
+ }
 
-if (currentRole === "admin") {
-renderAdminTransactionsTable();
-}
-if (subviewCard.style.display === "block") {
-renderSubviewContent(activeNavName);
-}
+ if (currentRole === "admin") {
+ renderAdminTransactionsTable();
+ }
+ if (subviewCard.style.display === "block") {
+ renderSubviewContent(activeNavName);
+ }
 }
 
 async function createAdditionalAccount(type) {
-if (!currentUserId) return;
-const label = type === "savings" ? "WiZink High-Yield Savings" : "EUR Secondary Checking";
-const suffix = String(Math.floor(1000 + Math.random() * 9000));
-const shortId = String(currentUserId).replaceAll("-", "").slice(0, 8).toUpperCase();
+ if (!currentUserId) return;
+ const label = type === "savings" ? "WiZink High-Yield Savings" : "EUR Secondary Checking";
+ const suffix = String(Math.floor(1000 + Math.random() * 9000));
+ const shortId = String(currentUserId).replaceAll("-", "").slice(0, 8).toUpperCase();
 
-const { error } = await mateoClient
-.from("accounts")
-.insert({
-user_id: currentUserId,
-account_name: label,
-tier: "Standard",
-account_type: type,
-account_number_full: `MWB-${shortId}-${suffix}`,
-last_four: suffix,
-currency: "EUR",
-available_balance: 0,
-current_balance: 0,
-is_primary: false,
-status: "active"
-});
+ const { error } = await mateoClient
+ .from("accounts")
+ .insert({
+ user_id: currentUserId,
+ account_name: label,
+ tier: "Standard",
+ account_type: type,
+ account_number_full: `MWB-${shortId}-${suffix}`,
+ last_four: suffix,
+ currency: "EUR",
+ available_balance: 0,
+ current_balance: 0,
+ is_primary: false,
+ status: "active"
+ });
 
-if (error) {
-notice(`Could not create account: ${error.message}`);
-return;
-}
-await syncPortalDataFromSupabase();
-renderAllBalancesAndTransactions();
-renderSubviewContent("My Accounts");
-notice(`${label} opened successfully`);
+ if (error) {
+ notice(`Could not create account: ${error.message}`);
+ return;
+ }
+ await syncPortalDataFromSupabase();
+ renderAllBalancesAndTransactions();
+ renderSubviewContent("My Accounts");
+ notice(`${label} opened successfully`);
 }
 
 function renderSubviewContent(sectionName) {
-subviewTitle.textContent = sectionName;
+ subviewTitle.textContent = sectionName;
 
-if (sectionName === "Transactions") {
-const rows = getFilteredTransactionsForUser();
-subviewBody.innerHTML = `
-<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px">
-<span style="color:var(--muted);font-size:13px">Showing ${rows.length} ledger transaction(s). Click any row to view its receipt.</span>
-<button type="button" class="btn-primary" onclick="openTransferModal('transfer')">+ New Transfer / Payment</button>
-</div>
-<div class="admin-table-wrap">
-<table class="admin-table">
-<thead>
-<tr>
-<th>Reference</th>
-<th>Description</th>
-<th>Counterparty / Account</th>
-<th>Date & Time</th>
-<th>Amount</th>
-<th>Status</th>
-</tr>
-</thead>
-<tbody>
-${rows.length ? rows.map((tx) => {
-const isCredit = tx.direction === "credit";
-return `
-<tr style="cursor:pointer" onclick="openReceiptModal('${escapeHtml(tx.id)}')">
-<td><code style="font-size:12px">${escapeHtml(tx.reference)}</code></td>
-<td><strong>${escapeHtml(tx.title || "Transaction")}</strong></td>
-<td>${escapeHtml(tx.recipientName || tx.accountName || "Primary EUR")}</td>
-<td>${escapeHtml(formatDateTimeDisplay(tx.date))}</td>
-<td class="${isCredit ? "positive" : "negative"}">${isCredit ? "+" : "-"}${formatEur(tx.amount)}</td>
-<td><span class="status-pill status-${escapeHtml(String(tx.status || "pending").toLowerCase())}">${escapeHtml(tx.status || "pending")}</span></td>
-</tr>
-`;
-}).join("") : `<tr><td colspan="6">No transactions found.</td></tr>`}
-</tbody>
-</table>
-</div>
-`;
-return;
-}
+ if (sectionName === "Transactions") {
+ const rows = getFilteredTransactionsForUser();
+ subviewBody.innerHTML = `
+ <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px">
+ <span style="color:var(--muted);font-size:13px">Showing ${rows.length} ledger transaction(s). Click any row to view its receipt.</span>
+ <button type="button" class="btn-primary" onclick="openTransferModal('transfer')">+ New Transfer / Payment</button>
+ </div>
+ <div class="admin-table-wrap">
+ <table class="admin-table">
+ <thead>
+ <tr>
+ <th>Reference</th>
+ <th>Description</th>
+ <th>Counterparty & Account #</th>
+ <th>Date & Time</th>
+ <th>Amount</th>
+ <th>Status</th>
+ </tr>
+ </thead>
+ <tbody>
+ ${rows.length ? rows.map((tx) => {
+ const isCredit = tx.direction === "credit";
+ const targetDetail = tx.recipientName
+ ? `${escapeHtml(tx.recipientName)}${tx.accountNumber ? ` <br><small style="color:var(--muted)">Acc #: ${escapeHtml(tx.accountNumber)}</small>` : ""}`
+ : escapeHtml(tx.accountName || "Primary EUR");
+ return `
+ <tr style="cursor:pointer" onclick="openReceiptModal('${escapeHtml(tx.id)}')">
+ <td><code style="font-size:12px">${escapeHtml(tx.reference)}</code></td>
+ <td><strong>${escapeHtml(tx.title || "Transaction")}</strong></td>
+ <td>${targetDetail}</td>
+ <td>${escapeHtml(formatDateTimeDisplay(tx.date))}</td>
+ <td class="${isCredit ? "positive" : "negative"}">${isCredit ? "+" : "-"}${formatEur(tx.amount)}</td>
+ <td><span class="status-pill status-${escapeHtml(String(tx.status || "pending").toLowerCase())}">${escapeHtml(tx.status || "pending")}</span></td>
+ </tr>
+ `;
+ }).join("") : `<tr><td colspan="6">No transactions found.</td></tr>`}
+ </tbody>
+ </table>
+ </div>
+ `;
+ return;
+ }
 
-if (sectionName === "Cards") {
-subviewBody.innerHTML = `
-<div class="cards-grid">
-${portalState.cards.map((card) => `
-<div class="bank-card ${card.locked ? "locked" : ""}">
-<div style="display:flex;justify-content:space-between;align-items:center">
-<strong>${escapeHtml(card.label)}</strong>
-<span style="font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,0.18)">${card.locked ? "FROZEN" : "ACTIVE"}</span>
-</div>
-<div style="font-size:21px;letter-spacing:2px;margin:20px 0;font-family:monospace">•••• •••• •••• ${escapeHtml(card.last4)}</div>
-<div style="display:flex;justify-content:space-between;align-items:center;font-size:13px">
-<span>Daily Limit: ${formatEur(card.limit)}</span>
-<button type="button" class="btn-secondary" onclick="toggleCardLock('${escapeHtml(card.id)}')">${card.locked ? "Unfreeze Card" : "Freeze Card"}</button>
-</div>
-</div>
-`).join("")}
-</div>
-`;
-return;
-}
+ if (sectionName === "Cards") {
+ subviewBody.innerHTML = `
+ <div class="cards-grid">
+ ${portalState.cards.map((card) => `
+ <div class="bank-card ${card.locked ? "locked" : ""}">
+ <div style="display:flex;justify-content:space-between;align-items:center">
+ <strong>${escapeHtml(card.label)}</strong>
+ <span style="font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,0.18)">${card.locked ? "FROZEN" : "ACTIVE"}</span>
+ </div>
+ <div style="font-size:21px;letter-spacing:2px;margin:20px 0;font-family:monospace">•••• •••• •••• ${escapeHtml(card.last4)}</div>
+ <div style="display:flex;justify-content:space-between;align-items:center;font-size:13px">
+ <span>Daily Limit: ${formatEur(card.limit)}</span>
+ <button type="button" class="btn-secondary" onclick="toggleCardLock('${escapeHtml(card.id)}')">${card.locked ? "Unfreeze Card" : "Freeze Card"}</button>
+ </div>
+ </div>
+ `).join("")}
+ </div>
+ `;
+ return;
+ }
 
-if (sectionName === "My Accounts") {
-const ownAccounts = getOwnAccounts();
-subviewBody.innerHTML = `
-<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px">
-<p style="color:var(--muted);margin:0;font-size:13px">Account Holder: <strong>${escapeHtml(currentUserDisplayName)}</strong></p>
-<div style="display:flex;gap:8px;flex-wrap:wrap">
-<button type="button" class="btn-secondary" onclick="createAdditionalAccount('savings')">+ Open Savings Account</button>
-<button type="button" class="btn-primary" onclick="createAdditionalAccount('checking')">+ Open Checking Account</button>
-</div>
-</div>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px">
-${ownAccounts.map((acct) => `
-<div style="border:1px solid ${acct.id === selectedAccountId ? "var(--blue)" : "var(--border)"};border-radius:16px;padding:18px;background:${acct.id === selectedAccountId ? "#f6f9ff" : "#fff"}">
-<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
-<strong>${escapeHtml(acct.account_name || "Checking Account")}</strong>
-<span class="role-badge">${escapeHtml(acct.account_type || "checking")}</span>
-</div>
-<div style="font-size:12px;color:var(--muted);margin-bottom:14px">${escapeHtml(acct.account_number_full || `•••• ${acct.last_four || "4821"}`)} · ${escapeHtml(acct.currency || "EUR")}</div>
-<div style="font-size:24px;font-weight:800;color:var(--navy)">${formatEur(acct.current_balance)}</div>
-<div style="font-size:12px;color:var(--muted);margin-top:2px">Ledger Current Balance</div>
-<div style="margin-top:14px">
-<button type="button" class="btn-secondary" onclick="selectedAccountId='${escapeHtml(acct.id)}';updateActiveAccountDisplay();navigate('Account Overview')">
-${acct.id === selectedAccountId ? "Active on Overview" : "Select Account"}
-</button>
-</div>
-</div>
-`).join("")}
-</div>
-`;
-return;
-}
+ if (sectionName === "My Accounts") {
+ const ownAccounts = getOwnAccounts();
+ subviewBody.innerHTML = `
+ <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px">
+ <p style="color:var(--muted);margin:0;font-size:13px">Account Holder: <strong>${escapeHtml(currentUserDisplayName)}</strong></p>
+ <div style="display:flex;gap:8px;flex-wrap:wrap">
+ <button type="button" class="btn-secondary" onclick="createAdditionalAccount('savings')">+ Open Savings Account</button>
+ <button type="button" class="btn-primary" onclick="createAdditionalAccount('checking')">+ Open Checking Account</button>
+ </div>
+ </div>
+ <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px">
+ ${ownAccounts.map((acct) => `
+ <div style="border:1px solid ${acct.id === selectedAccountId ? "var(--blue)" : "var(--border)"};border-radius:16px;padding:18px;background:${acct.id === selectedAccountId ? "#f6f9ff" : "#fff"}">
+ <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+ <strong>${escapeHtml(acct.account_name || "Checking Account")}</strong>
+ <span class="role-badge">${escapeHtml(acct.account_type || "checking")}</span>
+ </div>
+ <div style="font-size:12px;color:var(--muted);margin-bottom:14px">${escapeHtml(acct.account_number_full || `•••• ${acct.last_four || "4821"}`)} · ${escapeHtml(acct.currency || "EUR")}</div>
+ <div style="font-size:24px;font-weight:800;color:var(--navy)">${formatEur(acct.current_balance)}</div>
+ <div style="font-size:12px;color:var(--muted);margin-top:2px">Ledger Current Balance</div>
+ <div style="margin-top:14px">
+ <button type="button" class="btn-secondary" onclick="selectedAccountId='${escapeHtml(acct.id)}';updateActiveAccountDisplay();navigate('Account Overview')">
+ ${acct.id === selectedAccountId ? "Active on Overview" : "Select Account"}
+ </button>
+ </div>
+ </div>
+ `).join("")}
+ </div>
+ `;
+ return;
+ }
 
-if (sectionName === "Payments") {
-subviewBody.innerHTML = `
-<p style="color:var(--muted);margin-bottom:16px;font-size:14px">Initiate a EUR payment or internal transfer. All outgoing customer transfers are timestamped upon submission and remain <strong>pending</strong> until reviewed by an administrator.</p>
-<div style="display:flex;gap:10px;flex-wrap:wrap">
-<button type="button" class="btn-primary" onclick="openTransferModal('payment')">Make a Payment</button>
-<button type="button" class="btn-secondary" style="padding:10px 16px" onclick="openTransferModal('transfer')">Transfer Money</button>
-<button type="button" class="btn-secondary" style="padding:10px 16px" onclick="openTransferModal('send')">Send Money</button>
-</div>
-`;
-return;
-}
+ if (sectionName === "Payments") {
+ subviewBody.innerHTML = `
+ <p style="color:var(--muted);margin-bottom:16px;font-size:14px">Initiate a EUR payment or internal transfer. All outgoing customer transfers require Account Name, Account Number, Amount, and Description.</p>
+ <div style="display:flex;gap:10px;flex-wrap:wrap">
+ <button type="button" class="btn-primary" onclick="openTransferModal('send')">Send Money</button>
+ <button type="button" class="btn-secondary" style="padding:10px 16px" onclick="openTransferModal('payment')">Make a Payment</button>
+ <button type="button" class="btn-secondary" style="padding:10px 16px" onclick="openTransferModal('transfer')">Transfer Money</button>
+ </div>
+ `;
+ return;
+ }
 
-if (sectionName === "Settings") {
-subviewBody.innerHTML = `
-<p style="color:var(--muted);margin-bottom:14px;font-size:14px">Primary Account Label: <strong>${escapeHtml(currentUserAccountName)}</strong> · Legal Name: <strong>${escapeHtml(currentUserDisplayName)}</strong> · Phone: <strong>${escapeHtml(currentUserPhone || "Not set")}</strong></p>
-<button type="button" class="btn-primary" onclick="openProfileEditModal()">Edit Profile & Account Name</button>
-`;
-return;
-}
+ if (sectionName === "Settings") {
+ subviewBody.innerHTML = `
+ <p style="color:var(--muted);margin-bottom:14px;font-size:14px">Primary Account Label: <strong>${escapeHtml(currentUserAccountName)}</strong> · Legal Name: <strong>${escapeHtml(currentUserDisplayName)}</strong> · Phone: <strong>${escapeHtml(currentUserPhone || "Not set")}</strong></p>
+ <button type="button" class="btn-primary" onclick="openProfileEditModal()">Edit Profile & Account Name</button>
+ `;
+ return;
+ }
 
-subviewBody.innerHTML = `
-<p style="color:var(--muted);margin-bottom:10px;font-size:14px">Need assistance with your Mateo WiZink Bank account, wire settlement, or compliance review?</p>
-<p style="margin:0;font-size:14px"><strong>Client Desk Email:</strong> mateowizinkbank2@gmail.com</p>
-`;
+ subviewBody.innerHTML = `
+ <p style="color:var(--muted);margin-bottom:10px;font-size:14px">Need assistance with your Mateo WiZink Bank account, wire settlement, or compliance review?</p>
+ <p style="margin:0;font-size:14px"><strong>Client Desk Email:</strong> mateowizinkbank2@gmail.com</p>
+ `;
 }
 
 function toggleCardLock(cardId) {
-portalState.cards = portalState.cards.map((c) => c.id === cardId ? { ...c, locked: !c.locked } : c);
-savePortalState(portalState);
-renderSubviewContent("Cards");
-notice("Card status updated");
+ portalState.cards = portalState.cards.map((c) => c.id === cardId ? { ...c, locked: !c.locked } : c);
+ savePortalState(portalState);
+ renderSubviewContent("Cards");
+ notice("Card status updated");
 }
 
 let activeNavName = "Account Overview";
 
 function navigate(name, button) {
-activeNavName = name;
-document.querySelectorAll(".nav button").forEach((b) => b.classList.remove("active"));
-const navButtons = Array.from(document.querySelectorAll(".nav button[data-nav]"));
-const targetBtn = button || navButtons.find((b) => b.getAttribute("data-nav") === name);
-if (targetBtn) targetBtn.classList.add("active");
+ activeNavName = name;
+ document.querySelectorAll(".nav button").forEach((b) => b.classList.remove("active"));
+ const navButtons = Array.from(document.querySelectorAll(".nav button[data-nav]"));
+ const targetBtn = button || navButtons.find((b) => b.getAttribute("data-nav") === name);
+ if (targetBtn) targetBtn.classList.add("active");
 
-if (name === "Admin Panel") {
-if (currentRole !== "admin") return;
-adminPanel.style.display = "block";
-subviewCard.style.display = "none";
-overviewContent.style.display = "none";
-loadAdminProfiles();
-renderAdminTransactionsTable();
-return;
-}
+ if (name === "Admin Panel") {
+ if (currentRole !== "admin") return;
+ adminPanel.style.display = "block";
+ subviewCard.style.display = "none";
+ overviewContent.style.display = "none";
+ loadAdminProfiles();
+ renderAdminTransactionsTable();
+ return;
+ }
 
-adminPanel.style.display = "none";
+ adminPanel.style.display = "none";
 
-if (name === "Account Overview") {
-subviewCard.style.display = "none";
-overviewContent.style.display = "grid";
-renderAllBalancesAndTransactions();
-return;
-}
+ if (name === "Account Overview") {
+ subviewCard.style.display = "none";
+ overviewContent.style.display = "grid";
+ renderAllBalancesAndTransactions();
+ return;
+ }
 
-overviewContent.style.display = "none";
-subviewCard.style.display = "block";
-renderSubviewContent(name);
+ overviewContent.style.display = "none";
+ subviewCard.style.display = "block";
+ renderSubviewContent(name);
 }
 
 document.getElementById("search").addEventListener("input", () => {
-renderAllBalancesAndTransactions();
+ renderAllBalancesAndTransactions();
 });
 
 function openModal(id) {
-document.getElementById(id).style.display = "flex";
+ document.getElementById(id).style.display = "flex";
 }
 
 function closeModal(id) {
-document.getElementById(id).style.display = "none";
+ document.getElementById(id).style.display = "none";
 }
 
 document.querySelectorAll(".modal-backdrop").forEach((backdrop) => {
-backdrop.addEventListener("click", (e) => {
-if (e.target === backdrop) backdrop.style.display = "none";
-});
+ backdrop.addEventListener("click", (e) => {
+ if (e.target === backdrop) backdrop.style.display = "none";
+ });
 });
 document.addEventListener("keydown", (e) => {
-if (e.key === "Escape") {
-document.querySelectorAll(".modal-backdrop").forEach((b) => { b.style.display = "none"; });
-}
+ if (e.key === "Escape") {
+ document.querySelectorAll(".modal-backdrop").forEach((b) => { b.style.display = "none"; });
+ }
 });
 
-let transferKind = "transfer";
+let transferKind = "send";
 
 function updateRecipientNamePreview() {
-const sel = document.getElementById("transferTargetAccount");
-const recipInput = document.getElementById("transferRecipient");
-const previewBox = document.getElementById("recipientPreviewBox");
-if (!previewBox) return;
+ const sel = document.getElementById("transferTargetAccount");
+ const recipInput = document.getElementById("transferRecipient");
+ const previewBox = document.getElementById("recipientPreviewBox");
+ if (!previewBox) return;
 
-const selectedId = sel ? sel.value : "";
-const typedText = recipInput ? recipInput.value.trim() : "";
+ const selectedId = sel ? sel.value : "";
+ const typedText = recipInput ? recipInput.value.trim() : "";
 
-if (selectedId) {
-const prof = allProfilesCache.find((p) => p.id === selectedId);
-const acct = accountsCache.find((a) => a.user_id === selectedId);
-const resolvedName = resolveAccountName(prof, acct, prof?.email, typedText);
-previewBox.innerHTML = `Receiver Account Name: <strong>${escapeHtml(resolvedName)}</strong>`;
-return;
-}
+ if (selectedId) {
+ const prof = allProfilesCache.find((p) => p.id === selectedId);
+ const acct = accountsCache.find((a) => a.user_id === selectedId);
+ const resolvedName = resolveAccountName(prof, acct, prof?.email, typedText);
+ previewBox.innerHTML = `Receiver Account Name: <strong>${escapeHtml(resolvedName)}</strong>`;
+ return;
+ }
 
-if (typedText) {
-const matchedProf = allProfilesCache.find(
-(p) =>
-p.id !== currentUserId &&
-((p.account_name && p.account_name.toLowerCase() === typedText.toLowerCase()) ||
-(p.full_name && p.full_name.toLowerCase() === typedText.toLowerCase()) ||
-(p.email && p.email.toLowerCase() === typedText.toLowerCase()))
-);
-const matchedAcct = matchedProf
-? accountsCache.find((a) => a.user_id === matchedProf.id)
-: accountsCache.find((a) => a.user_id !== currentUserId && a.account_name && a.account_name.toLowerCase() === typedText.toLowerCase());
-const resolved = resolveAccountName(matchedProf, matchedAcct, matchedProf?.email, typedText);
-previewBox.innerHTML = `Receiver Account Name: <strong>${escapeHtml(resolved)}</strong>`;
-} else {
-previewBox.innerHTML = `Receiver Account Name: <strong>—</strong>`;
-}
+ if (typedText) {
+ const matchedProf = allProfilesCache.find(
+ (p) =>
+ p.id !== currentUserId &&
+ ((p.account_name && p.account_name.toLowerCase() === typedText.toLowerCase()) ||
+ (p.full_name && p.full_name.toLowerCase() === typedText.toLowerCase()) ||
+ (p.email && p.email.toLowerCase() === typedText.toLowerCase()))
+ );
+ const matchedAcct = matchedProf
+ ? accountsCache.find((a) => a.user_id === matchedProf.id)
+ : accountsCache.find((a) => a.user_id !== currentUserId && a.account_name && a.account_name.toLowerCase() === typedText.toLowerCase());
+ const resolved = resolveAccountName(matchedProf, matchedAcct, matchedProf?.email, typedText);
+ previewBox.innerHTML = `Receiver Account Name: <strong>${escapeHtml(resolved)}</strong>`;
+ } else {
+ previewBox.innerHTML = `Receiver Account Name: <strong>—</strong>`;
+ }
 }
 
 function populateTransferCustomerSelect() {
-const sourceGroup = document.getElementById("transferSourceAccountGroup");
-const sourceSelect = document.getElementById("transferSourceAccount");
-const ownAccounts = getOwnAccounts();
+ const sourceGroup = document.getElementById("transferSourceAccountGroup");
+ const sourceSelect = document.getElementById("transferSourceAccount");
+ const ownAccounts = getOwnAccounts();
 
-if (ownAccounts.length > 1) {
-sourceGroup.style.display = "block";
-sourceSelect.innerHTML = ownAccounts.map((a) => {
-return `<option value="${escapeHtml(a.id)}" ${a.id === selectedAccountId ? "selected" : ""}>${escapeHtml(a.account_name || "Checking")} (•••• ${escapeHtml(a.last_four || "4821")}) — ${formatEur(a.current_balance)}</option>`;
-}).join("");
-} else {
-sourceGroup.style.display = "none";
-sourceSelect.innerHTML = "";
-}
+ if (ownAccounts.length > 1) {
+ sourceGroup.style.display = "block";
+ sourceSelect.innerHTML = ownAccounts.map((a) => {
+ return `<option value="${escapeHtml(a.id)}" ${a.id === selectedAccountId ? "selected" : ""}>${escapeHtml(a.account_name || "Checking")} (•••• ${escapeHtml(a.last_four || "4821")}) — ${formatEur(a.current_balance)}</option>`;
+ }).join("");
+ } else {
+ sourceGroup.style.display = "none";
+ sourceSelect.innerHTML = "";
+ }
 
-const group = document.getElementById("transferTargetAccountGroup");
-const sel = document.getElementById("transferTargetAccount");
-if (!group || !sel) return;
+ const group = document.getElementById("transferTargetAccountGroup");
+ const sel = document.getElementById("transferTargetAccount");
+ if (!group || !sel) return;
 
-const candidates = (allProfilesCache || []).filter((p) => p && p.id && p.id !== currentUserId);
-if (currentRole !== "admin" && !candidates.length) {
-group.style.display = "none";
-sel.innerHTML = `<option value="">-- Custom Payee / External Transfer --</option>`;
-updateRecipientNamePreview();
-return;
-}
+ const candidates = (allProfilesCache || []).filter((p) => p && p.id && p.id !== currentUserId);
+ if (currentRole !== "admin" && !candidates.length) {
+ group.style.display = "none";
+ sel.innerHTML = `<option value="">-- Custom Payee / External Transfer --</option>`;
+ updateRecipientNamePreview();
+ return;
+ }
 
-group.style.display = "block";
-const options = [`<option value="">-- Custom Payee / External Transfer --</option>`];
-for (const p of candidates) {
-const acct = accountsCache.find((a) => a.user_id === p.id);
-const acctName = resolveAccountName(p, acct, p.email, p.full_name);
-const label = `${acctName} — ${p.full_name || p.email || p.id}`;
-options.push(`<option value="${escapeHtml(p.id)}" data-name="${escapeHtml(acctName)}">${escapeHtml(label)}</option>`);
-}
-sel.innerHTML = options.join("");
-updateRecipientNamePreview();
+ group.style.display = "block";
+ const options = [`<option value="">-- Custom Payee / External Transfer --</option>`];
+ for (const p of candidates) {
+ const acct = accountsCache.find((a) => a.user_id === p.id);
+ const acctName = resolveAccountName(p, acct, p.email, p.full_name);
+ const acctNum = acct?.account_number_full || `MWB-${(p.id || "").slice(0, 4).toUpperCase()}`;
+ const label = `${acctName} (${acctNum}) — ${p.full_name || p.email || p.id}`;
+ options.push(`<option value="${escapeHtml(p.id)}" data-name="${escapeHtml(acctName)}" data-account-number="${escapeHtml(acctNum)}">${escapeHtml(label)}</option>`);
+ }
+ sel.innerHTML = options.join("");
+ updateRecipientNamePreview();
 }
 
 document.addEventListener("change", (e) => {
-if (e.target && e.target.id === "transferTargetAccount") {
-const opt = e.target.selectedOptions && e.target.selectedOptions[0];
-const recipInput = document.getElementById("transferRecipient");
-if (opt && opt.value && recipInput) {
-recipInput.value = opt.getAttribute("data-name") || "";
-}
-updateRecipientNamePreview();
-}
+ if (e.target && e.target.id === "transferTargetAccount") {
+ const opt = e.target.selectedOptions && e.target.selectedOptions[0];
+ const recipInput = document.getElementById("transferRecipient");
+ const acctNumInput = document.getElementById("transferAccountNumber");
+ if (opt && opt.value) {
+ if (recipInput) recipInput.value = opt.getAttribute("data-name") || "";
+ if (acctNumInput) acctNumInput.value = opt.getAttribute("data-account-number") || "";
+ }
+ updateRecipientNamePreview();
+ }
 });
 
 document.addEventListener("input", (e) => {
-if (e.target && e.target.id === "transferRecipient") {
-updateRecipientNamePreview();
-}
+ if (e.target && e.target.id === "transferRecipient") {
+ updateRecipientNamePreview();
+ }
 });
 
 function openTransferModal(kind) {
-transferKind = kind;
-const titles = {
-payment: ["Make a Payment", "Pay a bill, merchant, or customer in EUR. Recorded with the current timestamp as pending."],
-transfer: ["Transfer Money", "Transfer to a customer account or external payee. Recorded with the current timestamp as pending."],
-send: ["Send Money", "Send EUR funds to a recipient. Recorded with the current timestamp as pending."],
-savings: ["Set Savings Goal", "Allocate EUR into your savings goal. Recorded with the current timestamp as pending."]
-};
-const [title, sub] = titles[kind] || titles.transfer;
-document.getElementById("transferModalTitle").textContent = title;
-document.getElementById("transferModalSubtitle").textContent = sub;
-document.getElementById("transferRecipient").value = "";
-document.getElementById("transferAmount").value = "";
-populateTransferCustomerSelect();
-openModal("transferModal");
+ transferKind = kind;
+ const titles = {
+ payment: ["Make a Payment", "Provide payee account name, account number, amount, and payment description."],
+ transfer: ["Transfer Money", "Transfer funds to an account by supplying account details, amount, and note."],
+ send: ["Send Money", "Send EUR funds by filling in Account Name, Account Number, Amount, and Description."],
+ savings: ["Set Savings Goal", "Allocate EUR into your savings vault. Provide name, goal account #, amount, and description."]
+ };
+ const [title, sub] = titles[kind] || titles.send;
+ document.getElementById("transferModalTitle").textContent = title;
+ document.getElementById("transferModalSubtitle").textContent = sub;
+ document.getElementById("transferRecipient").value = "";
+ document.getElementById("transferAccountNumber").value = "";
+ document.getElementById("transferAmount").value = "";
+ document.getElementById("transferDescription").value = "";
+ populateTransferCustomerSelect();
+ openModal("transferModal");
 }
 
 document.getElementById("transferForm").addEventListener("submit", async (e) => {
-e.preventDefault();
-const targetCustomerId = document.getElementById("transferTargetAccount")?.value || "";
-const recipientInputVal = document.getElementById("transferRecipient").value.trim();
-const amount = parseFloat(document.getElementById("transferAmount").value);
+ e.preventDefault();
+ const targetCustomerId = document.getElementById("transferTargetAccount")?.value || "";
+ const accountNameVal = document.getElementById("transferRecipient").value.trim();
+ const accountNumberVal = document.getElementById("transferAccountNumber").value.trim();
+ const amount = parseFloat(document.getElementById("transferAmount").value);
+ const descriptionVal = document.getElementById("transferDescription").value.trim();
 
-// Customers cannot pick or alter transaction dates; always use submission timestamp
-const occurredAt = new Date().toISOString();
+ // Timestamp generated automatically on submission
+ const occurredAt = new Date().toISOString();
 
-if (!recipientInputVal || Number.isNaN(amount) || amount <= 0) {
-notice("Enter a valid recipient and positive amount.");
-return;
-}
+ if (!accountNameVal || !accountNumberVal || !descriptionVal || Number.isNaN(amount) || amount <= 0) {
+ notice("Please enter Account Name, Account Number, Amount, and Description.");
+ return;
+ }
 
-if (targetCustomerId && targetCustomerId === currentUserId) {
-notice("You cannot transfer funds to your own user profile.");
-return;
-}
+ if (targetCustomerId && targetCustomerId === currentUserId) {
+ notice("You cannot transfer funds to your own user profile.");
+ return;
+ }
 
-if (!currentUserId) {
-notice("You must be signed in to submit a transaction.");
-return;
-}
+ if (!currentUserId) {
+ notice("You must be signed in to submit a transaction.");
+ return;
+ }
 
-const chosenSourceId = document.getElementById("transferSourceAccount")?.value || selectedAccountId;
-const senderAccount = getOwnAccounts().find((a) => a.id === chosenSourceId) ||
-await ensureAccountForUser(currentUserId, currentUserAccountName || "Primary Checking");
+ const chosenSourceId = document.getElementById("transferSourceAccount")?.value || selectedAccountId;
+ const senderAccount = getOwnAccounts().find((a) => a.id === chosenSourceId) ||
+ await ensureAccountForUser(currentUserId, currentUserAccountName || "Primary Checking");
 
-const pendingDebitsOnSource = portalState.transactions
-.filter((tx) => tx.accountId === senderAccount.id && String(tx.status).toLowerCase() === "pending" && tx.direction === "debit")
-.reduce((sum, tx) => sum + (Number(tx.amount) || 0), 0);
-const sourceAvailable = Number((Number(senderAccount.current_balance || 0) - pendingDebitsOnSource).toFixed(2));
+ const pendingDebitsOnSource = portalState.transactions
+ .filter((tx) => tx.accountId === senderAccount.id && String(tx.status).toLowerCase() === "pending" && tx.direction === "debit")
+ .reduce((sum, tx) => sum + (Number(tx.amount) || 0), 0);
+ const sourceAvailable = Number((Number(senderAccount.current_balance || 0) - pendingDebitsOnSource).toFixed(2));
 
-if (amount > sourceAvailable) {
-notice(`Insufficient available balance (${formatEur(sourceAvailable)}).`);
-return;
-}
+ if (amount > sourceAvailable) {
+ notice(`Insufficient available balance (${formatEur(sourceAvailable)}).`);
+ return;
+ }
 
-const targetProfile = targetCustomerId ? allProfilesCache.find((p) => p.id === targetCustomerId) : null;
-const targetAccountRow = targetCustomerId ? accountsCache.find((a) => a.user_id === targetCustomerId) : null;
-const resolvedReceiverName = resolveAccountName(targetProfile, targetAccountRow, targetProfile?.email, recipientInputVal);
+ const targetProfile = targetCustomerId ? allProfilesCache.find((p) => p.id === targetCustomerId) : null;
+ const targetAccountRow = targetCustomerId ? accountsCache.find((a) => a.user_id === targetCustomerId) : null;
+ const resolvedReceiverName = resolveAccountName(targetProfile, targetAccountRow, targetProfile?.email, accountNameVal);
 
-const labelMap = {
-payment: `Payment – ${resolvedReceiverName}`,
-transfer: `Transfer – ${resolvedReceiverName}`,
-send: `Sent Money to ${resolvedReceiverName}`,
-savings: `Savings Goal – ${resolvedReceiverName}`
-};
-const categoryMap = {
-payment: "payment",
-transfer: "transfer",
-send: "transfer",
-savings: "transfer"
-};
-const txTitle = labelMap[transferKind] || resolvedReceiverName;
-const stamp = new Date().toISOString().replace(/[-:TZ.]/g, "").slice(0, 14);
-const debitRef = "TX-" + stamp;
+ const categoryMap = {
+ payment: "payment",
+ transfer: "transfer",
+ send: "transfer",
+ savings: "transfer"
+ };
 
-try {
-const { error: txErr } = await mateoClient
-.from("transactions")
-.insert({
-account_id: senderAccount.id,
-target_user_id: targetCustomerId || null,
-recipient_name: resolvedReceiverName,
-title: txTitle,
-category: categoryMap[transferKind] || "transfer",
-direction: "debit",
-amount,
-currency: senderAccount.currency || "EUR",
-status: "pending",
-balance_applied: false,
-reference: debitRef,
-occurred_at: occurredAt,
-created_by_admin: null
-});
+ const stamp = new Date().toISOString().replace(/[-:TZ.]/g, "").slice(0, 14);
+ const debitRef = "TX-" + stamp;
 
-if (txErr) throw txErr;
+ try {
+ const { error: txErr } = await mateoClient
+ .from("transactions")
+ .insert({
+ account_id: senderAccount.id,
+ target_user_id: targetCustomerId || null,
+ recipient_name: resolvedReceiverName,
+ account_number: accountNumberVal,
+ title: descriptionVal,
+ description: descriptionVal,
+ category: categoryMap[transferKind] || "transfer",
+ direction: "debit",
+ amount,
+ currency: senderAccount.currency || "EUR",
+ status: "pending",
+ balance_applied: false,
+ reference: debitRef,
+ occurred_at: occurredAt,
+ created_by_admin: null
+ });
 
-await recalculateAvailableBalanceInDb(senderAccount.id);
-await syncPortalDataFromSupabase();
-closeModal("transferModal");
-renderAllBalancesAndTransactions();
-if (currentRole === "admin") renderAdminProfiles();
-notice(`${formatEur(amount)} transfer to ${resolvedReceiverName} submitted as PENDING`);
-} catch (err) {
-notice(`Transaction failed: ${err.message}`);
-}
+ if (txErr) throw txErr;
+
+ await recalculateAvailableBalanceInDb(senderAccount.id);
+ await syncPortalDataFromSupabase();
+ closeModal("transferModal");
+ renderAllBalancesAndTransactions();
+ if (currentRole === "admin") renderAdminProfiles();
+ notice(`${formatEur(amount)} transfer to ${resolvedReceiverName} (${accountNumberVal}) submitted as PENDING`);
+ } catch (err) {
+ notice(`Transaction failed: ${err.message}`);
+ }
 });
 
 function openProfileEditModal() {
-document.getElementById("profileAccountNameInput").value = currentUserAccountName || currentUserDisplayName || "";
-document.getElementById("profileNameInput").value = currentUserDisplayName || "";
-document.getElementById("profilePhoneInput").value = currentUserPhone || "";
-openModal("profileModal");
+ document.getElementById("profileAccountNameInput").value = currentUserAccountName || currentUserDisplayName || "";
+ document.getElementById("profileNameInput").value = currentUserDisplayName || "";
+ document.getElementById("profilePhoneInput").value = currentUserPhone || "";
+ openModal("profileModal");
 }
 
 document.getElementById("profileForm").addEventListener("submit", async (e) => {
-e.preventDefault();
-const nextAccountName = document.getElementById("profileAccountNameInput").value.trim();
-const nextName = document.getElementById("profileNameInput").value.trim();
-const nextPhone = document.getElementById("profilePhoneInput").value.trim();
-if (!nextName || !nextAccountName) return;
+ e.preventDefault();
+ const nextAccountName = document.getElementById("profileAccountNameInput").value.trim();
+ const nextName = document.getElementById("profileNameInput").value.trim();
+ const nextPhone = document.getElementById("profilePhoneInput").value.trim();
+ if (!nextName || !nextAccountName) return;
 
-if (currentUserId) {
-await mateoClient
-.from("profiles")
-.update({
-account_name: nextAccountName,
-full_name: nextName,
-phone: nextPhone
-})
-.eq("id", currentUserId);
+ if (currentUserId) {
+ await mateoClient
+ .from("profiles")
+ .update({
+ account_name: nextAccountName,
+ full_name: nextName,
+ phone: nextPhone
+ })
+ .eq("id", currentUserId);
 
-const activeAcct = getActiveAccount();
-if (activeAcct) {
-await mateoClient
-.from("accounts")
-.update({ account_name: nextAccountName })
-.eq("id", activeAcct.id);
-}
-}
+ const activeAcct = getActiveAccount();
+ if (activeAcct) {
+ await mateoClient
+ .from("accounts")
+ .update({ account_name: nextAccountName })
+ .eq("id", activeAcct.id);
+ }
+ }
 
-currentUserAccountName = nextAccountName;
-currentUserDisplayName = nextName;
-currentUserPhone = nextPhone;
-applyUserHeader({
-account_name: nextAccountName,
-full_name: nextName,
-role: currentRole,
-phone: nextPhone
-}, currentUserEmail);
-await syncPortalDataFromSupabase();
-renderAllBalancesAndTransactions();
-closeModal("profileModal");
-notice("Profile and account name updated");
-if (currentRole === "admin") loadAdminProfiles();
+ currentUserAccountName = nextAccountName;
+ currentUserDisplayName = nextName;
+ currentUserPhone = nextPhone;
+ applyUserHeader({
+ account_name: nextAccountName,
+ full_name: nextName,
+ role: currentRole,
+ phone: nextPhone
+ }, currentUserEmail);
+ await syncPortalDataFromSupabase();
+ renderAllBalancesAndTransactions();
+ closeModal("profileModal");
+ notice("Profile and account name updated");
+ if (currentRole === "admin") loadAdminProfiles();
 });
 
 const loginScreen = document.getElementById("loginScreen");
@@ -2223,872 +2247,886 @@ pendingScreen.style.display = "none";
 loginScreen.style.display = "none";
 
 function getInitials(label) {
-const parts = String(label || "MW").trim().split(/\s+/);
-if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
-return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+ const parts = String(label || "MW").trim().split(/\s+/);
+ if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+ return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
 }
 
 function applyUserHeader(profile, userEmail) {
-const displayName = (profile && profile.full_name && profile.full_name.trim()) || userEmail || "Account Holder";
-const acctName = resolveAccountName(profile, null, userEmail, displayName);
-const role = (profile && profile.role) || "customer";
-currentRole = role;
-currentUserDisplayName = displayName;
-currentUserAccountName = acctName;
-currentUserPhone = (profile && profile.phone) || "";
+ const displayName = (profile && profile.full_name && profile.full_name.trim()) || userEmail || "Account Holder";
+ const acctName = resolveAccountName(profile, null, userEmail, displayName);
+ const role = (profile && profile.role) || "customer";
+ currentRole = role;
+ currentUserDisplayName = displayName;
+ currentUserAccountName = acctName;
+ currentUserPhone = (profile && profile.phone) || "";
 
-userAvatar.textContent = getInitials(acctName || displayName);
-userNameLabel.textContent = `${acctName} (${displayName})`;
-welcomeHeading.textContent = acctName;
-document.getElementById("overviewAccountName").textContent = acctName;
+ userAvatar.textContent = getInitials(acctName || displayName);
+ userNameLabel.textContent = `${acctName} (${displayName})`;
+ welcomeHeading.textContent = acctName;
+ document.getElementById("overviewAccountName").textContent = acctName;
 
-if (role === "admin") {
-userRoleBadge.style.display = "inline-block";
-userRoleBadge.textContent = "Admin";
-adminNavBtn.style.display = "flex";
-welcomeSubtext.textContent = `${displayName} — Administrator Console: manage customer approvals, balances, and ledger controls.`;
-} else {
-userRoleBadge.style.display = "none";
-adminNavBtn.style.display = "none";
-welcomeSubtext.textContent = `${displayName} — Here is your financial overview.`;
-if (adminPanel.style.display === "block") {
-navigate("Account Overview", document.querySelector('[data-nav="Account Overview"]'));
-}
-}
+ if (role === "admin") {
+ userRoleBadge.style.display = "inline-block";
+ userRoleBadge.textContent = "Admin";
+ adminNavBtn.style.display = "flex";
+ welcomeSubtext.textContent = `${displayName} — Administrator Console: manage customer approvals, balances, and ledger controls.`;
+ } else {
+ userRoleBadge.style.display = "none";
+ adminNavBtn.style.display = "none";
+ welcomeSubtext.textContent = `${displayName} — Here is your financial overview.`;
+ if (adminPanel.style.display === "block") {
+ navigate("Account Overview", document.querySelector('[data-nav="Account Overview"]'));
+ }
+ }
 }
 
 function getCustomerBalance(profile) {
-const acct = accountsCache.find((a) => a.user_id === profile.id && a.is_primary) || accountsCache.find((a) => a.user_id === profile.id);
-if (acct && acct.current_balance !== undefined && acct.current_balance !== null) {
-const pendingDebits = (portalState.transactions || [])
-.filter((tx) => tx.accountId === acct.id && String(tx.status).toLowerCase() === "pending" && tx.direction === "debit")
-.reduce((sum, tx) => sum + (Number(tx.amount) || 0), 0);
-return Number((Number(acct.current_balance) - pendingDebits).toFixed(2));
-}
-if (typeof profile.balance === "number") return profile.balance;
-return 0.00;
+ const acct = accountsCache.find((a) => a.user_id === profile.id && a.is_primary) || accountsCache.find((a) => a.user_id === profile.id);
+ if (acct && acct.current_balance !== undefined && acct.current_balance !== null) {
+ const pendingDebits = (portalState.transactions || [])
+ .filter((tx) => tx.accountId === acct.id && String(tx.status).toLowerCase() === "pending" && tx.direction === "debit")
+ .reduce((sum, tx) => sum + (Number(tx.amount) || 0), 0);
+ return Number((Number(acct.current_balance) - pendingDebits).toFixed(2));
+ }
+ if (typeof profile.balance === "number") return profile.balance;
+ return 0.00;
 }
 
 function renderAdminProfiles() {
-const searchTerm = (document.getElementById("search").value || "").toLowerCase().trim();
-const filtered = allProfilesCache.filter((p) => {
-const matchesStatus = activeFilter === "all" || (p.approval_status || "pending") === activeFilter;
-if (!matchesStatus) return false;
-if (!searchTerm) return true;
-return `${p.account_name || ""} ${p.full_name || ""} ${p.email || ""} ${p.phone || ""}`.toLowerCase().includes(searchTerm);
-});
+ const searchTerm = (document.getElementById("search").value || "").toLowerCase().trim();
+ const filtered = allProfilesCache.filter((p) => {
+ const matchesStatus = activeFilter === "all" || (p.approval_status || "pending") === activeFilter;
+ if (!matchesStatus) return false;
+ if (!searchTerm) return true;
+ return `${p.account_name || ""} ${p.full_name || ""} ${p.email || ""} ${p.phone || ""}`.toLowerCase().includes(searchTerm);
+ });
 
-if (!filtered.length) {
-adminProfilesBody.innerHTML = `<tr><td colspan="8">No profiles found for "${escapeHtml(activeFilter)}".</td></tr>`;
-return;
-}
+ if (!filtered.length) {
+ adminProfilesBody.innerHTML = `<tr><td colspan="8">No profiles found for "${escapeHtml(activeFilter)}".</td></tr>`;
+ return;
+ }
 
-adminProfilesBody.innerHTML = filtered.map((p) => {
-const acct = accountsCache.find((a) => a.user_id === p.id && a.is_primary) || accountsCache.find((a) => a.user_id === p.id);
-const acctName = resolveAccountName(p, acct, p.email, p.full_name);
-const status = p.approval_status || "pending";
-const role = p.role || "customer";
-const isAdminAccount = role === "admin";
-const bal = getCustomerBalance(p);
-const badgeClass =
-status === "approved" ? "status-approved" :
-status === "rejected" ? "status-rejected" : "status-pending";
+ adminProfilesBody.innerHTML = filtered.map((p) => {
+ const acct = accountsCache.find((a) => a.user_id === p.id && a.is_primary) || accountsCache.find((a) => a.user_id === p.id);
+ const acctName = resolveAccountName(p, acct, p.email, p.full_name);
+ const status = p.approval_status || "pending";
+ const role = p.role || "customer";
+ const isAdminAccount = role === "admin";
+ const bal = getCustomerBalance(p);
+ const badgeClass =
+ status === "approved" ? "status-approved" :
+ status === "rejected" ? "status-rejected" : "status-pending";
 
-const adminActionControls = isAdminAccount
-? `<span class="protected-pill">Protected Admin</span>`
-: `<button type="button" class="btn-approve" ${status === "approved" ? "disabled" : ""} onclick="updateProfileApproval('${escapeHtml(p.id)}', 'approved')">Approve</button>
-<button type="button" class="btn-reject" ${status === "rejected" ? "disabled" : ""} onclick="updateProfileApproval('${escapeHtml(p.id)}', 'rejected')">Reject</button>
-<button type="button" class="btn-credit" onclick="openAdjustBalanceModal('${escapeHtml(p.id)}', 'credit')">Credit</button>
-<button type="button" class="btn-debit" onclick="openAdjustBalanceModal('${escapeHtml(p.id)}', 'debit')">Debit</button>
-<button type="button" class="btn-delete" onclick="deleteCustomerProfile('${escapeHtml(p.id)}', '${escapeHtml(p.email || p.full_name || "customer")}')">Delete</button>`;
+ const adminActionControls = isAdminAccount
+ ? `<span class="protected-pill">Protected Admin</span>`
+ : `<button type="button" class="btn-approve" ${status === "approved" ? "disabled" : ""} onclick="updateProfileApproval('${escapeHtml(p.id)}', 'approved')">Approve</button>
+ <button type="button" class="btn-reject" ${status === "rejected" ? "disabled" : ""} onclick="updateProfileApproval('${escapeHtml(p.id)}', 'rejected')">Reject</button>
+ <button type="button" class="btn-credit" onclick="openAdjustBalanceModal('${escapeHtml(p.id)}', 'credit')">Credit</button>
+ <button type="button" class="btn-debit" onclick="openAdjustBalanceModal('${escapeHtml(p.id)}', 'debit')">Debit</button>
+ <button type="button" class="btn-delete" onclick="deleteCustomerProfile('${escapeHtml(p.id)}', '${escapeHtml(p.email || p.full_name || "customer")}')">Delete</button>`;
 
-return `
-<tr>
-<td><strong>${escapeHtml(acctName)}</strong></td>
-<td>${escapeHtml(p.full_name || "—")}</td>
-<td>${escapeHtml(p.email || "—")}</td>
-<td>${escapeHtml(p.phone || "—")}</td>
-<td>${escapeHtml(role)}</td>
-<td><strong>${formatEur(bal)}</strong></td>
-<td><span class="status-pill ${badgeClass}">${escapeHtml(status)}</span></td>
-<td><div class="action-btns">${adminActionControls}</div></td>
-</tr>
-`;
-}).join("");
+ return `
+ <tr>
+ <td><strong>${escapeHtml(acctName)}</strong></td>
+ <td>${escapeHtml(p.full_name || "—")}</td>
+ <td>${escapeHtml(p.email || "—")}</td>
+ <td>${escapeHtml(p.phone || "—")}</td>
+ <td>${escapeHtml(role)}</td>
+ <td><strong>${formatEur(bal)}</strong></td>
+ <td><span class="status-pill ${badgeClass}">${escapeHtml(status)}</span></td>
+ <td><div class="action-btns">${adminActionControls}</div></td>
+ </tr>
+ `;
+ }).join("");
 }
 
 async function loadAdminProfiles() {
-if (currentRole !== "admin") return;
-adminProfilesBody.innerHTML = `<tr><td colspan="8">Loading profiles...</td></tr>`;
+ if (currentRole !== "admin") return;
+ adminProfilesBody.innerHTML = `<tr><td colspan="8">Loading profiles...</td></tr>`;
 
-const { data, error } = await mateoClient
-.from("profiles")
-.select("*")
-.order("created_at", { ascending: false });
+ const { data, error } = await mateoClient
+ .from("profiles")
+ .select("*")
+ .order("created_at", { ascending: false });
 
-if (error) {
-adminProfilesBody.innerHTML = `<tr><td colspan="8">Could not load profiles: ${escapeHtml(error.message)}</td></tr>`;
-return;
-}
+ if (error) {
+ adminProfilesBody.innerHTML = `<tr><td colspan="8">Could not load profiles: ${escapeHtml(error.message)}</td></tr>`;
+ return;
+ }
 
-allProfilesCache = data || [];
-profilesByIdCache = Object.fromEntries(allProfilesCache.map((p) => [p.id, p]));
-renderAdminProfiles();
+ allProfilesCache = data || [];
+ profilesByIdCache = Object.fromEntries(allProfilesCache.map((p) => [p.id, p]));
+ renderAdminProfiles();
 }
 
 async function updateProfileApproval(profileId, nextStatus) {
-if (currentRole !== "admin") return;
-const target = allProfilesCache.find((p) => p.id === profileId);
-if (target && target.role === "admin") {
-notice("Administrator accounts cannot be modified.");
-return;
-}
+ if (currentRole !== "admin") return;
+ const target = allProfilesCache.find((p) => p.id === profileId);
+ if (target && target.role === "admin") {
+ notice("Administrator accounts cannot be modified.");
+ return;
+ }
 
-const { error } = await mateoClient
-.from("profiles")
-.update({ approval_status: nextStatus })
-.eq("id", profileId)
-.neq("role", "admin");
+ const { error } = await mateoClient
+ .from("profiles")
+ .update({ approval_status: nextStatus })
+ .eq("id", profileId)
+ .neq("role", "admin");
 
-if (error) {
-notice(`Approval update failed: ${error.message}`);
-return;
-}
+ if (error) {
+ notice(`Approval update failed: ${error.message}`);
+ return;
+ }
 
-notice(`Account marked as ${nextStatus}`);
-await loadAdminProfiles();
-updateNotificationsUI();
+ notice(`Account marked as ${nextStatus}`);
+ await loadAdminProfiles();
+ updateNotificationsUI();
 }
 
 async function deleteCustomerProfile(profileId, label) {
-if (currentRole !== "admin") return;
-const target = allProfilesCache.find((p) => p.id === profileId);
-if (profileId === currentUserId || (target && target.role === "admin")) {
-notice("Administrator accounts are protected and cannot be deleted.");
-return;
-}
-const confirmed = window.confirm(`Delete customer account "${label}"? This removes the profile from the portal.`);
-if (!confirmed) return;
+ if (currentRole !== "admin") return;
+ const target = allProfilesCache.find((p) => p.id === profileId);
+ if (profileId === currentUserId || (target && target.role === "admin")) {
+ notice("Administrator accounts are protected and cannot be deleted.");
+ return;
+ }
+ const confirmed = window.confirm(`Delete customer account "${label}"? This removes the profile from the portal.`);
+ if (!confirmed) return;
 
-const { error } = await mateoClient
-.from("profiles")
-.delete()
-.eq("id", profileId)
-.neq("role", "admin");
+ const { error } = await mateoClient
+ .from("profiles")
+ .delete()
+ .eq("id", profileId)
+ .neq("role", "admin");
 
-if (error) {
-notice(`Delete failed: ${error.message}`);
-return;
-}
+ if (error) {
+ notice(`Delete failed: ${error.message}`);
+ return;
+ }
 
-allProfilesCache = allProfilesCache.filter((p) => p.id !== profileId);
-renderAdminProfiles();
-notice(`Customer "${label}" deleted`);
+ allProfilesCache = allProfilesCache.filter((p) => p.id !== profileId);
+ renderAdminProfiles();
+ notice(`Customer "${label}" deleted`);
 }
 
 async function ensureAccountForUser(targetUserId, fallbackLabel) {
-const existing = accountsCache.find((a) => a.user_id === targetUserId);
-if (existing) return existing;
+ const existing = accountsCache.find((a) => a.user_id === targetUserId);
+ if (existing) return existing;
 
-const prof = profilesByIdCache[targetUserId];
-const chosenName = resolveAccountName(prof, null, prof?.email, fallbackLabel || "Primary Checking");
-const shortId = String(targetUserId || "USER").replaceAll("-", "").slice(0, 8).toUpperCase();
-const suffix = String(Math.floor(1000 + Math.random() * 9000));
-const { data: created, error } = await mateoClient
-.from("accounts")
-.insert({
-user_id: targetUserId,
-account_name: chosenName,
-tier: "Standard",
-account_type: "checking",
-account_number_full: `MWB-${shortId}-${suffix}`,
-last_four: suffix,
-currency: "EUR",
-available_balance: 0,
-current_balance: 0,
-is_primary: true,
-status: "active"
-})
-.select()
-.single();
+ const prof = profilesByIdCache[targetUserId];
+ const chosenName = resolveAccountName(prof, null, prof?.email, fallbackLabel || "Primary Checking");
+ const shortId = String(targetUserId || "USER").replaceAll("-", "").slice(0, 8).toUpperCase();
+ const suffix = String(Math.floor(1000 + Math.random() * 9000));
+ const { data: created, error } = await mateoClient
+ .from("accounts")
+ .insert({
+ user_id: targetUserId,
+ account_name: chosenName,
+ tier: "Standard",
+ account_type: "checking",
+ account_number_full: `MWB-${shortId}-${suffix}`,
+ last_four: suffix,
+ currency: "EUR",
+ available_balance: 0,
+ current_balance: 0,
+ is_primary: true,
+ status: "active"
+ })
+ .select()
+ .single();
 
-if (error) throw error;
-accountsCache.push(created);
-return created;
+ if (error) throw error;
+ accountsCache.push(created);
+ return created;
 }
 
 function openAdjustBalanceModal(targetProfileId, direction) {
-if (currentRole !== "admin") return;
-const select = document.getElementById("adjustCustomerSelect");
-const profilesList = (allProfilesCache || []).filter(
-(p) => p && p.id && p.id !== currentUserId && (p.role || "customer") !== "admin"
-);
+ if (currentRole !== "admin") return;
+ const select = document.getElementById("adjustCustomerSelect");
+ const profilesList = (allProfilesCache || []).filter(
+ (p) => p && p.id && p.id !== currentUserId && (p.role || "customer") !== "admin"
+ );
 
-if (!profilesList.length) {
-notice("No customer accounts available to credit or debit.");
-return;
-}
+ if (!profilesList.length) {
+ notice("No customer accounts available to credit or debit.");
+ return;
+ }
 
-select.innerHTML = profilesList.map((p) => {
-const acct = accountsCache.find((a) => a.user_id === p.id);
-const acctName = resolveAccountName(p, acct, p.email, p.full_name);
-return `<option value="${escapeHtml(p.id)}">${escapeHtml(acctName)} — ${escapeHtml(p.full_name || p.email || p.id)}</option>`;
-}).join("");
+ select.innerHTML = profilesList.map((p) => {
+ const acct = accountsCache.find((a) => a.user_id === p.id);
+ const acctName = resolveAccountName(p, acct, p.email, p.full_name);
+ return `<option value="${escapeHtml(p.id)}">${escapeHtml(acctName)} — ${escapeHtml(p.full_name || p.email || p.id)}</option>`;
+ }).join("");
 
-if (targetProfileId && select.querySelector(`option[value="${CSS.escape(targetProfileId)}"]`)) {
-select.value = targetProfileId;
-}
-document.getElementById("adjustDirection").value = direction || "credit";
-document.getElementById("adjustAmount").value = "";
-document.getElementById("adjustNote").value = direction === "debit" ? "Admin account debit" : "Admin account credit";
-document.getElementById("adjustDateTime").value = toDatetimeLocalValue(new Date());
-openModal("adjustBalanceModal");
+ if (targetProfileId && select.querySelector(`option[value="${CSS.escape(targetProfileId)}"]`)) {
+ select.value = targetProfileId;
+ }
+ document.getElementById("adjustDirection").value = direction || "credit";
+ document.getElementById("adjustAmount").value = "";
+ document.getElementById("adjustNote").value = direction === "debit" ? "Admin account debit" : "Admin account credit";
+ document.getElementById("adjustDateTime").value = toDatetimeLocalValue(new Date());
+ openModal("adjustBalanceModal");
 }
 
 document.getElementById("adjustBalanceForm").addEventListener("submit", async (e) => {
-e.preventDefault();
-if (currentRole !== "admin") return;
+ e.preventDefault();
+ if (currentRole !== "admin") return;
 
-const targetId = document.getElementById("adjustCustomerSelect").value;
-const direction = document.getElementById("adjustDirection").value === "debit" ? "debit" : "credit";
-const amount = parseFloat(document.getElementById("adjustAmount").value);
-const note = document.getElementById("adjustNote").value.trim() || (direction === "credit" ? "Admin Account Credit" : "Admin Account Debit");
-const dtLocal = document.getElementById("adjustDateTime").value;
-const occurredAt = dtLocal ? new Date(dtLocal).toISOString() : new Date().toISOString();
+ const targetId = document.getElementById("adjustCustomerSelect").value;
+ const direction = document.getElementById("adjustDirection").value === "debit" ? "debit" : "credit";
+ const amount = parseFloat(document.getElementById("adjustAmount").value);
+ const note = document.getElementById("adjustNote").value.trim() || (direction === "credit" ? "Admin Account Credit" : "Admin Account Debit");
+ const dtLocal = document.getElementById("adjustDateTime").value;
+ const occurredAt = dtLocal ? new Date(dtLocal).toISOString() : new Date().toISOString();
 
-if (!targetId || targetId === currentUserId || Number.isNaN(amount) || amount <= 0) {
-notice("Select a valid customer account.");
-return;
-}
-const guardedProfile = allProfilesCache.find((p) => p.id === targetId);
-if (guardedProfile && (guardedProfile.role || "customer") === "admin") {
-notice("Cannot credit or debit an administrator account.");
-return;
-}
+ if (!targetId || targetId === currentUserId || Number.isNaN(amount) || amount <= 0) {
+ notice("Select a valid customer account.");
+ return;
+ }
+ const guardedProfile = allProfilesCache.find((p) => p.id === targetId);
+ if (guardedProfile && (guardedProfile.role || "customer") === "admin") {
+ notice("Cannot credit or debit an administrator account.");
+ return;
+ }
 
-const targetProfile = allProfilesCache.find((p) => p.id === targetId);
-const targetAcctName = resolveAccountName(targetProfile, null, targetProfile?.email, targetProfile?.full_name);
-const delta = direction === "credit" ? amount : -amount;
+ const targetProfile = allProfilesCache.find((p) => p.id === targetId);
+ const targetAcctName = resolveAccountName(targetProfile, null, targetProfile?.email, targetProfile?.full_name);
+ const delta = direction === "credit" ? amount : -amount;
 
-try {
-const targetAccount = await ensureAccountForUser(targetId, targetAcctName);
+ try {
+ const targetAccount = await ensureAccountForUser(targetId, targetAcctName);
 
-const nextAvail = Number((Number(targetAccount.available_balance || 0) + delta).toFixed(2));
-const nextCurr = Number((Number(targetAccount.current_balance || 0) + delta).toFixed(2));
+ const nextAvail = Number((Number(targetAccount.available_balance || 0) + delta).toFixed(2));
+ const nextCurr = Number((Number(targetAccount.current_balance || 0) + delta).toFixed(2));
 
-const { data: updatedAcct, error: acctErr } = await mateoClient
-.from("accounts")
-.update({
-available_balance: nextAvail,
-current_balance: nextCurr,
-updated_at: new Date().toISOString()
-})
-.eq("id", targetAccount.id)
-.select()
-.single();
+ const { data: updatedAcct, error: acctErr } = await mateoClient
+ .from("accounts")
+ .update({
+ available_balance: nextAvail,
+ current_balance: nextCurr,
+ updated_at: new Date().toISOString()
+ })
+ .eq("id", targetAccount.id)
+ .select()
+ .single();
 
-if (acctErr) throw acctErr;
+ if (acctErr) throw acctErr;
 
-const refPrefix = direction === "credit" ? "ADM-CR-" : "ADM-DR-";
-const reference = refPrefix + new Date().toISOString().replace(/[-:TZ.]/g, "").slice(0, 14);
+ const refPrefix = direction === "credit" ? "ADM-CR-" : "ADM-DR-";
+ const reference = refPrefix + new Date().toISOString().replace(/[-:TZ.]/g, "").slice(0, 14);
 
-const { error: txErr } = await mateoClient
-.from("transactions")
-.insert({
-account_id: targetAccount.id,
-recipient_name: targetAcctName,
-title: note,
-category: direction === "credit" ? "deposit" : "withdrawal",
-direction,
-amount,
-currency: updatedAcct.currency || targetAccount.currency || "EUR",
-status: "completed",
-balance_applied: true,
-reference,
-occurred_at: occurredAt,
-created_by_admin: currentUserId
-});
+ const { error: txErr } = await mateoClient
+ .from("transactions")
+ .insert({
+ account_id: targetAccount.id,
+ recipient_name: targetAcctName,
+ title: note,
+ description: note,
+ category: direction === "credit" ? "deposit" : "withdrawal",
+ direction,
+ amount,
+ currency: updatedAcct.currency || targetAccount.currency || "EUR",
+ status: "completed",
+ balance_applied: true,
+ reference,
+ occurred_at: occurredAt,
+ created_by_admin: currentUserId
+ });
 
-if (txErr) throw txErr;
+ if (txErr) throw txErr;
 
-await recalculateAvailableBalanceInDb(targetAccount.id);
-await syncPortalDataFromSupabase();
-closeModal("adjustBalanceModal");
-renderAllBalancesAndTransactions();
-renderAdminProfiles();
-notice(`${direction === "credit" ? "Credited" : "Debited"} ${formatEur(amount)}`);
-} catch (err) {
-notice(`Adjustment failed: ${err.message}`);
-}
+ await recalculateAvailableBalanceInDb(targetAccount.id);
+ await syncPortalDataFromSupabase();
+ closeModal("adjustBalanceModal");
+ renderAllBalancesAndTransactions();
+ renderAdminProfiles();
+ notice(`${direction === "credit" ? "Credited" : "Debited"} ${formatEur(amount)}`);
+ } catch (err) {
+ notice(`Adjustment failed: ${err.message}`);
+ }
 });
 
 function renderAdminTransactionsTable() {
-const searchTerm = (document.getElementById("search").value || "").toLowerCase().trim();
-const filteredTxs = (portalState.transactions || []).filter((tx) => {
-const st = String(tx.status || "pending").toLowerCase();
-if (activeTxFilter === "pending" && st !== "pending") return false;
-if (activeTxFilter === "completed" && st !== "completed" && st !== "approved") return false;
-if (activeTxFilter === "declined" && st !== "declined" && st !== "rejected" && st !== "failed") return false;
-if (activeTxFilter === "reversed" && st !== "reversed") return false;
+ const searchTerm = (document.getElementById("search").value || "").toLowerCase().trim();
+ const filteredTxs = (portalState.transactions || []).filter((tx) => {
+ const st = String(tx.status || "pending").toLowerCase();
+ if (activeTxFilter === "pending" && st !== "pending") return false;
+ if (activeTxFilter === "completed" && st !== "completed" && st !== "approved") return false;
+ if (activeTxFilter === "declined" && st !== "declined" && st !== "rejected" && st !== "failed") return false;
+ if (activeTxFilter === "reversed" && st !== "reversed") return false;
 
-if (!searchTerm) return true;
-return `${tx.accountName || ""} ${tx.accountEmail || ""} ${tx.title || ""} ${tx.recipientName || ""} ${tx.reference || ""} ${st}`
-.toLowerCase()
-.includes(searchTerm);
-});
+ if (!searchTerm) return true;
+ return `${tx.accountName || ""} ${tx.accountEmail || ""} ${tx.title || ""} ${tx.description || ""} ${tx.recipientName || ""} ${tx.accountNumber || ""} ${tx.reference || ""} ${st}`
+ .toLowerCase()
+ .includes(searchTerm);
+ });
 
-if (!filteredTxs.length) {
-adminTransactionsBody.innerHTML = `<tr><td colspan="6">No transactions match the active filter.</td></tr>`;
-return;
-}
+ if (!filteredTxs.length) {
+ adminTransactionsBody.innerHTML = `<tr><td colspan="6">No transactions match the active filter.</td></tr>`;
+ return;
+ }
 
-adminTransactionsBody.innerHTML = filteredTxs.map((tx) => {
-const isCredit = tx.direction === "credit";
-const st = String(tx.status || "pending").toLowerCase();
-const isSettled = st === "completed" || st === "approved";
-const isFinalNegative = st === "declined" || st === "rejected" || st === "reversed" || st === "failed";
-const isReversedNote = st === "reversed" || String(tx.title || "").startsWith("Reversal –");
-const canReverse = tx.balanceApplied && isSettled && !isReversedNote;
-const receiverLabel = tx.recipientName ? `<br><small style="color:var(--blue)">Counterparty: ${escapeHtml(tx.recipientName)}</small>` : "";
-return `
-<tr>
-<td><strong>${escapeHtml(tx.accountName || "Account")}</strong><br><small style="color:var(--muted)">${escapeHtml(tx.accountEmail || "")}</small></td>
-<td>${escapeHtml(tx.title || "Transaction")}${receiverLabel}</td>
-<td>${escapeHtml(formatDateTimeDisplay(tx.date))}</td>
-<td class="${isCredit ? "positive" : "negative"}">${isCredit ? "+" : "-"}${formatEur(tx.amount)}</td>
-<td><span class="status-pill status-${escapeHtml(st)}">${escapeHtml(st)}</span></td>
-<td>
-<div class="action-btns">
-<button type="button" class="btn-approve" ${isSettled || tx.balanceApplied ? "disabled" : ""} onclick="approveTransaction('${escapeHtml(tx.id)}')">Approve</button>
-<button type="button" class="btn-reject" ${isSettled || isFinalNegative || tx.balanceApplied ? "disabled" : ""} onclick="declineOrRejectTransaction('${escapeHtml(tx.id)}', 'declined')">Decline</button>
-<button type="button" class="btn-reject" ${isSettled || isFinalNegative || tx.balanceApplied ? "disabled" : ""} onclick="declineOrRejectTransaction('${escapeHtml(tx.id)}', 'rejected')">Reject</button>
-<button type="button" class="btn-warn" ${!canReverse ? "disabled" : ""} onclick="reverseTransaction('${escapeHtml(tx.id)}')">Reverse</button>
-<button type="button" class="btn-secondary" onclick="openEditTxDateModal('${escapeHtml(tx.id)}')">Date/Time</button>
-<button type="button" class="btn-delete" onclick="deleteTransaction('${escapeHtml(tx.id)}')">Delete</button>
-</div>
-</td>
-</tr>
-`;
-}).join("");
+ adminTransactionsBody.innerHTML = filteredTxs.map((tx) => {
+ const isCredit = tx.direction === "credit";
+ const st = String(tx.status || "pending").toLowerCase();
+ const isSettled = st === "completed" || st === "approved";
+ const isFinalNegative = st === "declined" || st === "rejected" || st === "reversed" || st === "failed";
+ const isReversedNote = st === "reversed" || String(tx.title || "").startsWith("Reversal –");
+ // Admin Reversal enabled whenever the transaction is completed/approved and not already reversed
+ const canReverse = isSettled && !isReversedNote;
+ const receiverLabel = tx.recipientName
+ ? `<br><small style="color:var(--blue)">Beneficiary: ${escapeHtml(tx.recipientName)}${tx.accountNumber ? ` (${escapeHtml(tx.accountNumber)})` : ""}</small>`
+ : "";
+ return `
+ <tr>
+ <td><strong>${escapeHtml(tx.accountName || "Account")}</strong><br><small style="color:var(--muted)">${escapeHtml(tx.accountEmail || "")}</small></td>
+ <td>${escapeHtml(tx.title || tx.description || "Transaction")}${receiverLabel}</td>
+ <td>${escapeHtml(formatDateTimeDisplay(tx.date))}</td>
+ <td class="${isCredit ? "positive" : "negative"}">${isCredit ? "+" : "-"}${formatEur(tx.amount)}</td>
+ <td><span class="status-pill status-${escapeHtml(st)}">${escapeHtml(st)}</span></td>
+ <td>
+ <div class="action-btns">
+ <button type="button" class="btn-approve" ${isSettled || tx.balanceApplied ? "disabled" : ""} onclick="approveTransaction('${escapeHtml(tx.id)}')">Approve</button>
+ <button type="button" class="btn-reject" ${isSettled || isFinalNegative || tx.balanceApplied ? "disabled" : ""} onclick="declineOrRejectTransaction('${escapeHtml(tx.id)}', 'declined')">Decline</button>
+ <button type="button" class="btn-reject" ${isSettled || isFinalNegative || tx.balanceApplied ? "disabled" : ""} onclick="declineOrRejectTransaction('${escapeHtml(tx.id)}', 'rejected')">Reject</button>
+ <button type="button" class="btn-warn" ${!canReverse ? "disabled" : ""} onclick="reverseTransaction('${escapeHtml(tx.id)}')">Reverse</button>
+ <button type="button" class="btn-secondary" onclick="openEditTxDateModal('${escapeHtml(tx.id)}')">Date/Time</button>
+ <button type="button" class="btn-delete" onclick="deleteTransaction('${escapeHtml(tx.id)}')">Delete</button>
+ </div>
+ </td>
+ </tr>
+ `;
+ }).join("");
 }
 
 async function applyBalanceDeltaToAccount(accountId, delta) {
-if (!accountId || !Number.isFinite(delta) || delta === 0) return null;
-const { data: freshAcct, error: fetchErr } = await mateoClient
-.from("accounts")
-.select("*")
-.eq("id", accountId)
-.single();
+ if (!accountId || !Number.isFinite(delta) || delta === 0) return null;
+ const { data: freshAcct, error: fetchErr } = await mateoClient
+ .from("accounts")
+ .select("*")
+ .eq("id", accountId)
+ .single();
 
-if (fetchErr || !freshAcct) throw fetchErr || new Error("Account not found");
+ if (fetchErr || !freshAcct) throw fetchErr || new Error("Account not found");
 
-const nextAvail = Number((Number(freshAcct.available_balance || 0) + delta).toFixed(2));
-const nextCurr = Number((Number(freshAcct.current_balance || 0) + delta).toFixed(2));
-const { error } = await mateoClient
-.from("accounts")
-.update({
-available_balance: nextAvail,
-current_balance: nextCurr,
-updated_at: new Date().toISOString()
-})
-.eq("id", freshAcct.id);
-if (error) throw error;
-return freshAcct;
+ const nextAvail = Number((Number(freshAcct.available_balance || 0) + delta).toFixed(2));
+ const nextCurr = Number((Number(freshAcct.current_balance || 0) + delta).toFixed(2));
+ const { error } = await mateoClient
+ .from("accounts")
+ .update({
+ available_balance: nextAvail,
+ current_balance: nextCurr,
+ updated_at: new Date().toISOString()
+ })
+ .eq("id", freshAcct.id);
+ if (error) throw error;
+ return freshAcct;
 }
 
 async function recalculateAvailableBalanceInDb(accountId) {
-if (!accountId) return;
-const { data: freshAcct } = await mateoClient
-.from("accounts")
-.select("*")
-.eq("id", accountId)
-.single();
-if (!freshAcct) return;
+ if (!accountId) return;
+ const { data: freshAcct } = await mateoClient
+ .from("accounts")
+ .select("*")
+ .eq("id", accountId)
+ .single();
+ if (!freshAcct) return;
 
-const { data: pendingRows } = await mateoClient
-.from("transactions")
-.select("amount")
-.eq("account_id", accountId)
-.eq("status", "pending")
-.eq("direction", "debit");
+ const { data: pendingRows } = await mateoClient
+ .from("transactions")
+ .select("amount")
+ .eq("account_id", accountId)
+ .eq("status", "pending")
+ .eq("direction", "debit");
 
-const pendingTotal = (pendingRows || []).reduce((sum, r) => sum + (Number(r.amount) || 0), 0);
-const nextAvail = Number((Number(freshAcct.current_balance || 0) - pendingTotal).toFixed(2));
+ const pendingTotal = (pendingRows || []).reduce((sum, r) => sum + (Number(r.amount) || 0), 0);
+ const nextAvail = Number((Number(freshAcct.current_balance || 0) - pendingTotal).toFixed(2));
 
-await mateoClient
-.from("accounts")
-.update({
-available_balance: nextAvail,
-updated_at: new Date().toISOString()
-})
-.eq("id", accountId);
+ await mateoClient
+ .from("accounts")
+ .update({
+ available_balance: nextAvail,
+ updated_at: new Date().toISOString()
+ })
+ .eq("id", accountId);
 }
 
 async function approveTransaction(txId) {
-if (currentRole !== "admin") return;
-try {
-const { data: freshTx, error: fetchErr } = await mateoClient
-.from("transactions")
-.select("*")
-.eq("id", txId)
-.single();
+ if (currentRole !== "admin") return;
+ try {
+ const { data: freshTx, error: fetchErr } = await mateoClient
+ .from("transactions")
+ .select("*")
+ .eq("id", txId)
+ .single();
 
-if (fetchErr || !freshTx) throw fetchErr || new Error("Transaction not found");
+ if (fetchErr || !freshTx) throw fetchErr || new Error("Transaction not found");
 
-const currentSt = String(freshTx.status || "pending").toLowerCase();
-if (currentSt === "completed" || currentSt === "approved" || freshTx.balance_applied) {
-notice("Transaction is already approved and applied.");
-await syncPortalDataFromSupabase();
-renderAllBalancesAndTransactions();
-return;
-}
+ const currentSt = String(freshTx.status || "pending").toLowerCase();
+ if (currentSt === "completed" || currentSt === "approved" || freshTx.balance_applied) {
+ notice("Transaction is already approved and applied.");
+ await syncPortalDataFromSupabase();
+ renderAllBalancesAndTransactions();
+ return;
+ }
 
-const amt = Number(freshTx.amount) || 0;
-const senderDelta = freshTx.direction === "credit" ? amt : -amt;
+ const amt = Number(freshTx.amount) || 0;
+ const senderDelta = freshTx.direction === "credit" ? amt : -amt;
 
-if (amt > 0) {
-const senderAcct = await applyBalanceDeltaToAccount(freshTx.account_id, senderDelta);
-const senderProf = senderAcct ? profilesByIdCache[senderAcct.user_id] : null;
-const senderLabel = resolveAccountName(senderProf, senderAcct, senderProf?.email, "Sender");
+ if (amt > 0) {
+ const senderAcct = await applyBalanceDeltaToAccount(freshTx.account_id, senderDelta);
+ const senderProf = senderAcct ? profilesByIdCache[senderAcct.user_id] : null;
+ const senderLabel = resolveAccountName(senderProf, senderAcct, senderProf?.email, "Sender");
 
-if (freshTx.target_user_id && freshTx.target_user_id !== senderAcct?.user_id) {
-const targetProf = allProfilesCache.find((p) => p.id === freshTx.target_user_id);
-const targetAcctName = resolveAccountName(targetProf, null, targetProf?.email, freshTx.recipient_name || "Recipient");
-const recipAcct = await ensureAccountForUser(freshTx.target_user_id, targetAcctName);
-await applyBalanceDeltaToAccount(recipAcct.id, amt);
+ if (freshTx.target_user_id && freshTx.target_user_id !== senderAcct?.user_id) {
+ const targetProf = allProfilesCache.find((p) => p.id === freshTx.target_user_id);
+ const targetAcctName = resolveAccountName(targetProf, null, targetProf?.email, freshTx.recipient_name || "Recipient");
+ const recipAcct = await ensureAccountForUser(freshTx.target_user_id, targetAcctName);
+ await applyBalanceDeltaToAccount(recipAcct.id, amt);
 
-const ref = "CR-" + new Date().toISOString().replace(/[-:TZ.]/g, "").slice(0, 14);
-await mateoClient
-.from("transactions")
-.insert({
-account_id: recipAcct.id,
-recipient_name: senderLabel,
-title: `Transfer from ${senderLabel}`,
-category: "transfer",
-direction: "credit",
-amount: amt,
-currency: recipAcct.currency || freshTx.currency || "EUR",
-status: "completed",
-balance_applied: true,
-reference: ref,
-occurred_at: new Date().toISOString(),
-created_by_admin: currentUserId
-});
-}
-}
+ const ref = "CR-" + new Date().toISOString().replace(/[-:TZ.]/g, "").slice(0, 14);
+ await mateoClient
+ .from("transactions")
+ .insert({
+ account_id: recipAcct.id,
+ recipient_name: senderLabel,
+ account_number: senderAcct.account_number_full || "",
+ title: `Transfer from ${senderLabel}`,
+ description: freshTx.description || `Transfer from ${senderLabel}`,
+ category: "transfer",
+ direction: "credit",
+ amount: amt,
+ currency: recipAcct.currency || freshTx.currency || "EUR",
+ status: "completed",
+ balance_applied: true,
+ reference: ref,
+ occurred_at: new Date().toISOString(),
+ created_by_admin: currentUserId
+ });
+ }
+ }
 
-const { error } = await mateoClient
-.from("transactions")
-.update({
-status: "completed",
-balance_applied: true,
-updated_by_admin: currentUserId,
-updated_at: new Date().toISOString()
-})
-.eq("id", freshTx.id);
+ const { error } = await mateoClient
+ .from("transactions")
+ .update({
+ status: "completed",
+ balance_applied: true,
+ updated_by_admin: currentUserId,
+ updated_at: new Date().toISOString()
+ })
+ .eq("id", freshTx.id);
 
-if (error) throw error;
-await recalculateAvailableBalanceInDb(freshTx.account_id);
-await syncPortalDataFromSupabase();
-renderAllBalancesAndTransactions();
-renderAdminProfiles();
-notice("Transaction approved and balance updated");
-} catch (err) {
-notice(`Approve failed: ${err.message}`);
-}
+ if (error) throw error;
+ await recalculateAvailableBalanceInDb(freshTx.account_id);
+ await syncPortalDataFromSupabase();
+ renderAllBalancesAndTransactions();
+ renderAdminProfiles();
+ notice("Transaction approved and balance updated");
+ } catch (err) {
+ notice(`Approve failed: ${err.message}`);
+ }
 }
 
 async function declineOrRejectTransaction(txId, decision) {
-if (currentRole !== "admin") return;
-const nextStatus = decision === "rejected" ? "rejected" : "declined";
-try {
-const { data: freshTx, error: fetchErr } = await mateoClient
-.from("transactions")
-.select("*")
-.eq("id", txId)
-.single();
+ if (currentRole !== "admin") return;
+ const nextStatus = decision === "rejected" ? "rejected" : "declined";
+ try {
+ const { data: freshTx, error: fetchErr } = await mateoClient
+ .from("transactions")
+ .select("*")
+ .eq("id", txId)
+ .single();
 
-if (fetchErr || !freshTx) throw fetchErr || new Error("Transaction not found");
-if (freshTx.balance_applied) {
-notice("This transaction already affected a balance — use Reverse instead.");
-return;
+ if (fetchErr || !fetchTx) throw fetchErr || new Error("Transaction not found");
+ if (freshTx.balance_applied) {
+ notice("This transaction already affected a balance — use Reverse instead.");
+ return;
+ }
+
+ const { error } = await mateoClient
+ .from("transactions")
+ .update({
+ status: nextStatus,
+ balance_applied: false,
+ updated_by_admin: currentUserId,
+ updated_at: new Date().toISOString()
+ })
+ .eq("id", txId);
+
+ if (error) throw error;
+ await recalculateAvailableBalanceInDb(freshTx.account_id);
+ await syncPortalDataFromSupabase();
+ renderAllBalancesAndTransactions();
+ notice(`Transaction ${nextStatus} (balance unchanged)`);
+ } catch (err) {
+ notice(`Status update failed: ${err.message}`);
+ }
 }
 
-const { error } = await mateoClient
-.from("transactions")
-.update({
-status: nextStatus,
-balance_applied: false,
-updated_by_admin: currentUserId,
-updated_at: new Date().toISOString()
-})
-.eq("id", txId);
-
-if (error) throw error;
-await recalculateAvailableBalanceInDb(freshTx.account_id);
-await syncPortalDataFromSupabase();
-renderAllBalancesAndTransactions();
-notice(`Transaction ${nextStatus} (balance unchanged)`);
-} catch (err) {
-notice(`Status update failed: ${err.message}`);
-}
-}
-
+/* Updated Admin Reversal Functionality */
 async function reverseTransaction(txId) {
-if (currentRole !== "admin") return;
-try {
-const { data: freshTx, error: fetchErr } = await mateoClient
-.from("transactions")
-.select("*")
-.eq("id", txId)
-.single();
+ if (currentRole !== "admin") return;
+ try {
+ const { data: freshTx, error: fetchErr } = await mateoClient
+ .from("transactions")
+ .select("*")
+ .eq("id", txId)
+ .single();
 
-if (fetchErr || !freshTx) throw fetchErr || new Error("Transaction not found");
+ if (fetchErr || !freshTx) throw fetchErr || new Error("Transaction not found");
 
-const st = String(freshTx.status || "").toLowerCase();
-if (st === "reversed" || String(freshTx.title || "").startsWith("Reversal –")) {
-notice("This transaction has already been reversed.");
-return;
-}
+ const st = String(freshTx.status || "").toLowerCase();
+ if (st === "reversed" || String(freshTx.title || "").startsWith("Reversal –")) {
+ notice("This transaction has already been reversed.");
+ return;
+ }
 
-if (!freshTx.balance_applied || (st !== "completed" && st !== "approved")) {
-notice("Cannot reverse an unapplied transaction — use Decline or Reject instead.");
-return;
-}
+ if (st !== "completed" && st !== "approved") {
+ notice("Only completed or approved transactions can be reversed.");
+ return;
+ }
 
-const amt = Number(freshTx.amount) || 0;
-const reversalDelta = freshTx.direction === "credit" ? -amt : amt;
-await applyBalanceDeltaToAccount(freshTx.account_id, reversalDelta);
+ const amt = Number(freshTx.amount) || 0;
+ const reversalDelta = freshTx.direction === "credit" ? -amt : amt;
 
-if (freshTx.target_user_id) {
-const recipAcct = accountsCache.find((a) => a.user_id === freshTx.target_user_id);
-if (recipAcct) {
-await applyBalanceDeltaToAccount(recipAcct.id, -amt);
-}
-}
+ // Restore primary account balance
+ await applyBalanceDeltaToAccount(freshTx.account_id, reversalDelta);
 
-const { error: updErr } = await mateoClient
-.from("transactions")
-.update({
-status: "reversed",
-balance_applied: false,
-updated_by_admin: currentUserId,
-updated_at: new Date().toISOString()
-})
-.eq("id", freshTx.id);
-if (updErr) throw updErr;
+ // If target recipient user exists, adjust target account as well
+ if (freshTx.target_user_id) {
+ const recipAcct = accountsCache.find((a) => a.user_id === freshTx.target_user_id);
+ if (recipAcct) {
+ await applyBalanceDeltaToAccount(recipAcct.id, -reversalDelta);
+ }
+ }
 
-const ref = "REV-" + new Date().toISOString().replace(/[-:TZ.]/g, "").slice(0, 14);
-const { error: insErr } = await mateoClient
-.from("transactions")
-.insert({
-account_id: freshTx.account_id,
-recipient_name: freshTx.recipient_name || null,
-title: `Reversal – ${freshTx.title}`,
-category: freshTx.category || "transfer",
-direction: freshTx.direction === "credit" ? "debit" : "credit",
-amount: amt,
-currency: freshTx.currency || "EUR",
-status: "completed",
-balance_applied: true,
-reference: ref,
-occurred_at: new Date().toISOString(),
-created_by_admin: currentUserId
-});
-if (insErr) throw insErr;
+ // Mark original transaction as reversed
+ const { error: updErr } = await mateoClient
+ .from("transactions")
+ .update({
+ status: "reversed",
+ balance_applied: false,
+ updated_by_admin: currentUserId,
+ updated_at: new Date().toISOString()
+ })
+ .eq("id", freshTx.id);
+ if (updErr) throw updErr;
 
-await recalculateAvailableBalanceInDb(freshTx.account_id);
-await syncPortalDataFromSupabase();
-renderAllBalancesAndTransactions();
-renderAdminProfiles();
-notice("Transaction reversed and balance restored");
-} catch (err) {
-notice(`Reversal failed: ${err.message}`);
-}
+ // Insert clear reversal ledger line
+ const ref = "REV-" + new Date().toISOString().replace(/[-:TZ.]/g, "").slice(0, 14);
+ const { error: insErr } = await mateoClient
+ .from("transactions")
+ .insert({
+ account_id: freshTx.account_id,
+ recipient_name: freshTx.recipient_name || null,
+ account_number: freshTx.account_number || null,
+ title: `Reversal – ${freshTx.title || freshTx.description || "Transaction"}`,
+ description: `Admin Reversal of ${freshTx.reference || freshTx.id}`,
+ category: freshTx.category || "transfer",
+ direction: freshTx.direction === "credit" ? "debit" : "credit",
+ amount: amt,
+ currency: freshTx.currency || "EUR",
+ status: "completed",
+ balance_applied: true,
+ reference: ref,
+ occurred_at: new Date().toISOString(),
+ created_by_admin: currentUserId
+ });
+ if (insErr) throw insErr;
+
+ await recalculateAvailableBalanceInDb(freshTx.account_id);
+ await syncPortalDataFromSupabase();
+ renderAllBalancesAndTransactions();
+ renderAdminProfiles();
+ notice("Transaction successfully reversed and ledger updated");
+ } catch (err) {
+ notice(`Reversal failed: ${err.message}`);
+ }
 }
 
 function openEditTxDateModal(txId) {
-if (currentRole !== "admin") return;
-const tx = portalState.transactions.find((t) => t.id === txId);
-if (!tx) return;
-document.getElementById("editTxId").value = tx.id;
-document.getElementById("editTxDescLabel").textContent = `${tx.title} (${formatEur(tx.amount)})`;
-document.getElementById("editTxDateTimeInput").value = toDatetimeLocalValue(tx.date);
-openModal("editTxDateModal");
+ if (currentRole !== "admin") return;
+ const tx = portalState.transactions.find((t) => t.id === txId);
+ if (!tx) return;
+ document.getElementById("editTxId").value = tx.id;
+ document.getElementById("editTxDescLabel").textContent = `${tx.title} (${formatEur(tx.amount)})`;
+ document.getElementById("editTxDateTimeInput").value = toDatetimeLocalValue(tx.date);
+ openModal("editTxDateModal");
 }
 
 document.getElementById("editTxDateForm").addEventListener("submit", async (e) => {
-e.preventDefault();
-if (currentRole !== "admin") return;
-const txId = document.getElementById("editTxId").value;
-const dtLocal = document.getElementById("editTxDateTimeInput").value;
-if (!txId || !dtLocal) return;
+ e.preventDefault();
+ if (currentRole !== "admin") return;
+ const txId = document.getElementById("editTxId").value;
+ const dtLocal = document.getElementById("editTxDateTimeInput").value;
+ if (!txId || !dtLocal) return;
 
-try {
-const { error } = await mateoClient
-.from("transactions")
-.update({
-occurred_at: new Date(dtLocal).toISOString(),
-updated_by_admin: currentUserId,
-updated_at: new Date().toISOString()
-})
-.eq("id", txId);
+ try {
+ const { error } = await mateoClient
+ .from("transactions")
+ .update({
+ occurred_at: new Date(dtLocal).toISOString(),
+ updated_by_admin: currentUserId,
+ updated_at: new Date().toISOString()
+ })
+ .eq("id", txId);
 
-if (error) throw error;
-await syncPortalDataFromSupabase();
-closeModal("editTxDateModal");
-renderAllBalancesAndTransactions();
-notice("Transaction date & time updated");
-} catch (err) {
-notice(`Date update failed: ${err.message}`);
-}
+ if (error) throw error;
+ await syncPortalDataFromSupabase();
+ closeModal("editTxDateModal");
+ renderAllBalancesAndTransactions();
+ notice("Transaction date & time updated");
+ } catch (err) {
+ notice(`Date update failed: ${err.message}`);
+ }
 });
 
 async function deleteTransaction(txId) {
-if (currentRole !== "admin") return;
-try {
-const tx = portalState.transactions.find((t) => t.id === txId);
-const { error } = await mateoClient
-.from("transactions")
-.delete()
-.eq("id", txId);
+ if (currentRole !== "admin") return;
+ try {
+ const tx = portalState.transactions.find((t) => t.id === txId);
+ const { error } = await mateoClient
+ .from("transactions")
+ .delete()
+ .eq("id", txId);
 
-if (error) throw error;
-if (tx && tx.accountId) {
-await recalculateAvailableBalanceInDb(tx.accountId);
-}
-await syncPortalDataFromSupabase();
-renderAllBalancesAndTransactions();
-notice("Transaction deleted");
-} catch (err) {
-notice(`Delete failed: ${err.message}`);
-}
+ if (error) throw error;
+ if (tx && tx.accountId) {
+ await recalculateAvailableBalanceInDb(tx.accountId);
+ }
+ await syncPortalDataFromSupabase();
+ renderAllBalancesAndTransactions();
+ notice("Transaction deleted");
+ } catch (err) {
+ notice(`Delete failed: ${err.message}`);
+ }
 }
 
 async function refreshAdminDashboard() {
-notice("Refreshing admin console...");
-await syncPortalDataFromSupabase();
-await loadAdminProfiles();
-renderAllBalancesAndTransactions();
-renderAdminTransactionsTable();
-notice("Admin console refreshed");
+ notice("Refreshing admin console...");
+ await syncPortalDataFromSupabase();
+ await loadAdminProfiles();
+ renderAllBalancesAndTransactions();
+ renderAdminTransactionsTable();
+ notice("Admin console refreshed");
 }
 
 document.querySelectorAll(".filter-btn:not(.tx-filter-btn)").forEach((btn) => {
-btn.addEventListener("click", () => {
-document.querySelectorAll(".filter-btn:not(.tx-filter-btn)").forEach((b) => b.classList.remove("active"));
-btn.classList.add("active");
-activeFilter = btn.getAttribute("data-filter") || "all";
-renderAdminProfiles();
-});
+ btn.addEventListener("click", () => {
+ document.querySelectorAll(".filter-btn:not(.tx-filter-btn)").forEach((b) => b.classList.remove("active"));
+ btn.classList.add("active");
+ activeFilter = btn.getAttribute("data-filter") || "all";
+ renderAdminProfiles();
+ });
 });
 
 document.querySelectorAll(".tx-filter-btn").forEach((btn) => {
-btn.addEventListener("click", () => {
-document.querySelectorAll(".tx-filter-btn").forEach((b) => b.classList.remove("active"));
-btn.classList.add("active");
-activeTxFilter = btn.getAttribute("data-tx-filter") || "all";
-renderAdminTransactionsTable();
-});
+ btn.addEventListener("click", () => {
+ document.querySelectorAll(".tx-filter-btn").forEach((b) => b.classList.remove("active"));
+ btn.classList.add("active");
+ activeTxFilter = btn.getAttribute("data-tx-filter") || "all";
+ renderAdminTransactionsTable();
+ });
 });
 
 function setAuthMode(mode) {
-authMode = mode;
-const isRegister = mode === "register";
-tabSignIn.classList.toggle("active", !isRegister);
-tabRegister.classList.toggle("active", isRegister);
-registerNameInput.style.display = isRegister ? "block" : "none";
-registerNameInput.required = isRegister;
-registerAccountNameInput.style.display = isRegister ? "block" : "none";
-registerPhoneInput.style.display = isRegister ? "block" : "none";
-registerPhoneInput.required = isRegister;
-loginPasswordInput.setAttribute("autocomplete", isRegister ? "new-password" : "current-password");
-authSubtitle.textContent = isRegister
-? "Create a customer account (subject to compliance review)"
-: "Sign in to your digital banking portal";
-authSubmitBtn.textContent = isRegister ? "Create Account" : "Sign In";
-loginError.textContent = "";
-loginNotice.textContent = "";
+ authMode = mode;
+ const isRegister = mode === "register";
+ tabSignIn.classList.toggle("active", !isRegister);
+ tabRegister.classList.toggle("active", isRegister);
+ registerNameInput.style.display = isRegister ? "block" : "none";
+ registerNameInput.required = isRegister;
+ registerAccountNameInput.style.display = isRegister ? "block" : "none";
+ registerPhoneInput.style.display = isRegister ? "block" : "none";
+ registerPhoneInput.required = isRegister;
+ loginPasswordInput.setAttribute("autocomplete", isRegister ? "new-password" : "current-password");
+ authSubtitle.textContent = isRegister
+ ? "Create a customer account (subject to compliance review)"
+ : "Sign in to your digital banking portal";
+ authSubmitBtn.textContent = isRegister ? "Create Account" : "Sign In";
+ loginError.textContent = "";
+ loginNotice.textContent = "";
 }
 
 tabSignIn.addEventListener("click", () => setAuthMode("signin"));
 tabRegister.addEventListener("click", () => setAuthMode("register"));
 
 function showScreen(screenName, userEmail) {
-loginScreen.style.display = screenName === "login" ? "flex" : "none";
-pendingScreen.style.display = screenName === "pending" ? "flex" : "none";
-dashboard.style.display = screenName === "app" ? "" : "none";
+ loginScreen.style.display = screenName === "login" ? "flex" : "none";
+ pendingScreen.style.display = screenName === "pending" ? "flex" : "none";
+ dashboard.style.display = screenName === "app" ? "" : "none";
 
-if (screenName === "pending") {
-pendingMessage.textContent = userEmail
-? `${userEmail} is registered and awaiting administrator approval before portal access is enabled.`
-: "Your account is registered and awaiting administrator approval before portal access is enabled.";
-}
+ if (screenName === "pending") {
+ pendingMessage.textContent = userEmail
+ ? `${userEmail} is registered and awaiting administrator approval before portal access is enabled.`
+ : "Your account is registered and awaiting administrator approval before portal access is enabled.";
+ }
 }
 
 async function resolveUserAccess(session) {
-if (authResolveInFlight) return;
-authResolveInFlight = true;
+ if (authResolveInFlight) return;
+ authResolveInFlight = true;
 
-try {
-if (!session || !session.user) {
-currentUserId = null;
-currentUserEmail = "";
-selectedAccountId = null;
-sessionProcessedForUser = null;
-if (realtimeChannel) {
-mateoClient.removeChannel(realtimeChannel);
-realtimeChannel = null;
-}
-showScreen("login");
-return;
-}
+ try {
+ if (!session || !session.user) {
+ currentUserId = null;
+ currentUserEmail = "";
+ selectedAccountId = null;
+ sessionProcessedForUser = null;
+ if (realtimeChannel) {
+ mateoClient.removeChannel(realtimeChannel);
+ realtimeChannel = null;
+ }
+ showScreen("login");
+ return;
+ }
 
-const isNewUserSession = currentUserId !== session.user.id;
-currentUserId = session.user.id;
-currentUserEmail = session.user.email || "";
+ const isNewUserSession = currentUserId !== session.user.id;
+ currentUserId = session.user.id;
+ currentUserEmail = session.user.email || "";
 
-if (isNewUserSession) {
-selectedAccountId = null;
-portalState = loadPortalState(currentUserId);
-}
+ if (isNewUserSession) {
+ selectedAccountId = null;
+ portalState = loadPortalState(currentUserId);
+ }
 
-const { data: profile, error } = await mateoClient
-.from("profiles")
-.select("*")
-.eq("id", session.user.id)
-.maybeSingle();
+ const { data: profile, error } = await mateoClient
+ .from("profiles")
+ .select("*")
+ .eq("id", session.user.id)
+ .maybeSingle();
 
-if (error || !profile) {
-showScreen("pending", session.user.email);
-setupRealtimeSubscriptions();
-return;
-}
+ if (error || !profile) {
+ showScreen("pending", session.user.email);
+ setupRealtimeSubscriptions();
+ return;
+ }
 
-const isApprovedCustomer = profile.approval_status === "approved";
-const isAdmin = profile.role === "admin";
+ const isApprovedCustomer = profile.approval_status === "approved";
+ const isAdmin = profile.role === "admin";
 
-if (isApprovedCustomer || isAdmin) {
-applyUserHeader(profile, session.user.email);
-await syncPortalDataFromSupabase();
-if (sessionProcessedForUser !== session.user.id) {
-sessionProcessedForUser = session.user.id;
-const lastLoginFormatted = recordUserLoginTimestamp(session.user.id);
-setLastLoginLabel(lastLoginFormatted);
-setupRealtimeSubscriptions();
-}
-showScreen("app");
-renderAllBalancesAndTransactions();
-if (isAdmin && adminPanel.style.display === "block") {
-await loadAdminProfiles();
-renderAdminTransactionsTable();
-}
-} else {
-showScreen("pending", session.user.email);
-setupRealtimeSubscriptions();
-}
-} finally {
-authResolveInFlight = false;
-}
+ if (isApprovedCustomer || isAdmin) {
+ applyUserHeader(profile, session.user.email);
+ await syncPortalDataFromSupabase();
+ if (sessionProcessedForUser !== session.user.id) {
+ sessionProcessedForUser = session.user.id;
+ const lastLoginFormatted = recordUserLoginTimestamp(session.user.id);
+ setLastLoginLabel(lastLoginFormatted);
+ setupRealtimeSubscriptions();
+ }
+ showScreen("app");
+ renderAllBalancesAndTransactions();
+ if (isAdmin && adminPanel.style.display === "block") {
+ await loadAdminProfiles();
+ renderAdminTransactionsTable();
+ }
+ } else {
+ showScreen("pending", session.user.email);
+ setupRealtimeSubscriptions();
+ }
+ } finally {
+ authResolveInFlight = false;
+ }
 }
 
 async function checkLogin() {
-const { data: { session } } = await mateoClient.auth.getSession();
-await resolveUserAccess(session);
+ const { data: { session } } = await mateoClient.auth.getSession();
+ await resolveUserAccess(session);
 }
 
 async function signOutUser() {
-sessionProcessedForUser = null;
-selectedAccountId = null;
-if (realtimeChannel) {
-mateoClient.removeChannel(realtimeChannel);
-realtimeChannel = null;
-}
-await mateoClient.auth.signOut();
-setAuthMode("signin");
-showScreen("login");
+ sessionProcessedForUser = null;
+ selectedAccountId = null;
+ if (realtimeChannel) {
+ mateoClient.removeChannel(realtimeChannel);
+ realtimeChannel = null;
+ }
+ await mateoClient.auth.signOut();
+ setAuthMode("signin");
+ showScreen("login");
 }
 
 loginForm.addEventListener("submit", async function(e) {
-e.preventDefault();
-loginError.textContent = "";
-loginNotice.textContent = "";
+ e.preventDefault();
+ loginError.textContent = "";
+ loginNotice.textContent = "";
 
-const email = loginEmailInput.value.trim();
-const password = loginPasswordInput.value;
-const fullName = registerNameInput.value.trim();
-const acctName = (registerAccountNameInput.value || fullName || email.split("@")[0] || "").trim();
-const phone = registerPhoneInput.value.trim();
+ const email = loginEmailInput.value.trim();
+ const password = loginPasswordInput.value;
+ const fullName = registerNameInput.value.trim();
+ const acctName = (registerAccountNameInput.value || fullName || email.split("@")[0] || "").trim();
+ const phone = registerPhoneInput.value.trim();
 
-if (authMode === "register") {
-authSubmitBtn.disabled = true;
-loginNotice.textContent = "Creating account...";
+ if (authMode === "register") {
+ authSubmitBtn.disabled = true;
+ loginNotice.textContent = "Creating account...";
 
-const { data, error } = await mateoClient.auth.signUp({
-email,
-password,
-options: {
-data: { full_name: fullName, account_name: acctName, phone }
-}
-});
+ const { data, error } = await mateoClient.auth.signUp({
+ email,
+ password,
+ options: {
+ data: { full_name: fullName, account_name: acctName, phone }
+ }
+ });
 
-authSubmitBtn.disabled = false;
+ authSubmitBtn.disabled = false;
 
-if (error) {
-loginNotice.textContent = "";
-loginError.textContent = error.message;
-return;
-}
+ if (error) {
+ loginNotice.textContent = "";
+ loginError.textContent = error.message;
+ return;
+ }
 
-if (data && data.user && data.user.id) {
-await mateoClient
-.from("profiles")
-.upsert({
-id: data.user.id,
-email,
-account_name: acctName,
-full_name: fullName,
-phone,
-role: "customer",
-approval_status: "pending"
-}, { onConflict: "id" });
-}
+ if (data && data.user && data.user.id) {
+ await mateoClient
+ .from("profiles")
+ .upsert({
+ id: data.user.id,
+ email,
+ account_name: acctName,
+ full_name: fullName,
+ phone,
+ role: "customer",
+ approval_status: "pending"
+ }, { onConflict: "id" });
+ }
 
-loginNotice.textContent = "Account created. Awaiting administrator review.";
-loginForm.reset();
+ loginNotice.textContent = "Account created. Awaiting administrator review.";
+ loginForm.reset();
 
-if (data && data.session) {
-await resolveUserAccess(data.session);
-} else {
-showScreen("pending", email);
-}
-return;
-}
+ if (data && data.session) {
+ await resolveUserAccess(data.session);
+ } else {
+ showScreen("pending", email);
+ }
+ return;
+ }
 
-authSubmitBtn.disabled = true;
-loginError.textContent = "Signing in...";
+ authSubmitBtn.disabled = true;
+ loginError.textContent = "Signing in...";
 
-const { error } = await mateoClient.auth.signInWithPassword({ email, password });
+ const { error } = await mateoClient.auth.signInWithPassword({ email, password });
 
-authSubmitBtn.disabled = false;
+ authSubmitBtn.disabled = false;
 
-if (error) {
-loginError.textContent = error.message;
-} else {
-loginError.textContent = "";
-}
+ if (error) {
+ loginError.textContent = error.message;
+ } else {
+ loginError.textContent = "";
+ }
 });
 
 refreshApprovalBtn.addEventListener("click", async () => {
-refreshApprovalBtn.disabled = true;
-await checkLogin();
-refreshApprovalBtn.disabled = false;
+ refreshApprovalBtn.disabled = true;
+ await checkLogin();
+ refreshApprovalBtn.disabled = false;
 });
 
 pendingLogoutBtn.addEventListener("click", signOutUser);
 
 mateoClient.auth.onAuthStateChange((_event, session) => {
-resolveUserAccess(session);
+ resolveUserAccess(session);
 });
 </script>
 </body>
