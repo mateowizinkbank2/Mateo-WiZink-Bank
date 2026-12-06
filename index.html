@@ -2676,9 +2676,9 @@ return `
 <td><span class="status-pill status-${escapeHtml(st)}">${escapeHtml(st)}</span></td>
 <td>
 <div class="action-btns">
-<button type="button" class="btn-approve" ${isSettled || tx.balanceApplied ? "disabled" : ""} onclick="approveTransaction('${escapeHtml(tx.id)}')">Approve</button>
-<button type="button" class="btn-reject" ${isSettled || isFinalNegative || tx.balanceApplied ? "disabled" : ""} onclick="declineOrRejectTransaction('${escapeHtml(tx.id)}', 'declined')">Decline</button>
-<button type="button" class="btn-reject" ${isSettled || isFinalNegative || tx.balanceApplied ? "disabled" : ""} onclick="declineOrRejectTransaction('${escapeHtml(tx.id)}', 'rejected')">Reject</button>
+<button type="button" class="btn-approve" ${isSettled || tx.balanceApplied || tx.balance_applied ? "disabled" : ""} onclick="approveTransaction('${escapeHtml(tx.id)}')">Approve</button>
+<button type="button" class="btn-reject" ${isSettled || isFinalNegative || tx.balanceApplied || tx.balance_applied ? "disabled" : ""} onclick="declineOrRejectTransaction('${escapeHtml(tx.id)}', 'declined')">Decline</button>
+<button type="button" class="btn-reject" ${isSettled || isFinalNegative || tx.balanceApplied || tx.balance_applied ? "disabled" : ""} onclick="declineOrRejectTransaction('${escapeHtml(tx.id)}', 'rejected')">Reject</button>
 <button type="button" class="btn-warn" ${!canReverse ? "disabled" : ""} onclick="reverseTransaction('${escapeHtml(tx.id)}')">Reverse</button>
 <button type="button" class="btn-secondary" onclick="openEditTxDateModal('${escapeHtml(tx.id)}')">Date/Time</button>
 <button type="button" class="btn-delete" onclick="deleteTransaction('${escapeHtml(tx.id)}')">Delete</button>
