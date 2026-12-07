@@ -2490,8 +2490,8 @@ async function deleteCustomerProfile(profileId, label) {
   if (!confirmed) return;
 
   const { error } = await mateoClient.rpc("admin_delete_customer", {
-    target_user_id: profileId
-  });
+  p_target_user_id: profileId
+});
 
   if (error) {
     notice(`Delete failed: ${error.message}`);
