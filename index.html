@@ -274,26 +274,25 @@ margin-bottom: 8px;
 
 /* Hero Welcome Banner */
 .welcome {
-min-height: 184px;
+min-height: 176px;
 border-radius: 20px;
 background: linear-gradient(90deg, rgba(4, 20, 65, 0.96), rgba(4, 39, 104, 0.58)),
 url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1800&q=85') center 48%/cover;
 color: #fff;
-padding: 30px 40px;
+padding: 28px 36px;
 margin-bottom: 18px;
 overflow: hidden;
 }
 .welcome small { font-size: 16px; color: #dbe7ff; font-weight: 500; }
 .welcome h1 { font-size: 34px; margin: 4px 0 8px; letter-spacing: -0.02em; }
 .welcome p { font-size: 15px; margin: 0; color: #e8f0ff; }
-.welcome .meta-login { font-size: 12px; color: #bfd4ff; margin-top: 10px; }
 .line { height: 5px; width: 68px; background: var(--accent); border-radius: 10px; margin-top: 14px; }
 
 /* Dashboard Grid */
 .content { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(320px, 0.85fr); gap: 18px; }
 
 .balance {
-min-height: 256px;
+min-height: 268px;
 border-radius: 20px;
 padding: 26px 34px;
 color: #fff;
@@ -352,12 +351,34 @@ font-weight: 600;
 outline: none;
 }
 .account-switcher option { color: var(--navy); background: #fff; }
-.number { margin: 8px 0 24px 58px; color: #dbe6ff; font-size: 14px; letter-spacing: 0.02em; }
-.balances { display: flex; gap: 40px; position: relative; z-index: 1; flex-wrap: wrap; }
+.account-meta-bar {
+margin: 10px 0 22px 58px;
+display: flex;
+align-items: center;
+gap: 10px;
+flex-wrap: wrap;
+position: relative;
+z-index: 2;
+}
+.number { color: #dbe6ff; font-size: 13px; letter-spacing: 0.02em; }
+.copy-chip {
+border: 1px solid rgba(255, 255, 255, 0.28);
+background: rgba(255, 255, 255, 0.12);
+color: #fff;
+border-radius: 999px;
+padding: 3px 10px;
+font-size: 11px;
+font-weight: 600;
+}
+.copy-chip:hover { background: rgba(255, 255, 255, 0.22); }
+
+.balances { display: flex; gap: 36px; position: relative; z-index: 1; flex-wrap: wrap; }
 .balances > div { min-width: 0; }
-.balances > div + div { border-left: 1px solid rgba(255, 255, 255, 0.22); padding-left: 40px; }
-.balances label { font-size: 14px; color: #cfe0ff; display: block; }
-.amount { font-size: 36px; font-weight: 800; margin-top: 4px; white-space: nowrap; letter-spacing: -0.02em; }
+.balances > div + div { border-left: 1px solid rgba(255, 255, 255, 0.22); padding-left: 36px; }
+.balances label { font-size: 13px; color: #cfe0ff; display: block; }
+.amount { font-size: 34px; font-weight: 800; margin-top: 4px; white-space: nowrap; letter-spacing: -0.02em; }
+.amount.pending-amt { color: #fde68a; }
+
 .actions { display: flex; gap: 12px; margin-top: 22px; position: relative; z-index: 2; flex-wrap: wrap; }
 .pill {
 padding: 11px 22px;
@@ -376,14 +397,14 @@ gap: 8px;
 .pill.outline:hover { background: rgba(255, 255, 255, 0.12); }
 
 /* Cards & Panels */
-.quick, .transactions, .admin-panel, .subview-card {
+.quick, .transactions, .admin-panel, .subview-card, .insights-card {
 background: var(--surface);
 border: 1px solid var(--border);
 border-radius: 20px;
 padding: 20px 22px;
 box-shadow: 0 4px 16px rgba(16, 29, 67, 0.04);
 }
-.quick h2, .transactions h2, .admin-panel h2, .subview-card h2 {
+.quick h2, .transactions h2, .admin-panel h2, .subview-card h2, .insights-card h2 {
 font-size: 18px;
 margin: 0 0 14px;
 color: var(--navy);
@@ -418,6 +439,41 @@ display: grid;
 place-items: center;
 }
 .quick-grid svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2; }
+
+/* Cash Flow & Goal Card */
+.insights-card { margin-top: 18px; }
+.metric-row {
+display: flex;
+justify-content: space-between;
+align-items: center;
+padding: 9px 0;
+border-bottom: 1px solid #edf1fa;
+font-size: 13px;
+}
+.metric-row:last-of-type { border-bottom: 0; }
+.metric-row span { color: var(--muted); }
+.metric-row strong { color: var(--navy); }
+.progress-track {
+height: 8px;
+background: #e6eeff;
+border-radius: 999px;
+overflow: hidden;
+margin-top: 10px;
+}
+.progress-fill {
+height: 100%;
+background: linear-gradient(90deg, var(--blue), var(--accent));
+border-radius: 999px;
+width: 0%;
+transition: width 0.3s ease;
+}
+.goal-caption {
+display: flex;
+justify-content: space-between;
+font-size: 12px;
+color: var(--muted);
+margin-top: 6px;
+}
 
 /* Transactions List */
 .transactions { margin-top: 18px; min-height: 220px; }
@@ -659,15 +715,6 @@ outline: none;
 border-color: var(--blue);
 box-shadow: 0 0 0 3px rgba(7, 85, 219, 0.12);
 }
-.preview-box {
-margin-top: 6px;
-padding: 8px 12px;
-border-radius: 999px;
-background: #f4f7ff;
-border: 1px solid #dce5fa;
-font-size: 12px;
-color: var(--navy);
-}
 .modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px; }
 
 /* Receipt Grid */
@@ -705,16 +752,8 @@ justify-content: space-between;
 min-height: 200px;
 }
 .bank-card.locked { background: linear-gradient(135deg, #334155, #64748b); box-shadow: none; }
-.mc-logo {
-display: flex;
-align-items: center;
-}
-.mc-circle {
-width: 24px;
-height: 24px;
-border-radius: 50%;
-display: inline-block;
-}
+.mc-logo { display: flex; align-items: center; }
+.mc-circle { width: 24px; height: 24px; border-radius: 50%; display: inline-block; }
 .mc-red { background: #eb001b; }
 .mc-yellow { background: #ff5f00; margin-left: -10px; opacity: 0.9; }
 
@@ -817,7 +856,7 @@ font-weight: 700;
 .welcome { padding: 22px 20px; }
 .welcome h1 { font-size: 26px; }
 .balance { padding: 22px 18px; }
-.number { margin-left: 0; }
+.account-meta-bar { margin-left: 0; }
 .balances { gap: 16px; }
 .balances > div + div { padding-left: 16px; }
 .amount { font-size: clamp(22px, 5vw, 30px); }
@@ -848,7 +887,7 @@ body * { visibility: hidden; }
 
 <form id="loginForm">
 <input type="text" id="registerName" placeholder="Full legal name" autocomplete="name" style="display:none">
-<input type="text" id="registerAccountName" placeholder="Account label (e.g. Mateo Checking)" style="display:none">
+<input type="text" id="registerAccountName" placeholder="Account label (e.g. Primary Checking)" style="display:none">
 <input type="tel" id="registerPhone" placeholder="Phone number (e.g. +34 612 345 678)" autocomplete="tel" style="display:none">
 <input type="email" id="loginEmail" placeholder="Email address" autocomplete="email" required>
 <input type="password" id="loginPassword" placeholder="Password (min. 6 characters)" autocomplete="current-password" required>
@@ -963,7 +1002,6 @@ Log Out
 <small id="greetingTimeLabel">Good evening,</small>
 <h1 id="welcomeHeading">Account Holder</h1>
 <p id="welcomeSubtext">Here is your financial overview.</p>
-<div class="meta-login" id="welcomeLastLogin">Last login: First session</div>
 <div class="line"></div>
 </section>
 
@@ -1053,14 +1091,18 @@ Log Out
 <svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M16 12h.01"/></svg>
 </span>
 <span>
-<span id="overviewAccountName">Premium Checking Account</span>
+<span id="overviewAccountName">Primary Checking</span>
 <span class="tier-badge" id="overviewTierBadge">Standard</span>
 </span>
 </div>
 <select id="activeAccountSelect" class="account-switcher" style="display:none" aria-label="Select active account"></select>
 </div>
 
-<div class="number" id="overviewAccountMeta">•••• 4821　|　EUR</div>
+<div class="account-meta-bar">
+<span class="number" id="overviewAccountMeta">•••• 4821 · EUR · checking</span>
+<span class="number" id="overviewIbanMeta">IBAN: ES91 2100 0418 4502 0005 4821 · BIC: WZKESMM1</span>
+<button type="button" class="copy-chip" id="copyIbanBtn" onclick="copyActiveIban()">Copy IBAN</button>
+</div>
 
 <div class="balances">
 <div>
@@ -1070,6 +1112,10 @@ Log Out
 <div>
 <label>Current Balance</label>
 <div class="amount" id="currentBalanceEl">€0.00</div>
+</div>
+<div>
+<label>Pending Holds</label>
+<div class="amount pending-amt" id="pendingHoldsEl">€0.00</div>
 </div>
 </div>
 
@@ -1119,6 +1165,29 @@ Update Profile
 </div>
 </section>
 
+<section class="insights-card">
+<h2>Cash Flow & Reserve Goal</h2>
+<div class="metric-row">
+<span>Settled Inflows</span>
+<strong class="positive" id="settledInflowsEl">+€0.00</strong>
+</div>
+<div class="metric-row">
+<span>Settled Outflows</span>
+<strong class="negative" id="settledOutflowsEl">-€0.00</strong>
+</div>
+<div class="metric-row">
+<span>Pending Debit Holds</span>
+<strong id="insightPendingHoldsEl">€0.00</strong>
+</div>
+<div class="progress-track">
+<div class="progress-fill" id="reserveGoalBar"></div>
+</div>
+<div class="goal-caption">
+<span id="reserveGoalLabel">Reserve target: €50,000.00</span>
+<span id="reserveGoalPct">0%</span>
+</div>
+</section>
+
 <section class="promo">
 <h2>Bank Smarter<br>with Our Mobile App</h2>
 <p>✓ Real-time balance & instant alerts</p>
@@ -1155,11 +1224,10 @@ Update Profile
 <select id="transferTargetAccount"></select>
 </div>
 
-<!-- Required Customer Transfer Fields -->
 <div class="field-group">
-        <label for="transferRecipient">Account Name (Beneficiary)</label>
-        <input type="text" id="transferRecipient" placeholder="e.g. Elena Gómez or Mateo Savings Vault" required>
-      </div>
+<label for="transferRecipient">Account Name (Beneficiary)</label>
+<input type="text" id="transferRecipient" placeholder="e.g. Elena Gómez or Savings Reserve" required>
+</div>
 
 <div class="field-group">
 <label for="transferAccountNumber">Account Number (IBAN / Internal ID)</label>
@@ -1188,7 +1256,7 @@ Update Profile
 <div class="modal-backdrop" id="receiptModal">
 <div class="modal-card">
 <h3>Transaction Receipt</h3>
-<p>Official Mateo WiZink Bank simulated ledger record.</p>
+<p>Official Mateo WiZink Bank ledger record.</p>
 <div class="receipt-box" id="receiptBody"></div>
 <div class="modal-actions no-print">
 <button type="button" class="btn-secondary" onclick="closeModal('receiptModal')">Close</button>
@@ -1261,7 +1329,7 @@ Update Profile
 <form id="profileForm">
 <div class="field-group">
 <label for="profileAccountNameInput">Account Name</label>
-<input type="text" id="profileAccountNameInput" placeholder="e.g. Mateo Premium Checking" required>
+<input type="text" id="profileAccountNameInput" placeholder="e.g. Primary Checking" required>
 </div>
 <div class="field-group">
 <label for="profileNameInput">Full Name</label>
@@ -1286,8 +1354,8 @@ const MATEO_SUPABASE_URL = "https://avqrmecfmyseqcrbmyub.supabase.co";
 const MATEO_SUPABASE_KEY = "sb_publishable_rllE3URfEyjY5YfciRb8-A_krk8PaCW";
 const mateoClient = window.supabase.createClient(MATEO_SUPABASE_URL, MATEO_SUPABASE_KEY);
 
-const STORAGE_PREFIX_STATE = "mateo_wizink_portal_state_v3_";
-const STORAGE_PREFIX_LOGIN = "mateo_wizink_last_login_v3_";
+const STORAGE_PREFIX_STATE = "mateo_wizink_portal_state_v4_";
+const STORAGE_PREFIX_LOGIN = "mateo_wizink_last_login_v4_";
 
 function notice(message) {
 const box = document.getElementById("toast");
@@ -1311,6 +1379,12 @@ const safe = Number.isFinite(num) ? num : 0;
 return "€" + safe.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 }
 
+function buildFallbackIban(seedId, lastFour) {
+const digits = String(seedId || "").replace(/\D/g, "").padEnd(14, "0").slice(0, 14);
+const suffix = String(lastFour || "4821").replace(/\D/g, "").padStart(4, "0").slice(-4);
+return `ES91 2100 ${digits.slice(0, 4)} ${digits.slice(4, 8)} ${digits.slice(8, 12)} ${suffix}`;
+}
+
 function resolveAccountName(profile, account, fallbackEmail, fallbackName) {
 return (
 (account && account.account_name && String(account.account_name).trim()) ||
@@ -1321,7 +1395,6 @@ return (
 );
 }
 
-// Extracts customer's first name for personal greeting
 function extractFirstName(fullNameOrAccount) {
 if (!fullNameOrAccount) return "Customer";
 const clean = String(fullNameOrAccount).trim();
@@ -1374,6 +1447,7 @@ function getDefaultPortalState() {
 return {
 availableBalance: 0.00,
 currentBalance: 0.00,
+pendingHolds: 0.00,
 cards: [
 {
 id: "card-1",
@@ -1414,6 +1488,7 @@ return {
 ...parsed,
 availableBalance: Number.isFinite(Number(parsed.availableBalance)) ? Number(parsed.availableBalance) : 0,
 currentBalance: Number.isFinite(Number(parsed.currentBalance)) ? Number(parsed.currentBalance) : 0,
+pendingHolds: Number.isFinite(Number(parsed.pendingHolds)) ? Number(parsed.pendingHolds) : 0,
 cards: Array.isArray(parsed.cards) && parsed.cards.length ? parsed.cards.map((c) => ({
 ...c,
 label: (c.label || "").replace("Debit", "Mastercard")
@@ -1481,6 +1556,21 @@ selectedAccountId = primary.id;
 return primary;
 }
 
+function getActiveIbanText() {
+const acct = getActiveAccount();
+if (acct && acct.iban) return String(acct.iban).trim();
+return buildFallbackIban(acct?.id || currentUserId, acct?.last_four || "4821");
+}
+
+function copyActiveIban() {
+const iban = getActiveIbanText();
+if (navigator.clipboard && navigator.clipboard.writeText) {
+navigator.clipboard.writeText(iban).then(() => notice(`Copied IBAN: ${iban}`)).catch(() => notice(`IBAN: ${iban}`));
+} else {
+notice(`IBAN: ${iban}`);
+}
+}
+
 function updateActiveAccountDisplay() {
 const ownAccounts = getOwnAccounts();
 const switcher = document.getElementById("activeAccountSelect");
@@ -1508,18 +1598,27 @@ tx.direction === "debit"
 .reduce((sum, tx) => sum + (Number(tx.amount) || 0), 0);
 
 portalState.currentBalance = Number(activeAcct.current_balance ?? 0);
+portalState.pendingHolds = Number(pendingDebits.toFixed(2));
 portalState.availableBalance = Number((portalState.currentBalance - pendingDebits).toFixed(2));
+
 document.getElementById("overviewAccountName").textContent = currentUserAccountName;
 document.getElementById("overviewTierBadge").textContent = activeAcct.tier || "Standard";
 const last4 = activeAcct.last_four || "4821";
 const curr = activeAcct.currency || "EUR";
-document.getElementById("overviewAccountMeta").textContent = `•••• ${last4}　|　${curr}　|　${activeAcct.account_type || "checking"}`;
+const acctType = activeAcct.account_type || "checking";
+const iban = activeAcct.iban || buildFallbackIban(activeAcct.id, last4);
+const bic = activeAcct.bic_swift || "WZKESMM1";
+
+document.getElementById("overviewAccountMeta").textContent = `•••• ${last4} · ${curr} · ${acctType}`;
+document.getElementById("overviewIbanMeta").textContent = `IBAN: ${iban} · BIC: ${bic}`;
 } else {
 portalState.availableBalance = 0;
 portalState.currentBalance = 0;
+portalState.pendingHolds = 0;
 document.getElementById("overviewAccountName").textContent = currentUserAccountName;
 document.getElementById("overviewTierBadge").textContent = "Standard";
-document.getElementById("overviewAccountMeta").textContent = `•••• 4821　|　EUR`;
+document.getElementById("overviewAccountMeta").textContent = `•••• 4821 · EUR · checking`;
+document.getElementById("overviewIbanMeta").textContent = `IBAN: ${buildFallbackIban(currentUserId, "4821")} · BIC: WZKESMM1`;
 }
 }
 
@@ -1551,7 +1650,7 @@ account_name: currentUserAccountName
 
 let accountsQuery = mateoClient
 .from("accounts")
-.select("id, user_id, account_name, tier, account_type, account_number_full, last_four, currency, available_balance, current_balance, is_primary, status, created_at")
+.select("id, user_id, account_name, tier, account_type, account_number_full, iban, bic_swift, last_four, currency, available_balance, current_balance, is_primary, status, created_at")
 .order("created_at", { ascending: true });
 
 if (currentRole !== "admin") {
@@ -1607,7 +1706,7 @@ items.push({ title: `${pendingTxs} Transaction(s) Awaiting Review`, sub: "Pendin
 const pendingOwn = portalState.transactions.filter((t) => String(t.status).toLowerCase() === "pending");
 pendingOwn.slice(0, 3).forEach((t) => {
 items.push({
-title: `Pending: ${t.title}`,
+title: `Pending Hold: ${t.title}`,
 sub: `${formatEur(t.amount)} · Submitted ${formatDateTimeDisplay(t.date)}`
 });
 });
@@ -1694,7 +1793,6 @@ return "First session";
 
 function setLastLoginLabel(formattedText) {
 document.getElementById("topbarLastLogin").textContent = "Last login: " + formattedText;
-document.getElementById("welcomeLastLogin").textContent = "Last login: " + formattedText;
 }
 
 const adminPanel = document.getElementById("adminPanel");
@@ -1718,6 +1816,31 @@ return `${tx.title || ""} ${tx.description || ""} ${tx.recipientName || ""} ${tx
 });
 }
 
+function updateCashFlowInsights() {
+const activeAcct = getActiveAccount();
+const relevantTxs = (portalState.transactions || []).filter(
+(tx) => !activeAcct || tx.accountId === activeAcct.id
+);
+
+const settledInflows = relevantTxs
+.filter((tx) => tx.direction === "credit" && ["completed", "approved"].includes(String(tx.status).toLowerCase()))
+.reduce((sum, tx) => sum + (Number(tx.amount) || 0), 0);
+
+const settledOutflows = relevantTxs
+.filter((tx) => tx.direction === "debit" && ["completed", "approved"].includes(String(tx.status).toLowerCase()))
+.reduce((sum, tx) => sum + (Number(tx.amount) || 0), 0);
+
+const goalTarget = 50000;
+const progressPct = Math.max(0, Math.min(100, Math.round((portalState.availableBalance / goalTarget) * 100)));
+
+document.getElementById("settledInflowsEl").textContent = "+" + formatEur(settledInflows);
+document.getElementById("settledOutflowsEl").textContent = "-" + formatEur(settledOutflows);
+document.getElementById("insightPendingHoldsEl").textContent = formatEur(portalState.pendingHolds);
+document.getElementById("reserveGoalBar").style.width = `${progressPct}%`;
+document.getElementById("reserveGoalLabel").textContent = `Reserve target: ${formatEur(goalTarget)}`;
+document.getElementById("reserveGoalPct").textContent = `${progressPct}%`;
+}
+
 function openReceiptModal(txId) {
 const tx = (portalState.transactions || []).find((t) => t.id === txId);
 if (!tx) return;
@@ -1738,7 +1861,9 @@ openModal("receiptModal");
 function renderAllBalancesAndTransactions() {
 document.getElementById("availableBalanceEl").textContent = formatEur(portalState.availableBalance);
 document.getElementById("currentBalanceEl").textContent = formatEur(portalState.currentBalance);
-document.getElementById("overviewAccountName").textContent = currentUserAccountName || "Premium Checking Account";
+document.getElementById("pendingHoldsEl").textContent = formatEur(portalState.pendingHolds);
+document.getElementById("overviewAccountName").textContent = currentUserAccountName || "Primary Checking";
+updateCashFlowInsights();
 
 const visibleTxs = getFilteredTransactionsForUser();
 const overviewList = document.getElementById("overviewTransactionsList");
@@ -1783,6 +1908,7 @@ if (!currentUserId) return;
 const label = type === "savings" ? "WiZink High-Yield Savings" : "EUR Secondary Checking";
 const suffix = String(Math.floor(1000 + Math.random() * 9000));
 const shortId = String(currentUserId).replaceAll("-", "").slice(0, 8).toUpperCase();
+const iban = buildFallbackIban(currentUserId, suffix);
 
 const { error } = await mateoClient
 .from("accounts")
@@ -1792,6 +1918,8 @@ account_name: label,
 tier: "Standard",
 account_type: type,
 account_number_full: `MWB-${shortId}-${suffix}`,
+iban,
+bic_swift: "WZKESMM1",
 last_four: suffix,
 currency: "EUR",
 available_balance: 0,
@@ -1856,7 +1984,6 @@ return `
 return;
 }
 
-// Cards Subview featuring Mastercard Branding and Hide/Unhide Details Control
 if (sectionName === "Cards") {
 const customerFirstName = extractFirstName(currentUserDisplayName);
 subviewBody.innerHTML = `
@@ -1880,7 +2007,7 @@ return `
 <div style="font-size:20px;letter-spacing:2px;margin:22px 0 14px;font-family:monospace">${displayedNum}</div>
 <div style="display:flex;justify-content:space-between;align-items:flex-end;font-size:12px;margin-bottom:14px">
 <div>
-<div style="font-size:10px;color:rgba(255,255,255,0.7);text-transform:uppercase">Card Holder (First Name)</div>
+<div style="font-size:10px;color:rgba(255,255,255,0.7);text-transform:uppercase">Card Holder</div>
 <strong style="font-size:13px">${displayedHolder}</strong>
 </div>
 <div>
@@ -1918,14 +2045,18 @@ subviewBody.innerHTML = `
 <button type="button" class="btn-primary" onclick="createAdditionalAccount('checking')">+ Open Checking Account</button>
 </div>
 </div>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px">
-${ownAccounts.map((acct) => `
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px">
+${ownAccounts.map((acct) => {
+const acctIban = acct.iban || buildFallbackIban(acct.id, acct.last_four || "4821");
+const acctBic = acct.bic_swift || "WZKESMM1";
+return `
 <div style="border:1px solid ${acct.id === selectedAccountId ? "var(--blue)" : "var(--border)"};border-radius:16px;padding:18px;background:${acct.id === selectedAccountId ? "#f6f9ff" : "#fff"}">
 <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
 <strong>${escapeHtml(acct.account_name || "Checking Account")}</strong>
 <span class="role-badge">${escapeHtml(acct.account_type || "checking")}</span>
 </div>
-<div style="font-size:12px;color:var(--muted);margin-bottom:14px">${escapeHtml(acct.account_number_full || `•••• ${acct.last_four || "4821"}`)} · ${escapeHtml(acct.currency || "EUR")}</div>
+<div style="font-size:12px;color:var(--muted);margin-bottom:4px">IBAN: <code>${escapeHtml(acctIban)}</code></div>
+<div style="font-size:12px;color:var(--muted);margin-bottom:14px">BIC/SWIFT: <code>${escapeHtml(acctBic)}</code> · ${escapeHtml(acct.currency || "EUR")}</div>
 <div style="font-size:24px;font-weight:800;color:var(--navy)">${formatEur(acct.current_balance)}</div>
 <div style="font-size:12px;color:var(--muted);margin-top:2px">Ledger Current Balance</div>
 <div style="margin-top:14px">
@@ -1934,7 +2065,8 @@ ${acct.id === selectedAccountId ? "Active on Overview" : "Select Account"}
 </button>
 </div>
 </div>
-`).join("")}
+`;
+}).join("")}
 </div>
 `;
 return;
@@ -2038,41 +2170,6 @@ document.querySelectorAll(".modal-backdrop").forEach((b) => { b.style.display = 
 
 let transferKind = "send";
 
-function updateRecipientNamePreview() {
-const sel = document.getElementById("transferTargetAccount");
-const recipInput = document.getElementById("transferRecipient");
-const previewBox = document.getElementById("recipientPreviewBox");
-if (!previewBox) return;
-
-const selectedId = sel ? sel.value : "";
-const typedText = recipInput ? recipInput.value.trim() : "";
-
-if (selectedId) {
-const prof = allProfilesCache.find((p) => p.id === selectedId);
-const acct = accountsCache.find((a) => a.user_id === selectedId);
-const resolvedName = resolveAccountName(prof, acct, prof?.email, typedText);
-previewBox.innerHTML = `Receiver Account Name: <strong>${escapeHtml(resolvedName)}</strong>`;
-return;
-}
-
-if (typedText) {
-const matchedProf = allProfilesCache.find(
-(p) =>
-p.id !== currentUserId &&
-((p.account_name && p.account_name.toLowerCase() === typedText.toLowerCase()) ||
-(p.full_name && p.full_name.toLowerCase() === typedText.toLowerCase()) ||
-(p.email && p.email.toLowerCase() === typedText.toLowerCase()))
-);
-const matchedAcct = matchedProf
-? accountsCache.find((a) => a.user_id === matchedProf.id)
-: accountsCache.find((a) => a.user_id !== currentUserId && a.account_name && a.account_name.toLowerCase() === typedText.toLowerCase());
-const resolved = resolveAccountName(matchedProf, matchedAcct, matchedProf?.email, typedText);
-previewBox.innerHTML = `Receiver Account Name: <strong>${escapeHtml(resolved)}</strong>`;
-} else {
-previewBox.innerHTML = `Receiver Account Name: <strong>—</strong>`;
-}
-}
-
 function populateTransferCustomerSelect() {
 const sourceGroup = document.getElementById("transferSourceAccountGroup");
 const sourceSelect = document.getElementById("transferSourceAccount");
@@ -2096,7 +2193,6 @@ const candidates = (allProfilesCache || []).filter((p) => p && p.id && p.id !== 
 if (currentRole !== "admin" && !candidates.length) {
 group.style.display = "none";
 sel.innerHTML = `<option value="">-- Custom Payee / External Transfer --</option>`;
-updateRecipientNamePreview();
 return;
 }
 
@@ -2105,12 +2201,11 @@ const options = [`<option value="">-- Custom Payee / External Transfer --</optio
 for (const p of candidates) {
 const acct = accountsCache.find((a) => a.user_id === p.id);
 const acctName = resolveAccountName(p, acct, p.email, p.full_name);
-const acctNum = acct?.account_number_full || `MWB-${(p.id || "").slice(0, 4).toUpperCase()}`;
+const acctNum = acct?.iban || acct?.account_number_full || `MWB-${(p.id || "").slice(0, 4).toUpperCase()}`;
 const label = `${acctName} (${acctNum}) — ${p.full_name || p.email || p.id}`;
 options.push(`<option value="${escapeHtml(p.id)}" data-name="${escapeHtml(acctName)}" data-account-number="${escapeHtml(acctNum)}">${escapeHtml(label)}</option>`);
 }
 sel.innerHTML = options.join("");
-updateRecipientNamePreview();
 }
 
 document.addEventListener("change", (e) => {
@@ -2122,13 +2217,6 @@ if (opt && opt.value) {
 if (recipInput) recipInput.value = opt.getAttribute("data-name") || "";
 if (acctNumInput) acctNumInput.value = opt.getAttribute("data-account-number") || "";
 }
-updateRecipientNamePreview();
-}
-});
-
-document.addEventListener("input", (e) => {
-if (e.target && e.target.id === "transferRecipient") {
-updateRecipientNamePreview();
 }
 });
 
@@ -2319,7 +2407,7 @@ let currentRole = "customer";
 let currentUserId = null;
 let currentUserEmail = "";
 let currentUserDisplayName = "Account Holder";
-let currentUserAccountName = "Premium Checking Account";
+let currentUserAccountName = "Primary Checking";
 let currentUserPhone = "";
 let activeFilter = "all";
 let activeTxFilter = "all";
@@ -2337,7 +2425,6 @@ if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
 return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
 }
 
-// Updated Header/Greeting Logic to address Item #3
 function applyUserHeader(profile, userEmail) {
 const displayName = (profile && profile.full_name && profile.full_name.trim()) || userEmail || "Account Holder";
 const acctName = resolveAccountName(profile, null, userEmail, displayName);
@@ -2350,9 +2437,10 @@ currentUserAccountName = acctName;
 currentUserPhone = (profile && profile.phone) || "";
 
 userAvatar.textContent = getInitials(acctName || displayName);
-userNameLabel.textContent = `${acctName} (${displayName})`;
+userNameLabel.textContent = acctName.toLowerCase() === displayName.toLowerCase()
+? displayName
+: `${acctName} · ${displayName}`;
 
-// Display greeting to first name only in hero banner
 welcomeHeading.textContent = firstNameOnly;
 document.getElementById("overviewAccountName").textContent = acctName;
 
@@ -2475,36 +2563,37 @@ updateNotificationsUI();
 }
 
 async function deleteCustomerProfile(profileId, label) {
-  if (currentRole !== "admin") return;
+if (currentRole !== "admin") return;
 
-  const target = (allProfilesCache || []).find((p) => p.id === profileId);
-  if (profileId === currentUserId || (target && target.role === "admin")) {
-    notice("Administrator accounts are protected and cannot be deleted.");
-    return;
-  }
+const target = (allProfilesCache || []).find((p) => p.id === profileId);
+if (profileId === currentUserId || (target && target.role === "admin")) {
+notice("Administrator accounts are protected and cannot be deleted.");
+return;
+}
 
-  const displayLabel = label || target?.full_name || target?.email || "this customer";
-  const confirmed = window.confirm(
-    `Delete customer account "${displayLabel}"? This removes the profile, accounts, and transactions.`
-  );
-  if (!confirmed) return;
+const displayLabel = label || target?.full_name || target?.email || "this customer";
+const confirmed = window.confirm(
+`Delete customer account "${displayLabel}"? This removes the profile, accounts, and transactions.`
+);
+if (!confirmed) return;
 
-  const { error } = await mateoClient.rpc("admin_delete_customer", {
-  p_target_user_id: profileId
+const { error } = await mateoClient.rpc("admin_delete_customer", {
+p_target_user_id: profileId
 });
 
-  if (error) {
-    notice(`Delete failed: ${error.message}`);
-    return;
-  }
-
-  await syncPortalDataFromSupabase();
-  renderAllBalancesAndTransactions();
-  if (typeof loadAdminProfiles === "function") await loadAdminProfiles();
-  renderAdminProfiles();
-  if (typeof updateNotificationsUI === "function") updateNotificationsUI();
-  notice(`Customer "${displayLabel}" deleted`);
+if (error) {
+notice(`Delete failed: ${error.message}`);
+return;
 }
+
+await syncPortalDataFromSupabase();
+renderAllBalancesAndTransactions();
+if (typeof loadAdminProfiles === "function") await loadAdminProfiles();
+renderAdminProfiles();
+if (typeof updateNotificationsUI === "function") updateNotificationsUI();
+notice(`Customer "${displayLabel}" deleted`);
+}
+
 async function ensureAccountForUser(targetUserId, fallbackLabel) {
 const existing = accountsCache.find((a) => a.user_id === targetUserId);
 if (existing) return existing;
@@ -2513,6 +2602,7 @@ const prof = profilesByIdCache[targetUserId];
 const chosenName = resolveAccountName(prof, null, prof?.email, fallbackLabel || "Primary Checking");
 const shortId = String(targetUserId || "USER").replaceAll("-", "").slice(0, 8).toUpperCase();
 const suffix = String(Math.floor(1000 + Math.random() * 9000));
+const iban = buildFallbackIban(targetUserId, suffix);
 const { data: created, error } = await mateoClient
 .from("accounts")
 .insert({
@@ -2521,6 +2611,8 @@ account_name: chosenName,
 tier: "Standard",
 account_type: "checking",
 account_number_full: `MWB-${shortId}-${suffix}`,
+iban,
+bic_swift: "WZKESMM1",
 last_four: suffix,
 currency: "EUR",
 available_balance: 0,
@@ -2537,129 +2629,130 @@ return created;
 }
 
 async function openAdjustBalanceModal(targetId, direction) {
-  if (currentRole !== "admin") return;
-  const select = document.getElementById("adjustCustomerSelect");
+if (currentRole !== "admin") return;
+const select = document.getElementById("adjustCustomerSelect");
 
-  await syncPortalDataFromSupabase();
+await syncPortalDataFromSupabase();
 
-  const customers = (allProfilesCache || []).filter(
-    (p) => p && p.id && p.id !== currentUserId && p.role !== "admin"
-  );
+const customers = (allProfilesCache || []).filter(
+(p) => p && p.id && p.id !== currentUserId && p.role !== "admin"
+);
 
-  if (!customers.length) {
-    notice("No customer profiles found. Check Supabase RLS policies on 'profiles' and 'accounts'.");
-    return;
-  }
+if (!customers.length) {
+notice("No customer profiles found. Check Supabase RLS policies on 'profiles' and 'accounts'.");
+return;
+}
 
-  const options = [];
-  for (const p of customers) {
-    const ownerName = p.full_name || p.account_name || p.email || "Customer";
-    const userAccts = (accountsCache || []).filter((a) => a.user_id === p.id);
+const options = [];
+for (const p of customers) {
+const ownerName = p.full_name || p.account_name || p.email || "Customer";
+const userAccts = (accountsCache || []).filter((a) => a.user_id === p.id);
 
-    if (userAccts.length > 0) {
-      for (const a of userAccts) {
-        const label = `${a.account_name || "Checking"} (${a.account_number_full || a.last_four || "Account"}) — ${ownerName}`;
-        options.push(`<option value="${escapeHtml(a.id)}" data-type="account">${escapeHtml(label)}</option>`);
-      }
-    } else {
-      const label = `Primary Checking (New Account) — ${ownerName}`;
-      options.push(`<option value="${escapeHtml(p.id)}" data-type="profile">${escapeHtml(label)}</option>`);
-    }
-  }
+if (userAccts.length > 0) {
+for (const a of userAccts) {
+const label = `${a.account_name || "Checking"} (${a.account_number_full || a.last_four || "Account"}) — ${ownerName}`;
+options.push(`<option value="${escapeHtml(a.id)}" data-type="account">${escapeHtml(label)}</option>`);
+}
+} else {
+const label = `Primary Checking (New Account) — ${ownerName}`;
+options.push(`<option value="${escapeHtml(p.id)}" data-type="profile">${escapeHtml(label)}</option>`);
+}
+}
 
-  select.innerHTML = options.join("");
+select.innerHTML = options.join("");
 
-  if (targetId) {
-    const matchingAcct = (accountsCache || []).find((a) => a.user_id === targetId || a.id === targetId);
-    const valToSelect = matchingAcct ? matchingAcct.id : targetId;
-    if (select.querySelector(`option[value="${CSS.escape(valToSelect)}"]`)) {
-      select.value = valToSelect;
-    }
-  }
+if (targetId) {
+const matchingAcct = (accountsCache || []).find((a) => a.user_id === targetId || a.id === targetId);
+const valToSelect = matchingAcct ? matchingAcct.id : targetId;
+if (select.querySelector(`option[value="${CSS.escape(valToSelect)}"]`)) {
+select.value = valToSelect;
+}
+}
 
-  document.getElementById("adjustDirection").value = direction || "credit";
-  document.getElementById("adjustAmount").value = "";
-  document.getElementById("adjustNote").value = direction === "debit" ? "Admin account debit" : "Admin account credit";
-  document.getElementById("adjustDateTime").value = toDatetimeLocalValue(new Date());
-  openModal("adjustBalanceModal");
+document.getElementById("adjustDirection").value = direction || "credit";
+document.getElementById("adjustAmount").value = "";
+document.getElementById("adjustNote").value = direction === "debit" ? "Admin account debit" : "Admin account credit";
+document.getElementById("adjustDateTime").value = toDatetimeLocalValue(new Date());
+openModal("adjustBalanceModal");
 }
 
 document.getElementById("adjustBalanceForm").addEventListener("submit", async (e) => {
-  e.preventDefault();
-  if (currentRole !== "admin") return;
+e.preventDefault();
+if (currentRole !== "admin") return;
 
-  const selectedAccountId = document.getElementById("adjustCustomerSelect").value;
-  const direction = document.getElementById("adjustDirection").value === "debit" ? "debit" : "credit";
-  const amount = parseFloat(document.getElementById("adjustAmount").value);
-  const note = document.getElementById("adjustNote").value.trim() || (direction === "credit" ? "Admin Account Credit" : "Admin Account Debit");
-  const dtLocal = document.getElementById("adjustDateTime").value;
-  const occurredAt = dtLocal ? new Date(dtLocal).toISOString() : new Date().toISOString();
+const selectedAccountId = document.getElementById("adjustCustomerSelect").value;
+const direction = document.getElementById("adjustDirection").value === "debit" ? "debit" : "credit";
+const amount = parseFloat(document.getElementById("adjustAmount").value);
+const note = document.getElementById("adjustNote").value.trim() || (direction === "credit" ? "Admin Account Credit" : "Admin Account Debit");
+const dtLocal = document.getElementById("adjustDateTime").value;
+const occurredAt = dtLocal ? new Date(dtLocal).toISOString() : new Date().toISOString();
 
-  const targetAccount = accountsCache.find((a) => a.id === selectedAccountId);
-  if (!targetAccount) {
-    notice("Select a valid customer account.");
-    return;
-  }
+const targetAccount = accountsCache.find((a) => a.id === selectedAccountId);
+if (!targetAccount) {
+notice("Select a valid customer account.");
+return;
+}
 
-  const ownerProfile = profilesByIdCache[targetAccount.user_id];
-  if (ownerProfile && ownerProfile.role === "admin") {
-    notice("Cannot credit or debit an administrator account.");
-    return;
-  }
+const ownerProfile = profilesByIdCache[targetAccount.user_id];
+if (ownerProfile && ownerProfile.role === "admin") {
+notice("Cannot credit or debit an administrator account.");
+return;
+}
 
-  const targetAcctName = targetAccount.account_name || resolveAccountName(ownerProfile, targetAccount, ownerProfile?.email, ownerProfile?.full_name);
-  const delta = direction === "credit" ? amount : -amount;
+const targetAcctName = targetAccount.account_name || resolveAccountName(ownerProfile, targetAccount, ownerProfile?.email, ownerProfile?.full_name);
+const delta = direction === "credit" ? amount : -amount;
 
-  try {
-    const nextAvail = Number((Number(targetAccount.available_balance || 0) + delta).toFixed(2));
-    const nextCurr = Number((Number(targetAccount.current_balance || 0) + delta).toFixed(2));
+try {
+const nextAvail = Number((Number(targetAccount.available_balance || 0) + delta).toFixed(2));
+const nextCurr = Number((Number(targetAccount.current_balance || 0) + delta).toFixed(2));
 
-    const { data: updatedAcct, error: acctErr } = await mateoClient
-      .from("accounts")
-      .update({
-        available_balance: nextAvail,
-        current_balance: nextCurr,
-        updated_at: new Date().toISOString()
-      })
-      .eq("id", targetAccount.id)
-      .select()
-      .single();
+const { data: updatedAcct, error: acctErr } = await mateoClient
+.from("accounts")
+.update({
+available_balance: nextAvail,
+current_balance: nextCurr,
+updated_at: new Date().toISOString()
+})
+.eq("id", targetAccount.id)
+.select()
+.single();
 
-    if (acctErr) throw acctErr;
+if (acctErr) throw acctErr;
 
-    const refPrefix = direction === "credit" ? "ADM-CR-" : "ADM-DR-";
-    const reference = refPrefix + new Date().toISOString().replace(/[-:TZ.]/g, "").slice(0, 14);
+const refPrefix = direction === "credit" ? "ADM-CR-" : "ADM-DR-";
+const reference = refPrefix + new Date().toISOString().replace(/[-:TZ.]/g, "").slice(0, 14);
 
-    const { error: txErr } = await mateoClient
-      .from("transactions")
-      .insert({
-        account_id: targetAccount.id,
-        recipient_name: targetAcctName,
-        title: note,
-        description: note,
-        category: direction === "credit" ? "deposit" : "withdrawal",
-        direction,
-        amount,
-        currency: updatedAcct.currency || targetAccount.currency || "EUR",
-        status: "completed",
-        balance_applied: true,
-        reference,
-        occurred_at: occurredAt,
-        created_by_admin: currentUserId
-      });
-
-    if (txErr) throw txErr;
-
-    await recalculateAvailableBalanceInDb(targetAccount.id);
-    await syncPortalDataFromSupabase();
-    closeModal("adjustBalanceModal");
-    renderAllBalancesAndTransactions();
-    renderAdminProfiles();
-    notice(`${direction === "credit" ? "Credited" : "Debited"} ${formatEur(amount)} to ${targetAcctName}`);
-  } catch (err) {
-    notice(`Adjustment failed: ${err.message}`);
-  }
+const { error: txErr } = await mateoClient
+.from("transactions")
+.insert({
+account_id: targetAccount.id,
+recipient_name: targetAcctName,
+title: note,
+description: note,
+category: direction === "credit" ? "deposit" : "withdrawal",
+direction,
+amount,
+currency: updatedAcct.currency || targetAccount.currency || "EUR",
+status: "completed",
+balance_applied: true,
+reference,
+occurred_at: occurredAt,
+created_by_admin: currentUserId
 });
+
+if (txErr) throw txErr;
+
+await recalculateAvailableBalanceInDb(targetAccount.id);
+await syncPortalDataFromSupabase();
+closeModal("adjustBalanceModal");
+renderAllBalancesAndTransactions();
+renderAdminProfiles();
+notice(`${direction === "credit" ? "Credited" : "Debited"} ${formatEur(amount)} to ${targetAcctName}`);
+} catch (err) {
+notice(`Adjustment failed: ${err.message}`);
+}
+});
+
 function renderAdminTransactionsTable() {
 const searchTerm = (document.getElementById("search").value || "").toLowerCase().trim();
 const filteredTxs = (portalState.transactions || []).filter((tx) => {
@@ -2841,39 +2934,39 @@ notice(`Approve failed: ${err.message}`);
 }
 
 async function declineOrRejectTransaction(txId, decision) {
-  if (currentRole !== "admin") return;
-  const nextStatus = decision === "rejected" ? "rejected" : "declined";
-  try {
-    const { data: freshTx, error: fetchErr } = await mateoClient
-      .from("transactions")
-      .select("*")
-      .eq("id", txId)
-      .single();
+if (currentRole !== "admin") return;
+const nextStatus = decision === "rejected" ? "rejected" : "declined";
+try {
+const { data: freshTx, error: fetchErr } = await mateoClient
+.from("transactions")
+.select("*")
+.eq("id", txId)
+.single();
 
-    if (fetchErr || !freshTx) throw fetchErr || new Error("Transaction not found");
-    if (freshTx.balance_applied) {
-      notice("This transaction already affected a balance — use Reverse instead.");
-      return;
-    }
+if (fetchErr || !freshTx) throw fetchErr || new Error("Transaction not found");
+if (freshTx.balance_applied) {
+notice("This transaction already affected a balance — use Reverse instead.");
+return;
+}
 
-    const { error } = await mateoClient
-      .from("transactions")
-      .update({
-        status: nextStatus,
-        balance_applied: false,
-        updated_by_admin: currentUserId,
-        updated_at: new Date().toISOString()
-      })
-      .eq("id", txId);
+const { error } = await mateoClient
+.from("transactions")
+.update({
+status: nextStatus,
+balance_applied: false,
+updated_by_admin: currentUserId,
+updated_at: new Date().toISOString()
+})
+.eq("id", txId);
 
-    if (error) throw error;
-    await recalculateAvailableBalanceInDb(freshTx.account_id);
-    await syncPortalDataFromSupabase();
-    renderAllBalancesAndTransactions();
-    notice(`Transaction ${nextStatus} (balance unchanged)`);
-  } catch (err) {
-    notice(`Status update failed: ${err.message}`);
-  }
+if (error) throw error;
+await recalculateAvailableBalanceInDb(freshTx.account_id);
+await syncPortalDataFromSupabase();
+renderAllBalancesAndTransactions();
+notice(`Transaction ${nextStatus} (balance unchanged)`);
+} catch (err) {
+notice(`Status update failed: ${err.message}`);
+}
 }
 
 async function reverseTransaction(txId) {
