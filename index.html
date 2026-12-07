@@ -2531,112 +2531,115 @@ accountsCache.push(created);
 return created;
 }
 
-function openAdjustBalanceModal(targetProfileId, direction) {
-if (currentRole !== "admin") return;
-const select = document.getElementById("adjustCustomerSelect");
-const profilesList = (allProfilesCache || []).filter(
-(p) => p && p.id && p.id !== currentUserId && (p.role || "customer") !== "admin"
-);
+function openAdjustBalanceModal(targetAccountId, direction) {
+  if (currentRole !== "admin") return;
+  const select = document.getElementById("adjustCustomerSelect");
 
-if (!profilesList.length) {
-notice("No customer accounts available to credit or debit.");
-return;
-}
+  // Filter accounts belonging to non-admin customers
+  const availableAccounts = accountsCache.filter((a) => {
+    const owner = profilesByIdCache[a.user_id];
+    return owner && owner.role !== "admin";
+  });
 
-select.innerHTML = profilesList.map((p) => {
-const acct = accountsCache.find((a) => a.user_id === p.id);
-const acctName = resolveAccountName(p, acct, p.email, p.full_name);
-return `<option value="${escapeHtml(p.id)}">${escapeHtml(acctName)} — ${escapeHtml(p.full_name || p.email || p.id)}</option>`;
-}).join("");
+  if (!availableAccounts.length) {
+    notice("No customer accounts available to credit or debit.");
+    return;
+  }
 
-if (targetProfileId && select.querySelector(`option[value="${CSS.escape(targetProfileId)}"]`)) {
-select.value = targetProfileId;
-}
-document.getElementById("adjustDirection").value = direction || "credit";
-document.getElementById("adjustAmount").value = "";
-document.getElementById("adjustNote").value = direction === "debit" ? "Admin account debit" : "Admin account credit";
-document.getElementById("adjustDateTime").value = toDatetimeLocalValue(new Date());
-openModal("adjustBalanceModal");
+  select.innerHTML = availableAccounts.map((a) => {
+    const owner = profilesByIdCache[a.user_id];
+    const ownerName = owner?.full_name || owner?.email || "Customer";
+    const label = `${a.account_name || "Account"} (${a.account_number_full || a.last_four}) — ${ownerName}`;
+    return `<option value="${escapeHtml(a.id)}">${escapeHtml(label)}</option>`;
+  }).join("");
+
+  if (targetAccountId && select.querySelector(`option[value="${CSS.escape(targetAccountId)}"]`)) {
+    select.value = targetAccountId;
+  }
+
+  document.getElementById("adjustDirection").value = direction || "credit";
+  document.getElementById("adjustAmount").value = "";
+  document.getElementById("adjustNote").value = direction === "debit" ? "Admin account debit" : "Admin account credit";
+  document.getElementById("adjustDateTime").value = toDatetimeLocalValue(new Date());
+  openModal("adjustBalanceModal");
 }
 
 document.getElementById("adjustBalanceForm").addEventListener("submit", async (e) => {
-e.preventDefault();
-if (currentRole !== "admin") return;
+  e.preventDefault();
+  if (currentRole !== "admin") return;
 
-const targetId = document.getElementById("adjustCustomerSelect").value;
-const direction = document.getElementById("adjustDirection").value === "debit" ? "debit" : "credit";
-const amount = parseFloat(document.getElementById("adjustAmount").value);
-const note = document.getElementById("adjustNote").value.trim() || (direction === "credit" ? "Admin Account Credit" : "Admin Account Debit");
-const dtLocal = document.getElementById("adjustDateTime").value;
-const occurredAt = dtLocal ? new Date(dtLocal).toISOString() : new Date().toISOString();
+  const selectedAccountId = document.getElementById("adjustCustomerSelect").value;
+  const direction = document.getElementById("adjustDirection").value === "debit" ? "debit" : "credit";
+  const amount = parseFloat(document.getElementById("adjustAmount").value);
+  const note = document.getElementById("adjustNote").value.trim() || (direction === "credit" ? "Admin Account Credit" : "Admin Account Debit");
+  const dtLocal = document.getElementById("adjustDateTime").value;
+  const occurredAt = dtLocal ? new Date(dtLocal).toISOString() : new Date().toISOString();
 
-if (!targetId || targetId === currentUserId || Number.isNaN(amount) || amount <= 0) {
-notice("Select a valid customer account.");
-return;
-}
-const guardedProfile = allProfilesCache.find((p) => p.id === targetId);
-if (guardedProfile && (guardedProfile.role || "customer") === "admin") {
-notice("Cannot credit or debit an administrator account.");
-return;
-}
+  const targetAccount = accountsCache.find((a) => a.id === selectedAccountId);
+  if (!targetAccount) {
+    notice("Select a valid customer account.");
+    return;
+  }
 
-const targetProfile = allProfilesCache.find((p) => p.id === targetId);
-const targetAcctName = resolveAccountName(targetProfile, null, targetProfile?.email, targetProfile?.full_name);
-const delta = direction === "credit" ? amount : -amount;
+  const ownerProfile = profilesByIdCache[targetAccount.user_id];
+  if (ownerProfile && ownerProfile.role === "admin") {
+    notice("Cannot credit or debit an administrator account.");
+    return;
+  }
 
-try {
-const targetAccount = await ensureAccountForUser(targetId, targetAcctName);
+  const targetAcctName = targetAccount.account_name || resolveAccountName(ownerProfile, targetAccount, ownerProfile?.email, ownerProfile?.full_name);
+  const delta = direction === "credit" ? amount : -amount;
 
-const nextAvail = Number((Number(targetAccount.available_balance || 0) + delta).toFixed(2));
-const nextCurr = Number((Number(targetAccount.current_balance || 0) + delta).toFixed(2));
+  try {
+    const nextAvail = Number((Number(targetAccount.available_balance || 0) + delta).toFixed(2));
+    const nextCurr = Number((Number(targetAccount.current_balance || 0) + delta).toFixed(2));
 
-const { data: updatedAcct, error: acctErr } = await mateoClient
-.from("accounts")
-.update({
-available_balance: nextAvail,
-current_balance: nextCurr,
-updated_at: new Date().toISOString()
-})
-.eq("id", targetAccount.id)
-.select()
-.single();
+    const { data: updatedAcct, error: acctErr } = await mateoClient
+      .from("accounts")
+      .update({
+        available_balance: nextAvail,
+        current_balance: nextCurr,
+        updated_at: new Date().toISOString()
+      })
+      .eq("id", targetAccount.id)
+      .select()
+      .single();
 
-if (acctErr) throw acctErr;
+    if (acctErr) throw acctErr;
 
-const refPrefix = direction === "credit" ? "ADM-CR-" : "ADM-DR-";
-const reference = refPrefix + new Date().toISOString().replace(/[-:TZ.]/g, "").slice(0, 14);
+    const refPrefix = direction === "credit" ? "ADM-CR-" : "ADM-DR-";
+    const reference = refPrefix + new Date().toISOString().replace(/[-:TZ.]/g, "").slice(0, 14);
 
-const { error: txErr } = await mateoClient
-.from("transactions")
-.insert({
-account_id: targetAccount.id,
-recipient_name: targetAcctName,
-title: note,
-description: note,
-category: direction === "credit" ? "deposit" : "withdrawal",
-direction,
-amount,
-currency: updatedAcct.currency || targetAccount.currency || "EUR",
-status: "completed",
-balance_applied: true,
-reference,
-occurred_at: occurredAt,
-created_by_admin: currentUserId
+    const { error: txErr } = await mateoClient
+      .from("transactions")
+      .insert({
+        account_id: targetAccount.id,
+        recipient_name: targetAcctName,
+        title: note,
+        description: note,
+        category: direction === "credit" ? "deposit" : "withdrawal",
+        direction,
+        amount,
+        currency: updatedAcct.currency || targetAccount.currency || "EUR",
+        status: "completed",
+        balance_applied: true,
+        reference,
+        occurred_at: occurredAt,
+        created_by_admin: currentUserId
+      });
+
+    if (txErr) throw txErr;
+
+    await recalculateAvailableBalanceInDb(targetAccount.id);
+    await syncPortalDataFromSupabase();
+    closeModal("adjustBalanceModal");
+    renderAllBalancesAndTransactions();
+    renderAdminProfiles();
+    notice(`${direction === "credit" ? "Credited" : "Debited"} ${formatEur(amount)} to ${targetAcctName}`);
+  } catch (err) {
+    notice(`Adjustment failed: ${err.message}`);
+  }
 });
-
-if (txErr) throw txErr;
-
-await recalculateAvailableBalanceInDb(targetAccount.id);
-await syncPortalDataFromSupabase();
-closeModal("adjustBalanceModal");
-renderAllBalancesAndTransactions();
-renderAdminProfiles();
-notice(`${direction === "credit" ? "Credited" : "Debited"} ${formatEur(amount)}`);
-} catch (err) {
-notice(`Adjustment failed: ${err.message}`);
-}
-});
-
 function renderAdminTransactionsTable() {
 const searchTerm = (document.getElementById("search").value || "").toLowerCase().trim();
 const filteredTxs = (portalState.transactions || []).filter((tx) => {
