@@ -2489,45 +2489,22 @@ async function deleteCustomerProfile(profileId, label) {
   );
   if (!confirmed) return;
 
-  try {
-    // 1. Find all accounts for this user and delete their transactions first
-    const userAccts = (accountsCache || []).filter((a) => a.user_id === profileId);
-    const acctIds = userAccts.map((a) => a.id);
+  const { error } = await mateoClient.rpc("admin_delete_customer", {
+    target_user_id: profileId
+  });
 
-    if (acctIds.length > 0) {
-      const { error: txErr } = await mateoClient
-        .from("transactions")
-        .delete()
-        .in("account_id", acctIds);
-      if (txErr) throw txErr;
-    }
-
-    // 2. Delete the user's accounts
-    const { error: acctErr } = await mateoClient
-      .from("accounts")
-      .delete()
-      .eq("user_id", profileId);
-    if (acctErr) throw acctErr;
-
-    // 3. Delete the profile row (keeping .neq("role", "admin") as extra protection)
-    const { error: profErr } = await mateoClient
-      .from("profiles")
-      .delete()
-      .eq("id", profileId)
-      .neq("role", "admin");
-    if (profErr) throw profErr;
-
-    await syncPortalDataFromSupabase();
-    renderAllBalancesAndTransactions();
-    if (typeof loadAdminProfiles === "function") await loadAdminProfiles();
-    renderAdminProfiles();
-    if (typeof updateNotificationsUI === "function") updateNotificationsUI();
-    notice(`Deleted customer "${displayLabel}".`);
-  } catch (err) {
-    notice(`Delete failed: ${err.message}`);
+  if (error) {
+    notice(`Delete failed: ${error.message}`);
+    return;
   }
-}
 
+  await syncPortalDataFromSupabase();
+  renderAllBalancesAndTransactions();
+  if (typeof loadAdminProfiles === "function") await loadAdminProfiles();
+  renderAdminProfiles();
+  if (typeof updateNotificationsUI === "function") updateNotificationsUI();
+  notice(`Customer "${displayLabel}" deleted`);
+}
 async function ensureAccountForUser(targetUserId, fallbackLabel) {
 const existing = accountsCache.find((a) => a.user_id === targetUserId);
 if (existing) return existing;
