@@ -3219,37 +3219,26 @@ notice(`Status update failed: ${err.message}`);
 }
 
 async function reverseTransaction(txId) {
-if (currentRole !== "admin") return;
-try {
-const { data: freshTx, error: fetchErr } = await mateoClient
-.from("transactions")
-.select("*")
-.eq("id", txId)
-.single();
+  if (currentRole !== "admin") return;
+  try {
+    const { data, error } = await mateoClient.rpc("reverse_transfer", {
+      p_transaction_id: txId,
+      p_admin_user_id: currentAdminUserId ?? null,
+    });
 
-if (fetchErr || !freshTx) throw fetchErr || new Error("Transaction not found");
+    if (error) throw error;
+    if (!data?.success) {
+      throw new Error(data?.error || "Reverse transfer failed");
+    }
 
-const st = String(freshTx.status || "").toLowerCase();
-if (st === "reversed" || String(freshTx.title || "").startsWith("Reversal –")) {
-notice("This transaction has already been reversed.");
-return;
-}
-
-if (st !== "completed" && st !== "approved") {
-notice("Only completed or approved transactions can be reversed.");
-return;
-}
-
-const amt = Number(freshTx.amount) || 0;
-const reversalDelta = freshTx.direction === "credit" ? -amt : amt;
-
-await applyBalanceDeltaToAccount(freshTx.account_id, reversalDelta);
-
-if (freshTx.target_user_id) {
-const recipAcct = accountsCache.find((a) => a.user_id === freshTx.target_user_id);
-if (recipAcct) {
-await applyBalanceDeltaToAccount(recipAcct.id, -reversalDelta);
-}
+    if (typeof loadAdminData === "function") {
+      await loadAdminData();
+    }
+    renderAllBalancesAndTransactions();
+    notice(`Reversed transfer (${data.reference || txId}) — original marked failed, reversal credit completed`);
+  } catch (err) {
+    notice(`Reverse failed: ${err.message}`);
+  }
 }
 
 const { error: updErr } = await mateoClient
