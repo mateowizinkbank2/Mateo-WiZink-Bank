@@ -532,7 +532,7 @@ font-weight: 700;
 text-transform: capitalize;
 }
 .tx-approved, .tx-completed { background: var(--success-bg); color: var(--success-text); }
-.tx-pending { background: var(--warn-bg); color: var(--warn-text); }
+.tx-pending, .tx-pending_approval { background: var(--warn-bg); color: var(--warn-text); }
 .tx-declined, .tx-rejected, .tx-failed { background: var(--danger-bg); color: var(--danger-text); }
 .tx-reversed { background: var(--purple-bg); color: var(--purple-text); }
 .positive { color: var(--success-text); font-weight: 700; font-size: 15px; }
@@ -663,7 +663,7 @@ font-size: 11px;
 font-weight: 700;
 text-transform: capitalize;
 }
-.status-pending { background: var(--warn-bg); color: var(--warn-text); }
+.status-pending, .status-pending_approval { background: var(--warn-bg); color: var(--warn-text); }
 .status-approved, .status-completed { background: var(--success-bg); color: var(--success-text); }
 .status-rejected, .status-declined, .status-failed { background: var(--danger-bg); color: var(--danger-text); }
 .status-reversed { background: var(--purple-bg); color: var(--purple-text); }
@@ -1534,7 +1534,7 @@ direction: tx.direction === "credit" ? "credit" : "debit",
 amount: Number(tx.amount) || 0,
 currency: tx.currency || account?.currency || "EUR",
 date: tx.occurred_at || tx.created_at || new Date().toISOString(),
-status: tx.status || "pending",
+status: tx.status || "PENDING_APPROVAL",
 balanceApplied: Boolean(tx.balance_applied),
 reference: tx.reference || tx.id?.slice(0, 12)?.toUpperCase() || "N/A"
 };
@@ -1592,14 +1592,14 @@ if (activeAcct) {
 const pendingDebits = portalState.transactions
 .filter((tx) =>
 tx.accountId === activeAcct.id &&
-String(tx.status).toLowerCase() === "pending" &&
+["pending", "pending_approval"].includes(String(tx.status).toLowerCase()) &&
 tx.direction === "debit"
 )
 .reduce((sum, tx) => sum + (Number(tx.amount) || 0), 0);
 
 portalState.currentBalance = Number(activeAcct.current_balance ?? 0);
 portalState.pendingHolds = Number(pendingDebits.toFixed(2));
-portalState.availableBalance = Number((portalState.currentBalance - pendingDebits).toFixed(2));
+portalState.availableBalance = Number(activeAcct.available_balance ?? (portalState.currentBalance - pendingDebits).toFixed(2));
 
 document.getElementById("overviewAccountName").textContent = currentUserAccountName;
 document.getElementById("overviewTierBadge").textContent = activeAcct.tier || "Standard";
@@ -1695,7 +1695,7 @@ function updateNotificationsUI() {
 const items = [];
 if (currentRole === "admin") {
 const pendingUsers = allProfilesCache.filter((p) => (p.approval_status || "pending") === "pending").length;
-const pendingTxs = portalState.transactions.filter((t) => String(t.status).toLowerCase() === "pending").length;
+const pendingTxs = portalState.transactions.filter((t) => ["pending", "pending_approval"].includes(String(t.status).toLowerCase())).length;
 if (pendingUsers > 0) {
 items.push({ title: `${pendingUsers} Customer Approval(s) Pending`, sub: "Review newly registered users in Admin Panel." });
 }
@@ -1703,14 +1703,14 @@ if (pendingTxs > 0) {
 items.push({ title: `${pendingTxs} Transaction(s) Awaiting Review`, sub: "Pending customer transfers require action." });
 }
 } else {
-const pendingOwn = portalState.transactions.filter((t) => String(t.status).toLowerCase() === "pending");
+const pendingOwn = portalState.transactions.filter((t) => ["pending", "pending_approval"].includes(String(t.status).toLowerCase()));
 pendingOwn.slice(0, 3).forEach((t) => {
 items.push({
 title: `Pending Hold: ${t.title}`,
 sub: `${formatEur(t.amount)} · Submitted ${formatDateTimeDisplay(t.date)}`
 });
 });
-const recentCompleted = portalState.transactions.filter((t) => String(t.status).toLowerCase() === "completed").slice(0, 2);
+const recentCompleted = portalState.transactions.filter((t) => ["completed", "approved"].includes(String(t.status).toLowerCase())).slice(0, 2);
 recentCompleted.forEach((t) => {
 items.push({
 title: `Settled: ${t.title}`,
@@ -1725,8 +1725,8 @@ items.push({ title: "All caught up", sub: "No new alerts or pending items." });
 
 const badgeCount = currentRole === "admin"
 ? allProfilesCache.filter((p) => (p.approval_status || "pending") === "pending").length +
-portalState.transactions.filter((t) => String(t.status).toLowerCase() === "pending").length
-: portalState.transactions.filter((t) => String(t.status).toLowerCase() === "pending").length;
+portalState.transactions.filter((t) => ["pending", "pending_approval"].includes(String(t.status).toLowerCase())).length
+: portalState.transactions.filter((t) => ["pending", "pending_approval"].includes(String(t.status).toLowerCase())).length;
 
 document.getElementById("notifCountBadge").textContent = String(badgeCount);
 document.getElementById("notifList").innerHTML = items.map((i) => `
@@ -1830,7 +1830,7 @@ const settledOutflows = relevantTxs
 .filter((tx) => tx.direction === "debit" && ["completed", "approved"].includes(String(tx.status).toLowerCase()))
 .reduce((sum, tx) => sum + (Number(tx.amount) || 0), 0);
 
-const goalTarget = 50000;
+const goalTarget = 500000;
 const progressPct = Math.max(0, Math.min(100, Math.round((portalState.availableBalance / goalTarget) * 100)));
 
 document.getElementById("settledInflowsEl").textContent = "+" + formatEur(settledInflows);
@@ -2241,13 +2241,11 @@ openModal("transferModal");
 
 document.getElementById("transferForm").addEventListener("submit", async (e) => {
 e.preventDefault();
-const targetCustomerId = document.getElementById("transferTargetAccount")?.value || "";
+const targetCustomerId = document.getElementById("transferTargetAccount")?.value || null;
 const accountNameVal = document.getElementById("transferRecipient").value.trim();
 const accountNumberVal = document.getElementById("transferAccountNumber").value.trim();
 const amount = parseFloat(document.getElementById("transferAmount").value);
 const descriptionVal = document.getElementById("transferDescription").value.trim();
-
-const occurredAt = new Date().toISOString();
 
 if (!accountNameVal || !accountNumberVal || !descriptionVal || Number.isNaN(amount) || amount <= 0) {
 notice("Please enter Account Name, Account Number, Amount, and Description.");
@@ -2269,7 +2267,7 @@ const senderAccount = getOwnAccounts().find((a) => a.id === chosenSourceId) ||
 await ensureAccountForUser(currentUserId, currentUserAccountName || "Primary Checking");
 
 const pendingDebitsOnSource = portalState.transactions
-.filter((tx) => tx.accountId === senderAccount.id && String(tx.status).toLowerCase() === "pending" && tx.direction === "debit")
+.filter((tx) => tx.accountId === senderAccount.id && ["pending", "pending_approval"].includes(String(tx.status).toLowerCase()) && tx.direction === "debit")
 .reduce((sum, tx) => sum + (Number(tx.amount) || 0), 0);
 const sourceAvailable = Number((Number(senderAccount.current_balance || 0) - pendingDebitsOnSource).toFixed(2));
 
@@ -2278,49 +2276,27 @@ notice(`Insufficient available balance (${formatEur(sourceAvailable)}).`);
 return;
 }
 
-const targetProfile = targetCustomerId ? allProfilesCache.find((p) => p.id === targetCustomerId) : null;
-const targetAccountRow = targetCustomerId ? accountsCache.find((a) => a.user_id === targetCustomerId) : null;
-const resolvedReceiverName = resolveAccountName(targetProfile, targetAccountRow, targetProfile?.email, accountNameVal);
-
-const categoryMap = {
-payment: "payment",
-transfer: "transfer",
-send: "transfer",
-savings: "transfer"
-};
-
-const stamp = new Date().toISOString().replace(/[-:TZ.]/g, "").slice(0, 14);
-const debitRef = "TX-" + stamp;
-
 try {
-const { error: txErr } = await mateoClient
-.from("transactions")
-.insert({
-account_id: senderAccount.id,
-target_user_id: targetCustomerId || null,
-recipient_name: resolvedReceiverName,
-account_number: accountNumberVal,
-title: descriptionVal,
-description: descriptionVal,
-category: categoryMap[transferKind] || "transfer",
-direction: "debit",
-amount,
-currency: senderAccount.currency || "EUR",
-status: "pending",
-balance_applied: false,
-reference: debitRef,
-occurred_at: occurredAt,
-created_by_admin: null
+const { data: rpcRes, error: rpcErr } = await mateoClient.rpc("initiate_pending_transfer_eur", {
+p_sender_account_id: senderAccount.id,
+p_recipient_iban: accountNumberVal,
+p_recipient_name: accountNameVal,
+p_amount: amount,
+p_description: descriptionVal,
+p_target_user_id: targetCustomerId || null
 });
 
-if (txErr) throw txErr;
+if (rpcErr) throw rpcErr;
+if (rpcRes && rpcRes.success === false) {
+notice(`Transfer failed: ${rpcRes.error}`);
+return;
+}
 
-await recalculateAvailableBalanceInDb(senderAccount.id);
 await syncPortalDataFromSupabase();
 closeModal("transferModal");
 renderAllBalancesAndTransactions();
 if (currentRole === "admin") renderAdminProfiles();
-notice(`${formatEur(amount)} transfer to ${resolvedReceiverName} (${accountNumberVal}) submitted as PENDING`);
+notice(`${formatEur(amount)} transfer submitted for compliance approval (Hold placed).`);
 } catch (err) {
 notice(`Transaction failed: ${err.message}`);
 }
@@ -2463,7 +2439,7 @@ function getCustomerBalance(profile) {
 const acct = accountsCache.find((a) => a.user_id === profile.id && a.is_primary) || accountsCache.find((a) => a.user_id === profile.id);
 if (acct && acct.current_balance !== undefined && acct.current_balance !== null) {
 const pendingDebits = (portalState.transactions || [])
-.filter((tx) => tx.accountId === acct.id && String(tx.status).toLowerCase() === "pending" && tx.direction === "debit")
+.filter((tx) => tx.accountId === acct.id && ["pending", "pending_approval"].includes(String(tx.status).toLowerCase()) && tx.direction === "debit")
 .reduce((sum, tx) => sum + (Number(tx.amount) || 0), 0);
 return Number((Number(acct.current_balance) - pendingDebits).toFixed(2));
 }
@@ -2757,7 +2733,7 @@ function renderAdminTransactionsTable() {
 const searchTerm = (document.getElementById("search").value || "").toLowerCase().trim();
 const filteredTxs = (portalState.transactions || []).filter((tx) => {
 const st = String(tx.status || "pending").toLowerCase();
-if (activeTxFilter === "pending" && st !== "pending") return false;
+if (activeTxFilter === "pending" && !["pending", "pending_approval"].includes(st)) return false;
 if (activeTxFilter === "completed" && st !== "completed" && st !== "approved") return false;
 if (activeTxFilter === "declined" && st !== "declined" && st !== "rejected" && st !== "failed") return false;
 if (activeTxFilter === "reversed" && st !== "reversed") return false;
@@ -2842,7 +2818,7 @@ const { data: pendingRows } = await mateoClient
 .from("transactions")
 .select("amount")
 .eq("account_id", accountId)
-.eq("status", "pending")
+.in("status", ["pending", "PENDING_APPROVAL"])
 .eq("direction", "debit");
 
 const pendingTotal = (pendingRows || []).reduce((sum, r) => sum + (Number(r.amount) || 0), 0);
@@ -2860,74 +2836,21 @@ updated_at: new Date().toISOString()
 async function approveTransaction(txId) {
 if (currentRole !== "admin") return;
 try {
-const { data: freshTx, error: fetchErr } = await mateoClient
-.from("transactions")
-.select("*")
-.eq("id", txId)
-.single();
+const { data: rpcRes, error: rpcErr } = await mateoClient.rpc("approve_pending_transfer", {
+p_transaction_id: txId,
+p_admin_user_id: currentUserId
+});
 
-if (fetchErr || !freshTx) throw fetchErr || new Error("Transaction not found");
-
-const currentSt = String(freshTx.status || "pending").toLowerCase();
-if (currentSt === "completed" || currentSt === "approved" || freshTx.balance_applied) {
-notice("Transaction is already approved and applied.");
-await syncPortalDataFromSupabase();
-renderAllBalancesAndTransactions();
+if (rpcErr) throw rpcErr;
+if (rpcRes && rpcRes.success === false) {
+notice(`Approval failed: ${rpcRes.error}`);
 return;
 }
 
-const amt = Number(freshTx.amount) || 0;
-const senderDelta = freshTx.direction === "credit" ? amt : -amt;
-
-if (amt > 0) {
-const senderAcct = await applyBalanceDeltaToAccount(freshTx.account_id, senderDelta);
-const senderProf = senderAcct ? profilesByIdCache[senderAcct.user_id] : null;
-const senderLabel = resolveAccountName(senderProf, senderAcct, senderProf?.email, "Sender");
-
-if (freshTx.target_user_id && freshTx.target_user_id !== senderAcct?.user_id) {
-const targetProf = allProfilesCache.find((p) => p.id === freshTx.target_user_id);
-const targetAcctName = resolveAccountName(targetProf, null, targetProf?.email, freshTx.recipient_name || "Recipient");
-const recipAcct = await ensureAccountForUser(freshTx.target_user_id, targetAcctName);
-await applyBalanceDeltaToAccount(recipAcct.id, amt);
-
-const ref = "CR-" + new Date().toISOString().replace(/[-:TZ.]/g, "").slice(0, 14);
-await mateoClient
-.from("transactions")
-.insert({
-account_id: recipAcct.id,
-recipient_name: senderLabel,
-account_number: senderAcct.account_number_full || "",
-title: `Transfer from ${senderLabel}`,
-description: freshTx.description || `Transfer from ${senderLabel}`,
-category: "transfer",
-direction: "credit",
-amount: amt,
-currency: recipAcct.currency || freshTx.currency || "EUR",
-status: "completed",
-balance_applied: true,
-reference: ref,
-occurred_at: new Date().toISOString(),
-created_by_admin: currentUserId
-});
-}
-}
-
-const { error } = await mateoClient
-.from("transactions")
-.update({
-status: "completed",
-balance_applied: true,
-updated_by_admin: currentUserId,
-updated_at: new Date().toISOString()
-})
-.eq("id", freshTx.id);
-
-if (error) throw error;
-await recalculateAvailableBalanceInDb(freshTx.account_id);
 await syncPortalDataFromSupabase();
 renderAllBalancesAndTransactions();
 renderAdminProfiles();
-notice("Transaction approved and balance updated");
+notice("Transaction approved via approve_pending_transfer RPC!");
 } catch (err) {
 notice(`Approve failed: ${err.message}`);
 }
@@ -2935,35 +2858,23 @@ notice(`Approve failed: ${err.message}`);
 
 async function declineOrRejectTransaction(txId, decision) {
 if (currentRole !== "admin") return;
-const nextStatus = decision === "rejected" ? "rejected" : "declined";
 try {
-const { data: freshTx, error: fetchErr } = await mateoClient
-.from("transactions")
-.select("*")
-.eq("id", txId)
-.single();
+const reason = decision === "rejected" ? "Rejected by compliance" : "Declined by compliance";
+const { data: rpcRes, error: rpcErr } = await mateoClient.rpc("reject_pending_transfer", {
+p_transaction_id: txId,
+p_admin_user_id: currentUserId,
+p_rejection_reason: reason
+});
 
-if (fetchErr || !freshTx) throw fetchErr || new Error("Transaction not found");
-if (freshTx.balance_applied) {
-notice("This transaction already affected a balance — use Reverse instead.");
+if (rpcErr) throw rpcErr;
+if (rpcRes && rpcRes.success === false) {
+notice(`Rejection failed: ${rpcRes.error}`);
 return;
 }
 
-const { error } = await mateoClient
-.from("transactions")
-.update({
-status: nextStatus,
-balance_applied: false,
-updated_by_admin: currentUserId,
-updated_at: new Date().toISOString()
-})
-.eq("id", txId);
-
-if (error) throw error;
-await recalculateAvailableBalanceInDb(freshTx.account_id);
 await syncPortalDataFromSupabase();
 renderAllBalancesAndTransactions();
-notice(`Transaction ${nextStatus} (balance unchanged)`);
+notice(`Transaction rejected via RPC (held funds released back to sender)`);
 } catch (err) {
 notice(`Status update failed: ${err.message}`);
 }
