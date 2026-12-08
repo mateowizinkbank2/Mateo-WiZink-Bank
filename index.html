@@ -696,6 +696,11 @@ background: var(--surface);
 border-radius: 20px;
 padding: 26px;
 box-shadow: 0 24px 60px rgba(6, 20, 61, 0.28);
+max-height: 90vh;
+overflow-y: auto;
+}
+.modal-card.modal-wide {
+max-width: 860px;
 }
 .modal-card h3 { margin: 0 0 6px; font-size: 20px; color: var(--navy); }
 .modal-card p { margin: 0 0 16px; color: var(--muted); font-size: 13px; line-height: 1.45; }
@@ -715,7 +720,50 @@ outline: none;
 border-color: var(--blue);
 box-shadow: 0 0 0 3px rgba(7, 85, 219, 0.12);
 }
-.modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px; }
+.modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px; flex-wrap: wrap; }
+
+/* Customer Profile Inspector */
+.profile-summary-grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+gap: 12px;
+margin-bottom: 18px;
+}
+.profile-stat-card {
+border: 1px solid var(--border);
+background: #f8faff;
+border-radius: 14px;
+padding: 12px 14px;
+}
+.profile-stat-card small {
+display: block;
+font-size: 11px;
+font-weight: 700;
+text-transform: uppercase;
+color: var(--muted);
+margin-bottom: 4px;
+}
+.profile-stat-card strong {
+font-size: 15px;
+color: var(--navy);
+}
+.profile-create-tx-box {
+border: 1px solid #cbd8f6;
+background: #f5f8ff;
+border-radius: 16px;
+padding: 16px 18px;
+margin-bottom: 18px;
+}
+.profile-create-tx-box h4 {
+margin: 0 0 12px;
+font-size: 15px;
+color: var(--navy);
+}
+.profile-tx-form-grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+gap: 12px;
+}
 
 /* Receipt Grid */
 .receipt-box {
@@ -1209,6 +1257,85 @@ Update Profile
 </main>
 </div>
 
+<!-- Admin Customer Profile Inspector Modal -->
+<div class="modal-backdrop" id="customerProfileModal">
+<div class="modal-card modal-wide">
+<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap">
+<div>
+<h3 id="inspectorTitle">Customer Profile</h3>
+<p id="inspectorSubtitle">Inspect accounts, view all transactions, and create a new transaction for this customer.</p>
+</div>
+<button type="button" class="btn-secondary" onclick="closeModal('customerProfileModal')">✕ Close</button>
+</div>
+
+<div class="profile-summary-grid" id="inspectorSummaryGrid"></div>
+
+<div class="profile-create-tx-box">
+<h4>Create New Transaction for Customer</h4>
+<form id="inspectorCreateTxForm">
+<div class="profile-tx-form-grid">
+<div class="field-group" style="margin-bottom:0">
+<label for="inspectorAccountSelect">Target Customer Account</label>
+<select id="inspectorAccountSelect" required></select>
+</div>
+<div class="field-group" style="margin-bottom:0">
+<label for="inspectorTxMode">Transaction Type</label>
+<select id="inspectorTxMode" required>
+<option value="credit">Credit (+ Add Funds, Completed)</option>
+<option value="debit">Debit (− Deduct Funds, Completed)</option>
+<option value="pending_transfer">Outgoing Transfer (Pending Approval Hold)</option>
+</select>
+</div>
+<div class="field-group" style="margin-bottom:0">
+<label for="inspectorAmount">Amount (EUR)</label>
+<input type="number" id="inspectorAmount" step="0.01" min="0.01" placeholder="250.00" required>
+</div>
+<div class="field-group" style="margin-bottom:0">
+<label for="inspectorDateTime">Date & Time</label>
+<input type="datetime-local" id="inspectorDateTime" required>
+</div>
+<div class="field-group" style="margin-bottom:0">
+<label for="inspectorDescription">Description / Reference Note</label>
+<input type="text" id="inspectorDescription" placeholder="e.g. Deposit, fee, or settlement" required>
+</div>
+<div class="field-group" id="inspectorTransferFieldsWrap" style="display:none;margin-bottom:0">
+<label for="inspectorRecipientName">Recipient Name</label>
+<input type="text" id="inspectorRecipientName" placeholder="Beneficiary name">
+</div>
+<div class="field-group" id="inspectorTransferAcctWrap" style="display:none;margin-bottom:0">
+<label for="inspectorRecipientAcct">Recipient Account / IBAN</label>
+<input type="text" id="inspectorRecipientAcct" placeholder="ES91... or MWB-...">
+</div>
+</div>
+<div class="modal-actions" style="margin-top:14px">
+<button type="submit" class="btn-primary">Create Transaction</button>
+</div>
+</form>
+</div>
+
+<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px">
+<h4 style="margin:0;font-size:15px;color:var(--navy)">Customer Transactions (<span id="inspectorTxCount">0</span>)</h4>
+</div>
+<div class="admin-table-wrap">
+<table class="admin-table">
+<thead>
+<tr>
+<th>Reference</th>
+<th>Account</th>
+<th>Description / Counterparty</th>
+<th>Date & Time</th>
+<th>Amount</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody id="inspectorTransactionsBody">
+<tr><td colspan="6">No transactions for this customer.</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+
 <!-- Customer Send Money / Transfer Modal with Expanded Fields -->
 <div class="modal-backdrop" id="transferModal">
 <div class="modal-card">
@@ -1510,6 +1637,7 @@ let accountsCache = [];
 let selectedAccountId = null;
 let profilesByIdCache = {};
 let realtimeChannel = null;
+let inspectedCustomerId = null;
 
 function normalizeDbTransaction(tx, account) {
 const ownerProfile = account ? profilesByIdCache[account.user_id] : null;
@@ -1522,6 +1650,7 @@ ownerProfile?.full_name || (account?.user_id === currentUserId ? currentUserDisp
 return {
 id: tx.id,
 accountId: tx.account_id,
+accountUserId: account?.user_id || null,
 targetUserId: tx.target_user_id || null,
 accountEmail: ownerProfile?.email || (account?.user_id === currentUserId ? currentUserEmail : "") || "account@portal.local",
 accountName: resolvedAcctName,
@@ -1761,12 +1890,22 @@ if (session) await resolveUserAccess(session);
 .on("postgres_changes", { event: "*", schema: "public", table: "accounts" }, async () => {
 await syncPortalDataFromSupabase();
 renderAllBalancesAndTransactions();
-if (currentRole === "admin") renderAdminProfiles();
+if (currentRole === "admin") {
+renderAdminProfiles();
+if (inspectedCustomerId && document.getElementById("customerProfileModal").style.display === "flex") {
+renderCustomerProfileInspector(inspectedCustomerId);
+}
+}
 })
 .on("postgres_changes", { event: "*", schema: "public", table: "transactions" }, async () => {
 await syncPortalDataFromSupabase();
 renderAllBalancesAndTransactions();
-if (currentRole === "admin") renderAdminTransactionsTable();
+if (currentRole === "admin") {
+renderAdminTransactionsTable();
+if (inspectedCustomerId && document.getElementById("customerProfileModal").style.display === "flex") {
+renderCustomerProfileInspector(inspectedCustomerId);
+}
+}
 })
 .subscribe();
 }
@@ -2472,9 +2611,12 @@ const badgeClass =
 status === "approved" ? "status-approved" :
 status === "rejected" ? "status-rejected" : "status-pending";
 
+const viewProfileBtn = `<button type="button" class="btn-secondary" onclick="openCustomerProfileInspector('${escapeHtml(p.id)}')">View Profile</button>`;
+
 const adminActionControls = isAdminAccount
-? `<span class="protected-pill">Protected Admin</span>`
-: `<button type="button" class="btn-approve" ${status === "approved" ? "disabled" : ""} onclick="updateProfileApproval('${escapeHtml(p.id)}', 'approved')">Approve</button>
+? `${viewProfileBtn}<span class="protected-pill">Protected Admin</span>`
+: `${viewProfileBtn}
+<button type="button" class="btn-approve" ${status === "approved" ? "disabled" : ""} onclick="updateProfileApproval('${escapeHtml(p.id)}', 'approved')">Approve</button>
 <button type="button" class="btn-reject" ${status === "rejected" ? "disabled" : ""} onclick="updateProfileApproval('${escapeHtml(p.id)}', 'rejected')">Reject</button>
 <button type="button" class="btn-credit" onclick="openAdjustBalanceModal('${escapeHtml(p.id)}', 'credit')">Credit</button>
 <button type="button" class="btn-debit" onclick="openAdjustBalanceModal('${escapeHtml(p.id)}', 'debit')">Debit</button>
@@ -2494,6 +2636,202 @@ return `
 `;
 }).join("");
 }
+
+async function openCustomerProfileInspector(profileId) {
+if (currentRole !== "admin") return;
+inspectedCustomerId = profileId;
+await syncPortalDataFromSupabase();
+await renderCustomerProfileInspector(profileId);
+document.getElementById("inspectorDateTime").value = toDatetimeLocalValue(new Date());
+document.getElementById("inspectorAmount").value = "";
+document.getElementById("inspectorDescription").value = "";
+document.getElementById("inspectorRecipientName").value = "";
+document.getElementById("inspectorRecipientAcct").value = "";
+document.getElementById("inspectorTxMode").value = "credit";
+toggleInspectorTransferFields();
+openModal("customerProfileModal");
+}
+
+function toggleInspectorTransferFields() {
+const mode = document.getElementById("inspectorTxMode").value;
+const showTransfer = mode === "pending_transfer";
+document.getElementById("inspectorTransferFieldsWrap").style.display = showTransfer ? "block" : "none";
+document.getElementById("inspectorTransferAcctWrap").style.display = showTransfer ? "block" : "none";
+document.getElementById("inspectorRecipientName").required = showTransfer;
+document.getElementById("inspectorRecipientAcct").required = showTransfer;
+}
+
+document.getElementById("inspectorTxMode").addEventListener("change", toggleInspectorTransferFields);
+
+async function renderCustomerProfileInspector(profileId) {
+const profile = profilesByIdCache[profileId] || allProfilesCache.find((p) => p.id === profileId);
+if (!profile) return;
+
+let userAccts = accountsCache.filter((a) => a.user_id === profileId);
+if (!userAccts.length) {
+try {
+const created = await ensureAccountForUser(profileId, resolveAccountName(profile, null, profile.email, profile.full_name));
+userAccts = [created];
+} catch {
+userAccts = [];
+}
+}
+
+const acctIds = new Set(userAccts.map((a) => a.id));
+const customerTxs = (portalState.transactions || []).filter(
+(tx) => acctIds.has(tx.accountId) || tx.accountUserId === profileId || tx.targetUserId === profileId
+);
+
+const totalCurrent = userAccts.reduce((sum, a) => sum + (Number(a.current_balance) || 0), 0);
+const totalAvailable = userAccts.reduce((sum, a) => sum + (Number(a.available_balance) || 0), 0);
+
+document.getElementById("inspectorTitle").textContent = `${profile.full_name || profile.account_name || "Customer Profile"}`;
+document.getElementById("inspectorSubtitle").textContent = `${profile.email || "—"} · ${profile.phone || "No phone"} · Role: ${profile.role || "customer"} · Status: ${profile.approval_status || "pending"}`;
+
+document.getElementById("inspectorSummaryGrid").innerHTML = `
+<div class="profile-stat-card">
+<small>Account Name</small>
+<strong>${escapeHtml(resolveAccountName(profile, userAccts[0], profile.email, profile.full_name))}</strong>
+</div>
+<div class="profile-stat-card">
+<small>Current Balance</small>
+<strong>${formatEur(totalCurrent)}</strong>
+</div>
+<div class="profile-stat-card">
+<small>Available Balance</small>
+<strong>${formatEur(totalAvailable)}</strong>
+</div>
+<div class="profile-stat-card">
+<small>Total Transactions</small>
+<strong>${customerTxs.length}</strong>
+</div>
+`;
+
+const acctSelect = document.getElementById("inspectorAccountSelect");
+acctSelect.innerHTML = userAccts.map((a) => {
+const num = a.account_number_full || a.last_four || a.id.slice(0, 8);
+return `<option value="${escapeHtml(a.id)}">${escapeHtml(a.account_name || "Checking")} (${escapeHtml(num)}) — ${formatEur(a.current_balance)}</option>`;
+}).join("");
+
+document.getElementById("inspectorTxCount").textContent = String(customerTxs.length);
+const txBody = document.getElementById("inspectorTransactionsBody");
+
+if (!customerTxs.length) {
+txBody.innerHTML = `<tr><td colspan="6">No transactions recorded for this customer yet.</td></tr>`;
+} else {
+txBody.innerHTML = customerTxs.map((tx) => {
+const isCredit = tx.direction === "credit";
+const st = String(tx.status || "pending").toLowerCase();
+const counterText = tx.recipientName
+? `<br><small style="color:var(--muted)">Counterparty: ${escapeHtml(tx.recipientName)}${tx.accountNumber ? ` (${escapeHtml(tx.accountNumber)})` : ""}</small>`
+: "";
+return `
+<tr style="cursor:pointer" onclick="openReceiptModal('${escapeHtml(tx.id)}')">
+<td><code style="font-size:12px">${escapeHtml(tx.reference || tx.id.slice(0, 8))}</code></td>
+<td>${escapeHtml(tx.accountName || "Account")}</td>
+<td><strong>${escapeHtml(tx.title || tx.description || "Transaction")}</strong>${counterText}</td>
+<td>${escapeHtml(formatDateTimeDisplay(tx.date))}</td>
+<td class="${isCredit ? "positive" : "negative"}">${isCredit ? "+" : "-"}${formatEur(tx.amount)}</td>
+<td><span class="status-pill status-${escapeHtml(st)}">${escapeHtml(st)}</span></td>
+</tr>
+`;
+}).join("");
+}
+}
+
+document.getElementById("inspectorCreateTxForm").addEventListener("submit", async (e) => {
+e.preventDefault();
+if (currentRole !== "admin" || !inspectedCustomerId) return;
+
+const targetAcctId = document.getElementById("inspectorAccountSelect").value;
+const mode = document.getElementById("inspectorTxMode").value;
+const amount = parseFloat(document.getElementById("inspectorAmount").value);
+const dtLocal = document.getElementById("inspectorDateTime").value;
+const occurredAt = dtLocal ? new Date(dtLocal).toISOString() : new Date().toISOString();
+const description = document.getElementById("inspectorDescription").value.trim();
+
+const targetAcct = accountsCache.find((a) => a.id === targetAcctId);
+if (!targetAcct || Number.isNaN(amount) || amount <= 0 || !description) {
+notice("Please complete all required transaction fields.");
+return;
+}
+
+try {
+if (mode === "pending_transfer") {
+const recipientName = document.getElementById("inspectorRecipientName").value.trim();
+const recipientAcct = document.getElementById("inspectorRecipientAcct").value.trim();
+if (!recipientName || !recipientAcct) {
+notice("Enter recipient name and account/IBAN for a pending transfer.");
+return;
+}
+const { data: rpcRes, error: rpcErr } = await mateoClient.rpc("initiate_pending_transfer_eur", {
+p_sender_account_id: targetAcct.id,
+p_recipient_iban: recipientAcct,
+p_recipient_name: recipientName,
+p_amount: amount,
+p_description: description,
+p_target_user_id: null
+});
+if (rpcErr) throw rpcErr;
+if (rpcRes && rpcRes.success === false) {
+notice(`Could not create pending transfer: ${rpcRes.error}`);
+return;
+}
+notice(`Created pending transfer of ${formatEur(amount)} for customer.`);
+} else {
+const direction = mode === "debit" ? "debit" : "credit";
+const delta = direction === "credit" ? amount : -amount;
+const nextAvail = Number((Number(targetAcct.available_balance || 0) + delta).toFixed(2));
+const nextCurr = Number((Number(targetAcct.current_balance || 0) + delta).toFixed(2));
+
+const { error: acctErr } = await mateoClient
+.from("accounts")
+.update({
+available_balance: nextAvail,
+current_balance: nextCurr,
+updated_at: new Date().toISOString()
+})
+.eq("id", targetAcct.id);
+if (acctErr) throw acctErr;
+
+const refPrefix = direction === "credit" ? "ADM-CR-" : "ADM-DR-";
+const reference = refPrefix + new Date().toISOString().replace(/[-:TZ.]/g, "").slice(0, 14);
+
+const { error: txErr } = await mateoClient
+.from("transactions")
+.insert({
+account_id: targetAcct.id,
+recipient_name: targetAcct.account_name,
+title: description,
+description,
+category: direction === "credit" ? "deposit" : "withdrawal",
+direction,
+amount,
+currency: targetAcct.currency || "EUR",
+status: "completed",
+balance_applied: true,
+reference,
+occurred_at: occurredAt,
+created_by_admin: currentUserId
+});
+if (txErr) throw txErr;
+
+await recalculateAvailableBalanceInDb(targetAcct.id);
+notice(`${direction === "credit" ? "Credited" : "Debited"} ${formatEur(amount)} on customer account.`);
+}
+
+await syncPortalDataFromSupabase();
+renderAllBalancesAndTransactions();
+renderAdminProfiles();
+await renderCustomerProfileInspector(inspectedCustomerId);
+document.getElementById("inspectorAmount").value = "";
+document.getElementById("inspectorDescription").value = "";
+document.getElementById("inspectorRecipientName").value = "";
+document.getElementById("inspectorRecipientAcct").value = "";
+} catch (err) {
+notice(`Failed to create transaction: ${err.message}`);
+}
+});
 
 async function loadAdminProfiles() {
 if (currentRole !== "admin") return;
