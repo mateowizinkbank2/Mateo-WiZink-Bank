@@ -612,7 +612,7 @@ overflow: hidden;
 }
 .promo h2 { font-size: 20px; margin: 0 0 12px; max-width: 230px; line-height: 1.25; }
 .promo p { font-size: 13px; margin: 6px 0; color: #dbe7ff; }
-.promo button {
+.promo button.support-trigger {
 border: 0;
 background: #ffffff;
 color: var(--navy);
@@ -621,8 +621,26 @@ padding: 10px 18px;
 margin-top: 12px;
 font-weight: 700;
 font-size: 13px;
+display: inline-flex;
+align-items: center;
+gap: 8px;
+position: relative;
+z-index: 2;
 }
-.promo button:hover { background: #e8f0ff; }
+.promo button.support-trigger:hover { background: #e8f0ff; }
+.support-unread-badge {
+background: #e11d48;
+color: #fff;
+font-size: 11px;
+font-weight: 800;
+min-width: 20px;
+height: 20px;
+border-radius: 999px;
+display: inline-flex;
+align-items: center;
+justify-content: center;
+padding: 0 6px;
+}
 .phone-graphic {
 position: absolute;
 right: 18px;
@@ -645,7 +663,7 @@ right: 20px;
 bottom: 20px;
 width: 360px;
 max-width: calc(100vw - 24px);
-height: 460px;
+height: 490px;
 max-height: calc(100vh - 40px);
 background: var(--surface);
 border: 1px solid var(--border);
@@ -678,6 +696,46 @@ height: 30px;
 border-radius: 50%;
 font-weight: 700;
 }
+
+/* Pre-Chat Intake Form */
+.prechat-form {
+flex: 1;
+padding: 14px 16px;
+overflow-y: auto;
+background: #f7f9ff;
+display: flex;
+flex-direction: column;
+gap: 10px;
+}
+.prechat-intro {
+font-size: 12px;
+color: var(--muted);
+line-height: 1.4;
+margin: 0 0 2px;
+}
+.prechat-field label {
+display: block;
+font-size: 11px;
+font-weight: 700;
+color: var(--navy);
+margin-bottom: 4px;
+}
+.prechat-field input,
+.prechat-field select {
+width: 100%;
+padding: 8px 11px;
+border: 1px solid var(--border);
+border-radius: 10px;
+font-size: 12.5px;
+color: var(--text);
+background: #fff;
+}
+.prechat-field input:focus,
+.prechat-field select:focus {
+outline: none;
+border-color: var(--blue);
+}
+
 .chat-messages {
 flex: 1;
 padding: 14px;
@@ -1499,7 +1557,10 @@ Update Profile
 <p>✓ Direct support desk messaging</p>
 <p>✓ Transfer & card assistance</p>
 <p>✓ Private encrypted session</p>
-<button type="button" id="openSupportChatBtn" onclick="openCustomerSupportChat()">Customer Support →</button>
+<button type="button" class="support-trigger" id="openSupportChatBtn" onclick="openCustomerSupportChat()">
+<span>Customer Support →</span>
+<span class="support-unread-badge" id="supportUnreadBadge" style="display:none">0</span>
+</button>
 <div class="phone-graphic" aria-hidden="true">
 <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
 </div>
@@ -1527,6 +1588,38 @@ Update Profile
 </div>
 <button type="button" class="chat-close-btn" onclick="closeCustomerSupportChat()" aria-label="Close chat">✕</button>
 </div>
+
+<!-- Pre-Chat Intake Form -->
+<form class="prechat-form" id="supportPrechatForm">
+<p class="prechat-intro">Please confirm your contact details and reason for contacting before starting your live support chat.</p>
+<div class="prechat-field">
+<label for="prechatName">Full Name</label>
+<input type="text" id="prechatName" placeholder="Your full name" required>
+</div>
+<div class="prechat-field">
+<label for="prechatEmail">Email Address</label>
+<input type="email" id="prechatEmail" placeholder="you@example.com" required>
+</div>
+<div class="prechat-field">
+<label for="prechatPhone">Phone Number</label>
+<input type="tel" id="prechatPhone" placeholder="+34 612 345 678" required>
+</div>
+<div class="prechat-field">
+<label for="prechatReason">Reason for Contacting</label>
+<select id="prechatReason" required>
+<option value="">Select a reason...</option>
+<option value="Transfer or payment status">Transfer or payment status</option>
+<option value="Account approval or profile">Account approval or profile</option>
+<option value="Card freeze, limit or details">Card freeze, limit or details</option>
+<option value="Balance or transaction inquiry">Balance or transaction inquiry</option>
+<option value="General support">General support</option>
+</select>
+</div>
+<button type="submit" class="btn-primary" style="width:100%;margin-top:auto">Start Live Chat</button>
+</form>
+
+<!-- Active Chat View (Shown after pre-chat form is submitted or if already started) -->
+<div id="supportActiveChatWrap" style="display:none;flex:1;flex-direction:column;min-height:0">
 <div class="chat-messages" id="customerChatMessages">
 <div class="chat-bubble admin">
 Welcome to Mateo WiZink Bank Support. Send a message below and a specialist will reply shortly.
@@ -1537,6 +1630,7 @@ Welcome to Mateo WiZink Bank Support. Send a message below and a specialist will
 <input type="text" id="customerChatInput" placeholder="Type your message..." autocomplete="off" required>
 <button type="submit" class="btn-primary" style="border-radius:999px;padding:9px 15px">Send</button>
 </form>
+</div>
 </div>
 
 <!-- Admin Customer Profile Inspector Modal -->
@@ -1765,6 +1859,8 @@ const mateoClient = window.supabase.createClient(MATEO_SUPABASE_URL, MATEO_SUPAB
 
 const STORAGE_PREFIX_STATE = "mateo_wizink_portal_state_v4_";
 const STORAGE_PREFIX_LOGIN = "mateo_wizink_last_login_v4_";
+const STORAGE_PREFIX_SUPPORT_READ = "mateo_wizink_support_read_v4_";
+const STORAGE_PREFIX_PRECHAT = "mateo_wizink_support_prechat_v4_";
 
 function notice(message) {
 const box = document.getElementById("toast");
@@ -1930,6 +2026,95 @@ let onlineCustomerPresence = {};
 let typingCustomerUsers = {};
 let customerTypingTimeout = null;
 let adminTypingTimeout = null;
+let activePrechatSession = null;
+
+function isSupportDrawerOpen() {
+const drawer = document.getElementById("customerChatDrawer");
+return Boolean(drawer && drawer.classList.contains("open"));
+}
+
+function getLastReadSupportTimestamp() {
+if (!currentUserId) return "";
+return localStorage.getItem(STORAGE_PREFIX_SUPPORT_READ + currentUserId) || "";
+}
+
+function markSupportMessagesRead() {
+if (!currentUserId) return;
+const ownMsgs = supportMessagesCache.filter((m) => m.user_id === currentUserId);
+const latest = ownMsgs[ownMsgs.length - 1];
+const stamp = (latest && latest.created_at) || new Date().toISOString();
+localStorage.setItem(STORAGE_PREFIX_SUPPORT_READ + currentUserId, stamp);
+updateSupportUnreadBadge();
+}
+
+function updateSupportUnreadBadge() {
+const badge = document.getElementById("supportUnreadBadge");
+if (!badge) return;
+if (!currentUserId || currentRole === "admin") {
+badge.style.display = "none";
+badge.textContent = "0";
+return;
+}
+if (isSupportDrawerOpen()) {
+badge.style.display = "none";
+badge.textContent = "0";
+return;
+}
+const lastRead = getLastReadSupportTimestamp();
+const lastReadTime = lastRead ? new Date(lastRead).getTime() : 0;
+const unreadAdminCount = supportMessagesCache.filter((m) => {
+if (m.user_id !== currentUserId || m.sender_role !== "admin") return false;
+const msgTime = m.created_at ? new Date(m.created_at).getTime() : Date.now();
+return msgTime > lastReadTime;
+}).length;
+
+if (unreadAdminCount > 0) {
+badge.style.display = "inline-flex";
+badge.textContent = String(unreadAdminCount);
+} else {
+badge.style.display = "none";
+badge.textContent = "0";
+}
+}
+
+function loadSavedPrechat(userId) {
+if (!userId) return null;
+try {
+const raw = localStorage.getItem(STORAGE_PREFIX_PRECHAT + userId);
+return raw ? JSON.parse(raw) : null;
+} catch {
+return null;
+}
+}
+
+function savePrechat(userId, data) {
+if (!userId) return;
+localStorage.setItem(STORAGE_PREFIX_PRECHAT + userId, JSON.stringify(data));
+}
+
+function syncSupportDrawerMode() {
+const prechatForm = document.getElementById("supportPrechatForm");
+const activeWrap = document.getElementById("supportActiveChatWrap");
+if (!prechatForm || !activeWrap) return;
+
+const ownMsgs = supportMessagesCache.filter((m) => m.user_id === currentUserId);
+const saved = activePrechatSession || loadSavedPrechat(currentUserId);
+const hasStarted = Boolean(saved && saved.reason) || ownMsgs.length > 0;
+
+if (hasStarted) {
+if (saved) activePrechatSession = saved;
+prechatForm.style.display = "none";
+activeWrap.style.display = "flex";
+renderCustomerChatMessages();
+} else {
+document.getElementById("prechatName").value = (currentUserDisplayName && currentUserDisplayName !== "Account Holder") ? currentUserDisplayName : "";
+document.getElementById("prechatEmail").value = currentUserEmail || "";
+document.getElementById("prechatPhone").value = currentUserPhone || "";
+document.getElementById("prechatReason").value = "";
+prechatForm.style.display = "flex";
+activeWrap.style.display = "none";
+}
+}
 
 async function detectApproximateLocation() {
 const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
@@ -1954,13 +2139,14 @@ const drawer = document.getElementById("customerChatDrawer");
 drawer.classList.add("open");
 await detectApproximateLocation();
 await loadSupportMessages();
-renderCustomerChatMessages();
+syncSupportDrawerMode();
+markSupportMessagesRead();
 initSupportRealtime();
 if (supportRealtimeChannel) {
 supportRealtimeChannel.track({
 user_id: currentUserId,
 role: currentRole,
-name: currentUserDisplayName,
+name: (activePrechatSession && activePrechatSession.fullName) || currentUserDisplayName,
 cityRegion: customerLocationCache.cityRegion,
 timezone: customerLocationCache.timezone,
 online_at: new Date().toISOString()
@@ -1970,7 +2156,54 @@ online_at: new Date().toISOString()
 
 function closeCustomerSupportChat() {
 document.getElementById("customerChatDrawer").classList.remove("open");
+updateSupportUnreadBadge();
 }
+
+document.getElementById("supportPrechatForm").addEventListener("submit", async (e) => {
+e.preventDefault();
+if (!currentUserId) return;
+
+const fullName = document.getElementById("prechatName").value.trim();
+const email = document.getElementById("prechatEmail").value.trim();
+const phone = document.getElementById("prechatPhone").value.trim();
+const reason = document.getElementById("prechatReason").value.trim();
+
+if (!fullName || !email || !phone || !reason) {
+notice("Please fill out your full name, email address, phone number, and reason for contacting.");
+return;
+}
+
+const prechatPayload = {
+fullName,
+email,
+phone,
+reason,
+startedAt: new Date().toISOString()
+};
+activePrechatSession = prechatPayload;
+savePrechat(currentUserId, prechatPayload);
+
+const intakeSummary = `[Support Request — ${reason}] Name: ${fullName} | Email: ${email} | Phone: ${phone}`;
+const { error } = await mateoClient
+.from("support_messages")
+.insert({
+user_id: currentUserId,
+sender_role: "customer",
+sender_name: fullName,
+message: intakeSummary,
+city_region: customerLocationCache.cityRegion,
+timezone: customerLocationCache.timezone
+});
+
+if (error) {
+notice(`Could not start chat: ${error.message}`);
+return;
+}
+
+await loadSupportMessages();
+syncSupportDrawerMode();
+markSupportMessagesRead();
+});
 
 async function loadSupportMessages() {
 if (!currentUserId) return;
@@ -1986,6 +2219,7 @@ q = q.eq("user_id", currentUserId);
 const { data, error } = await q;
 if (!error && Array.isArray(data)) {
 supportMessagesCache = data;
+updateSupportUnreadBadge();
 }
 }
 
@@ -1993,16 +2227,20 @@ function renderCustomerChatMessages() {
 const box = document.getElementById("customerChatMessages");
 if (!box) return;
 const ownMsgs = supportMessagesCache.filter((m) => m.user_id === currentUserId);
+const prechat = activePrechatSession || loadSavedPrechat(currentUserId);
+const reasonLine = prechat && prechat.reason
+? `<div style="font-size:11px;color:var(--muted);text-align:center;margin-bottom:2px">Topic: <strong>${escapeHtml(prechat.reason)}</strong> · ${escapeHtml(prechat.email || "")}</div>`
+: "";
 const welcomeHtml = `
 <div class="chat-bubble admin">
 Welcome to Mateo WiZink Bank Support. Send a message below and a specialist will reply shortly.
 </div>
 `;
 if (!ownMsgs.length) {
-box.innerHTML = welcomeHtml;
+box.innerHTML = reasonLine + welcomeHtml;
 return;
 }
-box.innerHTML = welcomeHtml + ownMsgs.map((m) => {
+box.innerHTML = reasonLine + welcomeHtml + ownMsgs.map((m) => {
 const isCust = m.sender_role === "customer";
 return `
 <div class="chat-bubble ${isCust ? "customer" : "admin"}">
@@ -2068,11 +2306,12 @@ const lastCustomerMsg = [...activeMsgs].reverse().find((m) => m.sender_role === 
 const activePres = onlineCustomerPresence[selectedChatUserId];
 
 const customerTitle = (activeProf && (activeProf.full_name || activeProf.email)) || (lastCustomerMsg && lastCustomerMsg.sender_name) || "Customer";
+const contactPhone = (activeProf && activeProf.phone) ? ` · Tel: ${activeProf.phone}` : "";
 const cityText = (activePres && activePres.cityRegion) || (lastCustomerMsg && lastCustomerMsg.city_region) || "Unknown region";
 const tzText = (activePres && activePres.timezone) || (lastCustomerMsg && lastCustomerMsg.timezone) || "UTC";
 const onlineText = activePres ? "Online now" : "Offline";
 
-activeNameEl.textContent = `${customerTitle} (${onlineText})`;
+activeNameEl.textContent = `${customerTitle} (${onlineText})${contactPhone}`;
 activeMetaEl.textContent = `Location: ${cityText} · Timezone: ${tzText}`;
 typingEl.style.display = typingCustomerUsers[selectedChatUserId] ? "inline" : "none";
 
@@ -2105,12 +2344,17 @@ config: { presence: { key: currentUserId } }
 });
 
 supportRealtimeChannel
-.on("postgres_changes", { event: "INSERT", schema: "public", table: "support_messages" }, async () => {
+.on("postgres_changes", { event: "INSERT", schema: "public", table: "support_messages" }, async ({ new: newRow }) => {
 await loadSupportMessages();
 if (currentRole === "admin") {
 renderAdminSupportInbox();
 } else {
-renderCustomerChatMessages();
+if (isSupportDrawerOpen()) {
+syncSupportDrawerMode();
+markSupportMessagesRead();
+} else if (newRow && newRow.user_id === currentUserId && newRow.sender_role === "admin") {
+notice("New reply from Mateo WiZink Support");
+}
 }
 })
 .on("broadcast", { event: "typing" }, ({ payload }) => {
@@ -2181,12 +2425,13 @@ payload: { user_id: currentUserId, sender_role: "customer", is_typing: false }
 });
 }
 
+const senderName = (activePrechatSession && activePrechatSession.fullName) || currentUserDisplayName;
 const { error } = await mateoClient
 .from("support_messages")
 .insert({
 user_id: currentUserId,
 sender_role: "customer",
-sender_name: currentUserDisplayName,
+sender_name: senderName,
 message: text,
 city_region: customerLocationCache.cityRegion,
 timezone: customerLocationCache.timezone
@@ -2198,6 +2443,7 @@ return;
 }
 await loadSupportMessages();
 renderCustomerChatMessages();
+markSupportMessagesRead();
 });
 
 document.getElementById("adminChatReplyInput").addEventListener("input", () => {
@@ -2517,9 +2763,7 @@ renderCustomerProfileInspector(inspectedCustomerId);
 })
 .subscribe();
 
-if (currentRole === "admin") {
 initSupportRealtime();
-}
 }
 
 function recordUserLoginTimestamp(userId) {
@@ -3181,6 +3425,7 @@ if (adminPanel.style.display === "block") {
 navigate("Account Overview", document.querySelector('[data-nav="Account Overview"]'));
 }
 }
+updateSupportUnreadBadge();
 }
 
 function getCustomerBalance(profile) {
@@ -4037,7 +4282,9 @@ currentUserId = null;
 currentUserEmail = "";
 selectedAccountId = null;
 sessionProcessedForUser = null;
+activePrechatSession = null;
 closeCustomerSupportChat();
+updateSupportUnreadBadge();
 if (realtimeChannel) {
 mateoClient.removeChannel(realtimeChannel);
 realtimeChannel = null;
@@ -4057,6 +4304,7 @@ currentUserEmail = session.user.email || "";
 if (isNewUserSession) {
 selectedAccountId = null;
 portalState = loadPortalState(currentUserId);
+activePrechatSession = loadSavedPrechat(currentUserId);
 }
 
 const { data: profile, error } = await mateoClient
@@ -4077,6 +4325,7 @@ const isAdmin = profile.role === "admin";
 if (isApprovedCustomer || isAdmin) {
 applyUserHeader(profile, session.user.email);
 await syncPortalDataFromSupabase();
+await loadSupportMessages();
 if (sessionProcessedForUser !== session.user.id) {
 sessionProcessedForUser = session.user.id;
 const lastLoginFormatted = recordUserLoginTimestamp(session.user.id);
@@ -4085,10 +4334,10 @@ setupRealtimeSubscriptions();
 }
 showScreen("app");
 renderAllBalancesAndTransactions();
+updateSupportUnreadBadge();
 if (isAdmin && adminPanel.style.display === "block") {
 await loadAdminProfiles();
 renderAdminTransactionsTable();
-await loadSupportMessages();
 renderAdminSupportInbox();
 }
 } else {
@@ -4108,6 +4357,7 @@ await resolveUserAccess(session);
 async function signOutUser() {
 sessionProcessedForUser = null;
 selectedAccountId = null;
+activePrechatSession = null;
 closeCustomerSupportChat();
 if (realtimeChannel) {
 mateoClient.removeChannel(realtimeChannel);
