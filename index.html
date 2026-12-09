@@ -557,6 +557,48 @@ text-transform: capitalize;
 .positive { color: var(--success-text); font-weight: 700; font-size: 15px; }
 .negative { color: var(--text); font-weight: 700; font-size: 15px; }
 
+/* View All Transactions Cards */
+.tx-subview-list { display: grid; gap: 10px; }
+.tx-subview-row {
+display: flex;
+justify-content: space-between;
+align-items: flex-start;
+gap: 14px;
+padding: 14px 16px;
+border: 1px solid var(--border);
+border-radius: 14px;
+background: #fbfcff;
+cursor: pointer;
+}
+.tx-subview-row:hover { background: #f3f7ff; border-color: #c8d7f5; }
+.tx-subview-main { flex: 1; min-width: 0; }
+.tx-subview-title { font-size: 14px; font-weight: 700; color: var(--text); }
+.tx-subview-meta {
+font-size: 12px;
+color: var(--muted);
+margin-top: 4px;
+overflow-wrap: anywhere;
+}
+.tx-subview-ref {
+font-size: 11px;
+color: var(--muted);
+margin-top: 6px;
+font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+overflow-wrap: anywhere;
+}
+.tx-subview-side {
+display: flex;
+flex-direction: column;
+align-items: flex-end;
+gap: 6px;
+flex-shrink: 0;
+white-space: nowrap;
+}
+@media (max-width: 680px) {
+.tx-subview-row { flex-direction: column; align-items: stretch; gap: 10px; padding: 13px 14px; }
+.tx-subview-side { flex-direction: row; align-items: center; justify-content: space-between; }
+}
+
 /* Promo Card */
 .promo {
 margin-top: 18px;
@@ -2106,40 +2148,32 @@ if (sectionName === "Transactions") {
 const rows = getFilteredTransactionsForUser();
 subviewBody.innerHTML = `
 <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px">
-<span style="color:var(--muted);font-size:13px">Showing ${rows.length} ledger transaction(s). Click any row to view its receipt.</span>
+<span style="color:var(--muted);font-size:13px">Showing ${rows.length} ledger transaction(s). Tap any item to view its receipt.</span>
 <button type="button" class="btn-primary" onclick="openTransferModal('transfer')">+ New Transfer / Payment</button>
 </div>
-<div class="admin-table-wrap">
-<table class="admin-table">
-<thead>
-<tr>
-<th>Reference</th>
-<th>Description</th>
-<th>Counterparty & Account #</th>
-<th>Date & Time</th>
-<th>Amount</th>
-<th>Status</th>
-</tr>
-</thead>
-<tbody>
+<div class="tx-subview-list">
 ${rows.length ? rows.map((tx) => {
 const isCredit = tx.direction === "credit";
-const targetDetail = tx.recipientName
-? `${escapeHtml(tx.recipientName)}${tx.accountNumber ? ` <br><small style="color:var(--muted)">Acc #: ${escapeHtml(tx.accountNumber)}</small>` : ""}`
-: escapeHtml(tx.accountName || "Primary EUR");
+const st = String(tx.status || "pending").toLowerCase();
+const acctNumText = tx.accountNumber ? ` (${tx.accountNumber})` : "";
+const partyLine = tx.recipientName
+? `Counterparty: ${tx.recipientName}${acctNumText}`
+: `Account: ${tx.accountName || "Primary EUR"}`;
 return `
-<tr style="cursor:pointer" onclick="openReceiptModal('${escapeHtml(tx.id)}')">
-<td><code style="font-size:12px">${escapeHtml(tx.reference)}</code></td>
-<td><strong>${escapeHtml(tx.title || "Transaction")}</strong></td>
-<td>${targetDetail}</td>
-<td>${escapeHtml(formatDateTimeDisplay(tx.date))}</td>
-<td class="${isCredit ? "positive" : "negative"}">${isCredit ? "+" : "-"}${formatEur(tx.amount)}</td>
-<td><span class="status-pill status-${escapeHtml(String(tx.status || "pending").toLowerCase())}">${escapeHtml(tx.status || "pending")}</span></td>
-</tr>
+<div class="tx-subview-row" onclick="openReceiptModal('${escapeHtml(tx.id)}')">
+<div class="tx-subview-main">
+<div class="tx-subview-title">${escapeHtml(tx.title || "Transaction")}</div>
+<div class="tx-subview-meta">${escapeHtml(partyLine)}</div>
+<div class="tx-subview-meta">${escapeHtml(formatDateTimeDisplay(tx.date))}</div>
+<div class="tx-subview-ref">Ref: ${escapeHtml(tx.reference || tx.id)}</div>
+</div>
+<div class="tx-subview-side">
+<span class="tx-amount ${isCredit ? "positive" : "negative"}">${isCredit ? "+" : "-"}${formatEur(tx.amount)}</span>
+<span class="status-pill status-${escapeHtml(st)}">${escapeHtml(tx.status || "pending")}</span>
+</div>
+</div>
 `;
-}).join("") : `<tr><td colspan="6">No transactions found.</td></tr>`}
-</tbody>
-</table>
+}).join("") : `<div class="tx-subview-row" style="cursor:default"><div class="tx-subview-main"><div class="tx-subview-title">No transactions found</div></div></div>`}
 </div>
 `;
 return;
