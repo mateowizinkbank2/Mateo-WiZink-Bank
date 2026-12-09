@@ -599,7 +599,7 @@ white-space: nowrap;
 .tx-subview-side { flex-direction: row; align-items: center; justify-content: space-between; }
 }
 
-/* Promo Card */
+/* Promo / Customer Support Card */
 .promo {
 margin-top: 18px;
 min-height: 210px;
@@ -610,7 +610,7 @@ padding: 24px;
 position: relative;
 overflow: hidden;
 }
-.promo h2 { font-size: 20px; margin: 0 0 12px; max-width: 220px; line-height: 1.25; }
+.promo h2 { font-size: 20px; margin: 0 0 12px; max-width: 230px; line-height: 1.25; }
 .promo p { font-size: 13px; margin: 6px 0; color: #dbe7ff; }
 .promo button {
 border: 0;
@@ -637,6 +637,170 @@ place-items: center;
 color: rgba(255, 255, 255, 0.85);
 }
 .phone-graphic svg { width: 34px; height: 34px; stroke: currentColor; fill: none; stroke-width: 1.8; }
+
+/* Live Chat Drawer (Hidden until Customer Support -> is clicked) */
+.chat-drawer {
+position: fixed;
+right: 20px;
+bottom: 20px;
+width: 360px;
+max-width: calc(100vw - 24px);
+height: 460px;
+max-height: calc(100vh - 40px);
+background: var(--surface);
+border: 1px solid var(--border);
+border-radius: 20px;
+box-shadow: 0 18px 48px rgba(6, 20, 61, 0.24);
+display: none;
+flex-direction: column;
+overflow: hidden;
+z-index: 55;
+}
+.chat-drawer.open { display: flex; }
+.chat-header {
+background: linear-gradient(125deg, var(--navy), var(--blue));
+color: #fff;
+padding: 14px 16px;
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 10px;
+}
+.chat-header-title { display: flex; align-items: center; gap: 10px; }
+.chat-header-title strong { display: block; font-size: 14px; }
+.chat-header-title small { display: block; font-size: 11px; color: #cfe0ff; }
+.chat-close-btn {
+background: rgba(255, 255, 255, 0.15);
+border: 0;
+color: #fff;
+width: 30px;
+height: 30px;
+border-radius: 50%;
+font-weight: 700;
+}
+.chat-messages {
+flex: 1;
+padding: 14px;
+overflow-y: auto;
+display: flex;
+flex-direction: column;
+gap: 10px;
+background: #f7f9ff;
+}
+.chat-bubble {
+max-width: 82%;
+padding: 10px 13px;
+border-radius: 14px;
+font-size: 13px;
+line-height: 1.4;
+overflow-wrap: anywhere;
+}
+.chat-bubble.customer {
+align-self: flex-end;
+background: var(--blue);
+color: #fff;
+border-bottom-right-radius: 4px;
+}
+.chat-bubble.admin {
+align-self: flex-start;
+background: #fff;
+color: var(--text);
+border: 1px solid var(--border);
+border-bottom-left-radius: 4px;
+}
+.chat-bubble-meta {
+display: block;
+font-size: 10px;
+opacity: 0.78;
+margin-top: 4px;
+}
+.chat-typing-bar {
+padding: 6px 14px;
+font-size: 11px;
+color: var(--blue);
+font-weight: 600;
+background: #eef4ff;
+border-top: 1px solid var(--border);
+display: none;
+}
+.chat-input-form {
+display: flex;
+gap: 8px;
+padding: 10px 12px;
+border-top: 1px solid var(--border);
+background: #fff;
+}
+.chat-input-form input {
+flex: 1;
+min-width: 0;
+border: 1px solid var(--border);
+border-radius: 999px;
+padding: 9px 14px;
+font-size: 13px;
+outline: none;
+}
+.chat-input-form input:focus { border-color: var(--blue); }
+
+/* Admin Support Chat Workspace */
+.admin-chat-grid {
+display: grid;
+grid-template-columns: 260px minmax(0, 1fr);
+gap: 14px;
+border: 1px solid var(--border);
+border-radius: 16px;
+overflow: hidden;
+background: #fff;
+min-height: 360px;
+}
+.admin-chat-threads {
+border-right: 1px solid var(--border);
+background: #f8faff;
+overflow-y: auto;
+max-height: 440px;
+}
+.admin-thread-item {
+padding: 12px 14px;
+border-bottom: 1px solid #e7edf9;
+cursor: pointer;
+}
+.admin-thread-item:hover, .admin-thread-item.active { background: #e8f0ff; }
+.admin-thread-top {
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 6px;
+font-size: 13px;
+font-weight: 700;
+}
+.presence-dot {
+width: 8px;
+height: 8px;
+border-radius: 50%;
+background: #94a3b8;
+display: inline-block;
+flex-shrink: 0;
+}
+.presence-dot.online { background: #16a34a; }
+.admin-chat-pane {
+display: flex;
+flex-direction: column;
+min-width: 0;
+max-height: 440px;
+}
+.admin-chat-pane-head {
+padding: 12px 16px;
+border-bottom: 1px solid var(--border);
+background: #fbfcff;
+display: flex;
+justify-content: space-between;
+align-items: center;
+gap: 10px;
+flex-wrap: wrap;
+}
+@media (max-width: 760px) {
+.admin-chat-grid { grid-template-columns: 1fr; }
+.admin-chat-threads { border-right: 0; border-bottom: 1px solid var(--border); max-height: 170px; }
+}
 
 /* Footer Disclaimer */
 .disclaimer {
@@ -1024,7 +1188,7 @@ body * { visibility: hidden; }
 </div>
 </div>
 
-<!-- Main Portal Shell -->
+<!-- Main Portal Shell (Only rendered after login & approval) -->
 <div class="app">
 <aside class="sidebar">
 <div class="brand">
@@ -1117,7 +1281,7 @@ Log Out
 <div class="line"></div>
 </section>
 
-<!-- Administrator Panel -->
+<!-- Administrator Panel (Visible only to role === 'admin') -->
 <section class="admin-panel" id="adminPanel">
 <div class="admin-toolbar">
 <h2>Customer Approval & Account Oversight</h2>
@@ -1180,6 +1344,35 @@ Log Out
 <tr><td colspan="6">Loading transactions...</td></tr>
 </tbody>
 </table>
+</div>
+</div>
+
+<!-- Private Admin Live Support Chat Inbox -->
+<div class="admin-section">
+<div class="admin-toolbar">
+<h2>Live Customer Support Inbox (Admin Only)</h2>
+<span style="font-size:12px;color:var(--muted)">Shows live typing status & customer region/timezone</span>
+</div>
+<div class="admin-chat-grid">
+<div class="admin-chat-threads" id="adminChatThreadsList">
+<div style="padding:14px;font-size:13px;color:var(--muted)">No support conversations yet.</div>
+</div>
+<div class="admin-chat-pane">
+<div class="admin-chat-pane-head">
+<div>
+<strong id="adminChatActiveCustomer" style="font-size:14px">Select a customer conversation</strong>
+<div id="adminChatActiveMeta" style="font-size:12px;color:var(--muted)">Location & timezone appear here</div>
+</div>
+<span id="adminChatTypingIndicator" style="font-size:12px;font-weight:700;color:var(--blue);display:none">Customer is typing...</span>
+</div>
+<div class="chat-messages" id="adminChatMessagesBox">
+<div style="font-size:13px;color:var(--muted)">Select a customer thread on the left to view messages and reply.</div>
+</div>
+<form class="chat-input-form" id="adminChatReplyForm">
+<input type="text" id="adminChatReplyInput" placeholder="Write a reply as Mateo WiZink Support..." autocomplete="off">
+<button type="submit" class="btn-primary" style="border-radius:999px;padding:9px 16px">Reply</button>
+</form>
+</div>
 </div>
 </div>
 </section>
@@ -1300,14 +1493,15 @@ Update Profile
 </div>
 </section>
 
+<!-- Customer Support Card (Visible only after login; replaces Download the App ->) -->
 <section class="promo">
-<h2>Bank Smarter<br>with Our Mobile App</h2>
-<p>✓ Real-time balance & instant alerts</p>
-<p>✓ Biometric card freeze & limits</p>
-<p>✓ Instant SEPA & EUR transfers</p>
-<button type="button" onclick="notice('Mateo WiZink Mobile is available for iOS and Android.')">Download the App →</button>
+<h2>Need Help with<br>Your Account?</h2>
+<p>✓ Direct support desk messaging</p>
+<p>✓ Transfer & card assistance</p>
+<p>✓ Private encrypted session</p>
+<button type="button" id="openSupportChatBtn" onclick="openCustomerSupportChat()">Customer Support →</button>
 <div class="phone-graphic" aria-hidden="true">
-<svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+<svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
 </div>
 </section>
 </div>
@@ -1319,6 +1513,30 @@ Update Profile
 <span class="time" id="footerClock">Loading time...</span>
 </footer>
 </main>
+</div>
+
+<!-- Customer Live Chat Drawer (Hidden until Customer Support -> is clicked) -->
+<div class="chat-drawer" id="customerChatDrawer" aria-label="Customer Support Live Chat">
+<div class="chat-header">
+<div class="chat-header-title">
+<div class="logo" style="width:32px;height:32px;font-size:16px;margin:0;border-radius:10px">M</div>
+<div>
+<strong>Mateo WiZink Support</strong>
+<small>Private Live Desk</small>
+</div>
+</div>
+<button type="button" class="chat-close-btn" onclick="closeCustomerSupportChat()" aria-label="Close chat">✕</button>
+</div>
+<div class="chat-messages" id="customerChatMessages">
+<div class="chat-bubble admin">
+Welcome to Mateo WiZink Bank Support. Send a message below and a specialist will reply shortly.
+</div>
+</div>
+<div class="chat-typing-bar" id="customerSupportTypingBar">Support specialist is typing...</div>
+<form class="chat-input-form" id="customerChatForm">
+<input type="text" id="customerChatInput" placeholder="Type your message..." autocomplete="off" required>
+<button type="submit" class="btn-primary" style="border-radius:999px;padding:9px 15px">Send</button>
+</form>
 </div>
 
 <!-- Admin Customer Profile Inspector Modal -->
@@ -1400,7 +1618,7 @@ Update Profile
 </div>
 </div>
 
-<!-- Customer Send Money / Transfer Modal with Expanded Fields -->
+<!-- Customer Send Money / Transfer Modal -->
 <div class="modal-backdrop" id="transferModal">
 <div class="modal-card">
 <h3 id="transferModalTitle">Send Money</h3>
@@ -1701,7 +1919,333 @@ let accountsCache = [];
 let selectedAccountId = null;
 let profilesByIdCache = {};
 let realtimeChannel = null;
+let supportRealtimeChannel = null;
 let inspectedCustomerId = null;
+
+/* Live Support Chat State */
+let supportMessagesCache = [];
+let selectedChatUserId = null;
+let customerLocationCache = { cityRegion: "Unknown region", timezone: Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC" };
+let onlineCustomerPresence = {};
+let typingCustomerUsers = {};
+let customerTypingTimeout = null;
+let adminTypingTimeout = null;
+
+async function detectApproximateLocation() {
+const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
+customerLocationCache.timezone = tz;
+try {
+const res = await fetch("https://ipapi.co/json/");
+if (res.ok) {
+const geo = await res.json();
+const parts = [geo.city, geo.region, geo.country_name].filter(Boolean);
+if (parts.length) {
+customerLocationCache.cityRegion = parts.join(", ");
+}
+}
+} catch {
+customerLocationCache.cityRegion = tz.replaceAll("_", " ");
+}
+}
+
+async function openCustomerSupportChat() {
+if (!currentUserId) return;
+const drawer = document.getElementById("customerChatDrawer");
+drawer.classList.add("open");
+await detectApproximateLocation();
+await loadSupportMessages();
+renderCustomerChatMessages();
+initSupportRealtime();
+if (supportRealtimeChannel) {
+supportRealtimeChannel.track({
+user_id: currentUserId,
+role: currentRole,
+name: currentUserDisplayName,
+cityRegion: customerLocationCache.cityRegion,
+timezone: customerLocationCache.timezone,
+online_at: new Date().toISOString()
+});
+}
+}
+
+function closeCustomerSupportChat() {
+document.getElementById("customerChatDrawer").classList.remove("open");
+}
+
+async function loadSupportMessages() {
+if (!currentUserId) return;
+let q = mateoClient
+.from("support_messages")
+.select("*")
+.order("created_at", { ascending: true });
+
+if (currentRole !== "admin") {
+q = q.eq("user_id", currentUserId);
+}
+
+const { data, error } = await q;
+if (!error && Array.isArray(data)) {
+supportMessagesCache = data;
+}
+}
+
+function renderCustomerChatMessages() {
+const box = document.getElementById("customerChatMessages");
+if (!box) return;
+const ownMsgs = supportMessagesCache.filter((m) => m.user_id === currentUserId);
+const welcomeHtml = `
+<div class="chat-bubble admin">
+Welcome to Mateo WiZink Bank Support. Send a message below and a specialist will reply shortly.
+</div>
+`;
+if (!ownMsgs.length) {
+box.innerHTML = welcomeHtml;
+return;
+}
+box.innerHTML = welcomeHtml + ownMsgs.map((m) => {
+const isCust = m.sender_role === "customer";
+return `
+<div class="chat-bubble ${isCust ? "customer" : "admin"}">
+${escapeHtml(m.message)}
+<span class="chat-bubble-meta">${isCust ? "You" : "Support"} · ${escapeHtml(formatDateTimeDisplay(m.created_at))}</span>
+</div>
+`;
+}).join("");
+box.scrollTop = box.scrollHeight;
+}
+
+function renderAdminSupportInbox() {
+if (currentRole !== "admin") return;
+const threadsEl = document.getElementById("adminChatThreadsList");
+const msgBox = document.getElementById("adminChatMessagesBox");
+const activeNameEl = document.getElementById("adminChatActiveCustomer");
+const activeMetaEl = document.getElementById("adminChatActiveMeta");
+const typingEl = document.getElementById("adminChatTypingIndicator");
+if (!threadsEl || !msgBox) return;
+
+const userIdsSet = new Set([
+...supportMessagesCache.map((m) => m.user_id),
+...Object.keys(onlineCustomerPresence)
+]);
+userIdsSet.delete(currentUserId);
+const userIds = Array.from(userIdsSet);
+
+if (!userIds.length) {
+threadsEl.innerHTML = `<div style="padding:14px;font-size:13px;color:var(--muted)">No customer support threads yet.</div>`;
+return;
+}
+
+if (!selectedChatUserId || !userIds.includes(selectedChatUserId)) {
+selectedChatUserId = userIds[0];
+}
+
+threadsEl.innerHTML = userIds.map((uid) => {
+const prof = profilesByIdCache[uid];
+const msgs = supportMessagesCache.filter((m) => m.user_id === uid);
+const lastMsg = msgs[msgs.length - 1];
+const pres = onlineCustomerPresence[uid];
+const isOnline = Boolean(pres);
+const isTyping = Boolean(typingCustomerUsers[uid]);
+const label = (prof && (prof.full_name || prof.account_name || prof.email)) || (lastMsg && lastMsg.sender_name) || "Customer";
+const loc = (pres && pres.cityRegion) || (lastMsg && lastMsg.city_region) || "Region pending";
+return `
+<div class="admin-thread-item ${uid === selectedChatUserId ? "active" : ""}" onclick="selectAdminChatThread('${escapeHtml(uid)}')">
+<div class="admin-thread-top">
+<span>${escapeHtml(label)}</span>
+<span class="presence-dot ${isOnline ? "online" : ""}" title="${isOnline ? "Online now" : "Offline"}"></span>
+</div>
+<div style="font-size:11px;color:var(--blue);margin-top:2px">${isTyping ? "Typing..." : escapeHtml(loc)}</div>
+<div style="font-size:12px;color:var(--muted);margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">
+${escapeHtml(lastMsg ? lastMsg.message : "Active in chat")}
+</div>
+</div>
+`;
+}).join("");
+
+const activeProf = profilesByIdCache[selectedChatUserId];
+const activeMsgs = supportMessagesCache.filter((m) => m.user_id === selectedChatUserId);
+const lastCustomerMsg = [...activeMsgs].reverse().find((m) => m.sender_role === "customer");
+const activePres = onlineCustomerPresence[selectedChatUserId];
+
+const customerTitle = (activeProf && (activeProf.full_name || activeProf.email)) || (lastCustomerMsg && lastCustomerMsg.sender_name) || "Customer";
+const cityText = (activePres && activePres.cityRegion) || (lastCustomerMsg && lastCustomerMsg.city_region) || "Unknown region";
+const tzText = (activePres && activePres.timezone) || (lastCustomerMsg && lastCustomerMsg.timezone) || "UTC";
+const onlineText = activePres ? "Online now" : "Offline";
+
+activeNameEl.textContent = `${customerTitle} (${onlineText})`;
+activeMetaEl.textContent = `Location: ${cityText} · Timezone: ${tzText}`;
+typingEl.style.display = typingCustomerUsers[selectedChatUserId] ? "inline" : "none";
+
+if (!activeMsgs.length) {
+msgBox.innerHTML = `<div style="font-size:13px;color:var(--muted)">Customer opened support chat. Send a greeting or wait for their message.</div>`;
+} else {
+msgBox.innerHTML = activeMsgs.map((m) => {
+const isAdmin = m.sender_role === "admin";
+return `
+<div class="chat-bubble ${isAdmin ? "customer" : "admin"}">
+${escapeHtml(m.message)}
+<span class="chat-bubble-meta">${isAdmin ? "You (Admin)" : escapeHtml(customerTitle)} · ${escapeHtml(formatDateTimeDisplay(m.created_at))}</span>
+</div>
+`;
+}).join("");
+msgBox.scrollTop = msgBox.scrollHeight;
+}
+}
+
+function selectAdminChatThread(uid) {
+selectedChatUserId = uid;
+renderAdminSupportInbox();
+}
+
+function initSupportRealtime() {
+if (supportRealtimeChannel || !currentUserId) return;
+
+supportRealtimeChannel = mateoClient.channel("mateo-support-live", {
+config: { presence: { key: currentUserId } }
+});
+
+supportRealtimeChannel
+.on("postgres_changes", { event: "INSERT", schema: "public", table: "support_messages" }, async () => {
+await loadSupportMessages();
+if (currentRole === "admin") {
+renderAdminSupportInbox();
+} else {
+renderCustomerChatMessages();
+}
+})
+.on("broadcast", { event: "typing" }, ({ payload }) => {
+if (!payload) return;
+if (currentRole === "admin" && payload.sender_role === "customer" && payload.user_id) {
+typingCustomerUsers[payload.user_id] = Boolean(payload.is_typing);
+renderAdminSupportInbox();
+}
+if (currentRole !== "admin" && payload.sender_role === "admin" && payload.target_user_id === currentUserId) {
+const bar = document.getElementById("customerSupportTypingBar");
+if (bar) bar.style.display = payload.is_typing ? "block" : "none";
+}
+})
+.on("presence", { event: "sync" }, () => {
+if (currentRole !== "admin") return;
+const state = supportRealtimeChannel.presenceState();
+const nextOnline = {};
+Object.keys(state).forEach((key) => {
+const entries = state[key] || [];
+const cust = entries.find((e) => e.role !== "admin");
+if (cust && cust.user_id) {
+nextOnline[cust.user_id] = cust;
+}
+});
+onlineCustomerPresence = nextOnline;
+renderAdminSupportInbox();
+})
+.subscribe(async (status) => {
+if (status === "SUBSCRIBED" && currentRole === "admin") {
+await loadSupportMessages();
+renderAdminSupportInbox();
+}
+});
+}
+
+document.getElementById("customerChatInput").addEventListener("input", () => {
+if (!supportRealtimeChannel || !currentUserId) return;
+supportRealtimeChannel.send({
+type: "broadcast",
+event: "typing",
+payload: { user_id: currentUserId, sender_role: "customer", is_typing: true }
+});
+clearTimeout(customerTypingTimeout);
+customerTypingTimeout = setTimeout(() => {
+if (supportRealtimeChannel) {
+supportRealtimeChannel.send({
+type: "broadcast",
+event: "typing",
+payload: { user_id: currentUserId, sender_role: "customer", is_typing: false }
+});
+}
+}, 1800);
+});
+
+document.getElementById("customerChatForm").addEventListener("submit", async (e) => {
+e.preventDefault();
+if (!currentUserId) return;
+const input = document.getElementById("customerChatInput");
+const text = input.value.trim();
+if (!text) return;
+
+input.value = "";
+if (supportRealtimeChannel) {
+supportRealtimeChannel.send({
+type: "broadcast",
+event: "typing",
+payload: { user_id: currentUserId, sender_role: "customer", is_typing: false }
+});
+}
+
+const { error } = await mateoClient
+.from("support_messages")
+.insert({
+user_id: currentUserId,
+sender_role: "customer",
+sender_name: currentUserDisplayName,
+message: text,
+city_region: customerLocationCache.cityRegion,
+timezone: customerLocationCache.timezone
+});
+
+if (error) {
+notice(`Could not send message: ${error.message}`);
+return;
+}
+await loadSupportMessages();
+renderCustomerChatMessages();
+});
+
+document.getElementById("adminChatReplyInput").addEventListener("input", () => {
+if (!supportRealtimeChannel || currentRole !== "admin" || !selectedChatUserId) return;
+supportRealtimeChannel.send({
+type: "broadcast",
+event: "typing",
+payload: { target_user_id: selectedChatUserId, sender_role: "admin", is_typing: true }
+});
+clearTimeout(adminTypingTimeout);
+adminTypingTimeout = setTimeout(() => {
+if (supportRealtimeChannel && selectedChatUserId) {
+supportRealtimeChannel.send({
+type: "broadcast",
+event: "typing",
+payload: { target_user_id: selectedChatUserId, sender_role: "admin", is_typing: false }
+});
+}
+}, 1800);
+});
+
+document.getElementById("adminChatReplyForm").addEventListener("submit", async (e) => {
+e.preventDefault();
+if (currentRole !== "admin" || !selectedChatUserId) {
+notice("Select a customer thread first.");
+return;
+}
+const input = document.getElementById("adminChatReplyInput");
+const text = input.value.trim();
+if (!text) return;
+
+input.value = "";
+const { error } = await mateoClient
+.from("support_messages")
+.insert({
+user_id: selectedChatUserId,
+sender_role: "admin",
+sender_name: "Mateo WiZink Support",
+message: text
+});
+
+if (error) {
+notice(`Reply failed: ${error.message}`);
+return;
+}
+await loadSupportMessages();
+renderAdminSupportInbox();
+});
 
 function normalizeDbTransaction(tx, account) {
 const ownerProfile = account ? profilesByIdCache[account.user_id] : null;
@@ -1972,6 +2516,10 @@ renderCustomerProfileInspector(inspectedCustomerId);
 }
 })
 .subscribe();
+
+if (currentRole === "admin") {
+initSupportRealtime();
+}
 }
 
 function recordUserLoginTimestamp(userId) {
@@ -2288,8 +2836,11 @@ return;
 }
 
 subviewBody.innerHTML = `
-<p style="color:var(--muted);margin-bottom:10px;font-size:14px">Need assistance with your Mateo WiZink Bank account, wire settlement, or compliance review?</p>
-<p style="margin:0;font-size:14px"><strong>Client Desk Email:</strong> mateowizinkbank2@gmail.com</p>
+<p style="color:var(--muted);margin-bottom:12px;font-size:14px">Need assistance with your Mateo WiZink Bank account, wire settlement, or compliance review?</p>
+<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+<button type="button" class="btn-primary" onclick="openCustomerSupportChat()">Open Live Support Chat</button>
+<span style="font-size:14px"><strong>Client Desk Email:</strong> mateowizinkbank2@gmail.com</span>
+</div>
 `;
 }
 
@@ -2323,6 +2874,7 @@ subviewCard.style.display = "none";
 overviewContent.style.display = "none";
 loadAdminProfiles();
 renderAdminTransactionsTable();
+loadSupportMessages().then(renderAdminSupportInbox);
 return;
 }
 
@@ -2360,6 +2912,7 @@ if (e.target === backdrop) backdrop.style.display = "none";
 document.addEventListener("keydown", (e) => {
 if (e.key === "Escape") {
 document.querySelectorAll(".modal-backdrop").forEach((b) => { b.style.display = "none"; });
+closeCustomerSupportChat();
 }
 });
 
@@ -3414,6 +3967,8 @@ await syncPortalDataFromSupabase();
 await loadAdminProfiles();
 renderAllBalancesAndTransactions();
 renderAdminTransactionsTable();
+await loadSupportMessages();
+renderAdminSupportInbox();
 notice("Admin console refreshed");
 }
 
@@ -3461,6 +4016,9 @@ function showScreen(screenName, userEmail) {
 loginScreen.style.display = screenName === "login" ? "flex" : "none";
 pendingScreen.style.display = screenName === "pending" ? "flex" : "none";
 dashboard.style.display = screenName === "app" ? "" : "none";
+if (screenName !== "app") {
+closeCustomerSupportChat();
+}
 
 if (screenName === "pending") {
 pendingMessage.textContent = userEmail
@@ -3479,9 +4037,14 @@ currentUserId = null;
 currentUserEmail = "";
 selectedAccountId = null;
 sessionProcessedForUser = null;
+closeCustomerSupportChat();
 if (realtimeChannel) {
 mateoClient.removeChannel(realtimeChannel);
 realtimeChannel = null;
+}
+if (supportRealtimeChannel) {
+mateoClient.removeChannel(supportRealtimeChannel);
+supportRealtimeChannel = null;
 }
 showScreen("login");
 return;
@@ -3525,6 +4088,8 @@ renderAllBalancesAndTransactions();
 if (isAdmin && adminPanel.style.display === "block") {
 await loadAdminProfiles();
 renderAdminTransactionsTable();
+await loadSupportMessages();
+renderAdminSupportInbox();
 }
 } else {
 showScreen("pending", session.user.email);
@@ -3543,9 +4108,14 @@ await resolveUserAccess(session);
 async function signOutUser() {
 sessionProcessedForUser = null;
 selectedAccountId = null;
+closeCustomerSupportChat();
 if (realtimeChannel) {
 mateoClient.removeChannel(realtimeChannel);
 realtimeChannel = null;
+}
+if (supportRealtimeChannel) {
+mateoClient.removeChannel(supportRealtimeChannel);
+supportRealtimeChannel = null;
 }
 await mateoClient.auth.signOut();
 setAuthMode("signin");
