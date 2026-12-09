@@ -385,7 +385,7 @@ font-weight: 600;
 .balances > div { min-width: 0; }
 .balances > div + div { border-left: 1px solid rgba(255, 255, 255, 0.22); padding-left: 36px; }
 .balances label { font-size: 13px; color: #cfe0ff; display: block; }
-.amount { font-size: 34px; font-weight: 800; margin-top: 4px; white-space: nowrap; letter-spacing: -0.02em; }
+.amount { font-size: 34px; font-weight: 800; margin-top: 4px; white-space: nowrap; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
 .amount.pending-amt { color: #fde68a; }
 
 .actions { display: flex; gap: 12px; margin-top: 22px; position: relative; z-index: 2; flex-wrap: wrap; }
@@ -461,7 +461,7 @@ font-size: 13px;
 }
 .metric-row:last-of-type { border-bottom: 0; }
 .metric-row span { color: var(--muted); }
-.metric-row strong { color: var(--navy); }
+.metric-row strong { color: var(--navy); font-variant-numeric: tabular-nums; }
 .progress-track {
 height: 8px;
 background: #e6eeff;
@@ -526,6 +526,8 @@ color: var(--success-text);
 flex-shrink: 0;
 }
 .trans-icon.blue { background: #eaf0ff; color: var(--blue); }
+.trans-icon.warn { background: var(--warn-bg); color: var(--warn-text); }
+.trans-icon.danger { background: var(--danger-bg); color: var(--danger-text); }
 .trans-icon svg { width: 19px; height: 19px; stroke: currentColor; fill: none; stroke-width: 2; }
 .trans-detail { flex: 1; min-width: 0; }
 .trans-detail strong { display: block; font-size: 14px; color: var(--text); }
@@ -540,6 +542,7 @@ overflow-wrap: anywhere;
 white-space: nowrap;
 flex-shrink: 0;
 margin-left: auto;
+font-variant-numeric: tabular-nums;
 }
 .tx-status {
 display: inline-block;
@@ -554,35 +557,223 @@ text-transform: capitalize;
 .tx-pending, .tx-pending_approval { background: var(--warn-bg); color: var(--warn-text); }
 .tx-declined, .tx-rejected, .tx-failed { background: var(--danger-bg); color: var(--danger-text); }
 .tx-reversed { background: var(--purple-bg); color: var(--purple-text); }
-.positive { color: var(--success-text); font-weight: 700; font-size: 15px; }
-.negative { color: var(--text); font-weight: 700; font-size: 15px; }
+.positive { color: var(--success-text); font-weight: 700; font-size: 15px; font-variant-numeric: tabular-nums; }
+.negative { color: var(--text); font-weight: 700; font-size: 15px; font-variant-numeric: tabular-nums; }
 
-/* View All Transactions Cards */
-.tx-subview-list { display: grid; gap: 10px; }
+/* Upgraded Institutional Statement / View All Transactions */
+.statement-controls {
+display: flex;
+flex-direction: column;
+gap: 12px;
+margin-bottom: 16px;
+}
+.statement-search-row {
+display: flex;
+gap: 10px;
+align-items: center;
+flex-wrap: wrap;
+}
+.statement-search-box {
+flex: 1;
+min-width: 220px;
+height: 40px;
+border: 1px solid var(--border);
+border-radius: 11px;
+background: #f8faff;
+display: flex;
+align-items: center;
+padding: 0 12px;
+gap: 8px;
+color: var(--muted);
+}
+.statement-search-box svg { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 2; flex-shrink: 0; }
+.statement-search-box input {
+border: 0;
+outline: 0;
+background: transparent;
+width: 100%;
+font-size: 13px;
+color: var(--text);
+}
+.statement-toolbar-row {
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 10px;
+flex-wrap: wrap;
+}
+.statement-pills {
+display: flex;
+gap: 6px;
+flex-wrap: wrap;
+align-items: center;
+}
+.stmt-pill {
+border: 1px solid var(--border);
+background: #f8faff;
+color: var(--navy);
+padding: 6px 13px;
+border-radius: 999px;
+font-size: 12px;
+font-weight: 700;
+}
+.stmt-pill:hover { background: #e9effd; }
+.stmt-pill.active {
+background: var(--navy);
+color: #fff;
+border-color: var(--navy);
+}
+.statement-export-actions {
+display: flex;
+gap: 8px;
+flex-wrap: wrap;
+}
+.stmt-action-btn {
+border: 1px solid var(--border);
+background: #fff;
+color: var(--navy);
+padding: 6px 12px;
+border-radius: 9px;
+font-size: 12px;
+font-weight: 700;
+display: inline-flex;
+align-items: center;
+gap: 6px;
+}
+.stmt-action-btn:hover { background: #f3f7ff; border-color: #c2d4fa; }
+.stmt-action-btn svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 2; }
+
+.statement-overview-card {
+border: 1px solid var(--border);
+border-radius: 16px;
+background: linear-gradient(180deg, #fbfcff 0%, #f5f8ff 100%);
+padding: 16px 18px;
+margin-bottom: 18px;
+}
+.statement-overview-head {
+display: flex;
+justify-content: space-between;
+align-items: center;
+gap: 10px;
+flex-wrap: wrap;
+margin-bottom: 12px;
+}
+.statement-overview-head strong {
+font-size: 14px;
+color: var(--navy);
+}
+.statement-overview-head span {
+font-size: 12px;
+color: var(--muted);
+font-weight: 600;
+}
+.statement-metrics-grid {
+display: grid;
+grid-template-columns: repeat(3, minmax(0, 1fr));
+gap: 14px;
+padding-bottom: 12px;
+border-bottom: 1px solid #e3eaf8;
+}
+.stmt-metric-label {
+font-size: 12px;
+color: var(--muted);
+margin-bottom: 4px;
+}
+.stmt-metric-val {
+font-size: 18px;
+font-weight: 800;
+font-variant-numeric: tabular-nums;
+}
+.stmt-metric-val.inflow { color: var(--success-text); }
+.stmt-metric-val.outflow { color: var(--text); }
+.stmt-metric-val.net { color: var(--navy); }
+.statement-overview-foot {
+display: flex;
+justify-content: space-between;
+align-items: center;
+gap: 10px;
+flex-wrap: wrap;
+padding-top: 10px;
+font-size: 12px;
+}
+.statement-link-action {
+background: none;
+border: 0;
+padding: 0;
+color: var(--blue);
+font-weight: 700;
+font-size: 12px;
+display: inline-flex;
+align-items: center;
+gap: 5px;
+}
+.statement-link-action:hover { text-decoration: underline; }
+
+.stmt-month-group { margin-bottom: 18px; }
+.stmt-month-group:last-child { margin-bottom: 4px; }
+.stmt-month-header {
+display: flex;
+justify-content: space-between;
+align-items: center;
+font-size: 11px;
+font-weight: 800;
+letter-spacing: 0.06em;
+text-transform: uppercase;
+color: var(--muted);
+background: #f2f5fc;
+border: 1px solid #e4ebf9;
+border-radius: 9px;
+padding: 7px 12px;
+margin-bottom: 8px;
+}
+.tx-subview-list { display: grid; gap: 8px; }
 .tx-subview-row {
 display: flex;
 justify-content: space-between;
-align-items: flex-start;
+align-items: center;
 gap: 14px;
-padding: 14px 16px;
+padding: 13px 15px;
 border: 1px solid var(--border);
 border-radius: 14px;
-background: #fbfcff;
+background: #ffffff;
 cursor: pointer;
 }
-.tx-subview-row:hover { background: #f3f7ff; border-color: #c8d7f5; }
+.tx-subview-row:hover { background: #f6f9ff; border-color: #c8d7f5; }
+.tx-subview-left {
+display: flex;
+align-items: flex-start;
+gap: 12px;
+flex: 1;
+min-width: 0;
+}
+.stmt-tx-ico {
+width: 36px;
+height: 36px;
+border-radius: 10px;
+display: grid;
+place-items: center;
+flex-shrink: 0;
+margin-top: 1px;
+background: #eaf0ff;
+color: var(--blue);
+}
+.stmt-tx-ico.credit { background: var(--success-bg); color: var(--success-text); }
+.stmt-tx-ico.debit { background: #eef2ff; color: var(--navy); }
+.stmt-tx-ico.pending { background: var(--warn-bg); color: var(--warn-text); }
+.stmt-tx-ico.failed { background: var(--danger-bg); color: var(--danger-text); }
+.stmt-tx-ico svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 2.2; }
 .tx-subview-main { flex: 1; min-width: 0; }
 .tx-subview-title { font-size: 14px; font-weight: 700; color: var(--text); }
 .tx-subview-meta {
 font-size: 12px;
 color: var(--muted);
-margin-top: 4px;
+margin-top: 3px;
 overflow-wrap: anywhere;
 }
 .tx-subview-ref {
 font-size: 11px;
-color: var(--muted);
-margin-top: 6px;
+color: #64748b;
+margin-top: 4px;
 font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
 overflow-wrap: anywhere;
 }
@@ -590,13 +781,14 @@ overflow-wrap: anywhere;
 display: flex;
 flex-direction: column;
 align-items: flex-end;
-gap: 6px;
+gap: 5px;
 flex-shrink: 0;
 white-space: nowrap;
 }
 @media (max-width: 680px) {
+.statement-metrics-grid { grid-template-columns: 1fr; gap: 10px; }
 .tx-subview-row { flex-direction: column; align-items: stretch; gap: 10px; padding: 13px 14px; }
-.tx-subview-side { flex-direction: row; align-items: center; justify-content: space-between; }
+.tx-subview-side { flex-direction: row; align-items: center; justify-content: space-between; padding-top: 6px; border-top: 1px dashed #edf1fa; }
 }
 
 /* Promo / Customer Support Card */
@@ -1199,9 +1391,9 @@ font-weight: 700;
 }
 @media print {
 body * { visibility: hidden; }
-#receiptModal, #receiptModal * { visibility: visible; }
+#receiptModal, #receiptModal *, #subviewCard, #subviewCard * { visibility: visible; }
 #receiptModal { position: fixed; inset: 0; background: #fff; }
-#receiptModal .no-print { display: none !important; }
+#receiptModal .no-print, #subviewCard .no-print { display: none !important; }
 }
 </style>
 </head>
@@ -1437,7 +1629,7 @@ Log Out
 
 <!-- Subview Panel -->
 <section class="subview-card" id="subviewCard">
-<div class="trans-head">
+<div class="trans-head no-print">
 <h2 id="subviewTitle">Section View</h2>
 <button type="button" class="link-btn" onclick="navigate('Account Overview', document.querySelector('[data-nav=&quot;Account Overview&quot;]'))">← Back to Overview</button>
 </div>
@@ -1927,6 +2119,12 @@ minute: "2-digit"
 });
 }
 
+function formatMonthYearGroup(isoOrLocal) {
+const d = isoOrLocal ? new Date(isoOrLocal) : new Date();
+if (Number.isNaN(d.getTime())) return "OTHER ACTIVITY";
+return d.toLocaleString("en-US", { month: "long", year: "numeric" }).toUpperCase();
+}
+
 function toDatetimeLocalValue(isoOrLocal) {
 const d = isoOrLocal ? new Date(isoOrLocal) : new Date();
 const valid = Number.isNaN(d.getTime()) ? new Date() : d;
@@ -2017,6 +2215,10 @@ let profilesByIdCache = {};
 let realtimeChannel = null;
 let supportRealtimeChannel = null;
 let inspectedCustomerId = null;
+
+/* Statement / Transactions Subview Filter State */
+let statementCategoryFilter = "all"; // all | incoming | outgoing | pending | failed
+let statementSearchQuery = "";
 
 /* Live Support Chat State */
 let supportMessagesCache = [];
@@ -2796,12 +2998,16 @@ const subviewCard = document.getElementById("subviewCard");
 const subviewTitle = document.getElementById("subviewTitle");
 const subviewBody = document.getElementById("subviewBody");
 
-function getFilteredTransactionsForUser() {
-const filterTerm = (document.getElementById("search").value || "").toLowerCase().trim();
+function getBaseTransactionsForActiveScope() {
 const activeAcct = getActiveAccount();
-const baseList = currentRole === "admin"
+return currentRole === "admin"
 ? (portalState.transactions || [])
 : (portalState.transactions || []).filter((tx) => !activeAcct || tx.accountId === activeAcct.id);
+}
+
+function getFilteredTransactionsForUser() {
+const filterTerm = (document.getElementById("search").value || "").toLowerCase().trim();
+const baseList = getBaseTransactionsForActiveScope();
 
 return baseList.filter((tx) => {
 if (!filterTerm) return true;
@@ -2809,6 +3015,218 @@ return `${tx.title || ""} ${tx.description || ""} ${tx.recipientName || ""} ${tx
 .toLowerCase()
 .includes(filterTerm);
 });
+}
+
+function getStatementFilteredTransactions() {
+const topSearch = (document.getElementById("search").value || "").toLowerCase().trim();
+const stmtSearch = (statementSearchQuery || "").toLowerCase().trim();
+const combinedQuery = [topSearch, stmtSearch].filter(Boolean).join(" ");
+
+return getBaseTransactionsForActiveScope().filter((tx) => {
+const st = String(tx.status || "pending").toLowerCase();
+const isSettled = st === "completed" || st === "approved";
+const isPending = st === "pending" || st === "pending_approval";
+const isFailed = ["declined", "rejected", "failed", "reversed"].includes(st);
+
+if (statementCategoryFilter === "incoming" && !(tx.direction === "credit" && isSettled)) return false;
+if (statementCategoryFilter === "outgoing" && !(tx.direction === "debit" && isSettled)) return false;
+if (statementCategoryFilter === "pending" && !isPending) return false;
+if (statementCategoryFilter === "failed" && !isFailed) return false;
+
+if (!combinedQuery) return true;
+const hay = `${tx.title || ""} ${tx.description || ""} ${tx.recipientName || ""} ${tx.accountNumber || ""} ${tx.accountName || ""} ${tx.reference || ""} ${tx.category || ""} ${st} ${formatDateTimeDisplay(tx.date)}`.toLowerCase();
+return combinedQuery.split(/\s+/).every((part) => hay.includes(part));
+});
+}
+
+function setStatementCategory(cat) {
+statementCategoryFilter = cat;
+renderSubviewContent("Transactions");
+}
+
+function onStatementSearchInput(val) {
+statementSearchQuery = val || "";
+renderStatementResultsOnly();
+}
+
+function exportTransactionsCsv() {
+const rows = getStatementFilteredTransactions();
+if (!rows.length) {
+notice("No transactions to export for the current filter.");
+return;
+}
+const headers = ["Date & Time", "Counterparty / Title", "Description", "Direction", "Amount (EUR)", "Status", "Reference", "Account Number"];
+const csvLines = [
+headers.join(","),
+...rows.map((tx) => {
+const sign = tx.direction === "credit" ? "" : "-";
+const amt = `${sign}${Number(tx.amount || 0).toFixed(2)}`;
+const cells = [
+formatDateTimeDisplay(tx.date),
+tx.recipientName || tx.title || "",
+tx.description || tx.title || "",
+tx.direction,
+amt,
+String(tx.status || "pending"),
+tx.reference || tx.id || "",
+tx.accountNumber || ""
+].map((v) => `"${String(v ?? "").replaceAll('"', '""')}"`);
+return cells.join(",");
+})
+];
+const blob = new Blob([csvLines.join("\n")], { type: "text/csv;charset=utf-8;" });
+const url = URL.createObjectURL(blob);
+const a = document.createElement("a");
+a.href = url;
+a.download = `mateo-wizink-statement-${new Date().toISOString().slice(0, 10)}.csv`;
+document.body.appendChild(a);
+a.click();
+document.body.removeChild(a);
+URL.revokeObjectURL(url);
+notice(`Exported ${rows.length} transaction(s) to CSV`);
+}
+
+function buildStatementOverviewHtml(rows) {
+const settledCredits = rows
+.filter((tx) => tx.direction === "credit" && ["completed", "approved"].includes(String(tx.status).toLowerCase()))
+.reduce((s, tx) => s + (Number(tx.amount) || 0), 0);
+
+const settledDebits = rows
+.filter((tx) => tx.direction === "debit" && ["completed", "approved"].includes(String(tx.status).toLowerCase()))
+.reduce((s, tx) => s + (Number(tx.amount) || 0), 0);
+
+const netFlow = settledCredits - settledDebits;
+const periodLabel = rows.length ? formatMonthYearGroup(rows[0].date) : new Date().toLocaleString("en-US", { month: "short", year: "numeric" }).toUpperCase();
+
+return `
+<div class="statement-overview-card">
+<div class="statement-overview-head">
+<strong>${escapeHtml(periodLabel)} Overview</strong>
+<span>${rows.length} matching item(s) · Net Balance: ${formatEur(portalState.currentBalance)}</span>
+</div>
+<div class="statement-metrics-grid">
+<div>
+<div class="stmt-metric-label">Inflow</div>
+<div class="stmt-metric-val inflow">+${formatEur(settledCredits)}</div>
+</div>
+<div>
+<div class="stmt-metric-label">Outflow</div>
+<div class="stmt-metric-val outflow">-${formatEur(settledDebits)}</div>
+</div>
+<div>
+<div class="stmt-metric-label">Net Activity</div>
+<div class="stmt-metric-val net">${netFlow >= 0 ? "+" : "-"}${formatEur(Math.abs(netFlow))}</div>
+</div>
+</div>
+<div class="statement-overview-foot">
+<button type="button" class="statement-link-action" onclick="window.print()">
+<span>↓ Download statement</span>
+</button>
+<span style="color:var(--muted)">Available: ${formatEur(portalState.availableBalance)}</span>
+</div>
+</div>
+`;
+}
+
+function buildGroupedTransactionsHtml(rows) {
+if (!rows.length) {
+return `
+<div class="tx-subview-row" style="cursor:default">
+<div class="tx-subview-left">
+<div class="tx-subview-main">
+<div class="tx-subview-title">No transactions match this filter</div>
+<div class="tx-subview-meta">Try clearing your search or switching to "All".</div>
+</div>
+</div>
+</div>
+`;
+}
+
+const groupsMap = new Map();
+for (const tx of rows) {
+const groupKey = formatMonthYearGroup(tx.date);
+if (!groupsMap.has(groupKey)) groupsMap.set(groupKey, []);
+groupsMap.get(groupKey).push(tx);
+}
+
+return Array.from(groupsMap.entries()).map(([monthLabel, groupRows]) => {
+const itemsHtml = groupRows.map((tx) => {
+const isCredit = tx.direction === "credit";
+const st = String(tx.status || "pending").toLowerCase();
+const isSettled = st === "completed" || st === "approved";
+const isPending = st === "pending" || st === "pending_approval";
+const isFailed = ["declined", "rejected", "failed", "reversed"].includes(st);
+
+const primaryTitle = tx.recipientName && tx.recipientName.trim()
+? tx.recipientName.trim()
+: (tx.title || tx.description || "Account Transaction");
+
+const secondaryTitle = primaryTitle !== (tx.title || tx.description)
+? (tx.title || tx.description)
+: "";
+
+const statusLabel = isSettled
+? (isCredit ? "Settled Inflow" : "Completed")
+: st.replaceAll("_", " ").replace(/\b\w/g, (c) => c.toUpperCase());
+
+const metaParts = [statusLabel];
+if (secondaryTitle) metaParts.push(secondaryTitle);
+if (tx.reference && tx.reference !== "N/A") metaParts.push(`Ref: ${tx.reference}`);
+if (tx.accountNumber) metaParts.push(tx.accountNumber);
+
+let icoClass = isCredit ? "credit" : "debit";
+let icoSvg = isCredit
+? `<svg viewBox="0 0 24 24"><polyline points="17 17 7 7"/><polyline points="17 7 7 7 7 17"/></svg>`
+: `<svg viewBox="0 0 24 24"><polyline points="7 17 17 7"/><polyline points="7 7 17 7 17 17"/></svg>`;
+
+if (isPending) {
+icoClass = "pending";
+icoSvg = `<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>`;
+} else if (isFailed) {
+icoClass = "failed";
+icoSvg = `<svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>`;
+}
+
+const showStatusBadge = !isSettled;
+const badgeHtml = showStatusBadge
+? `<span class="status-pill status-${escapeHtml(st)}">${escapeHtml(st.replaceAll("_", " "))}</span>`
+: "";
+
+return `
+<div class="tx-subview-row" onclick="openReceiptModal('${escapeHtml(tx.id)}')">
+<div class="tx-subview-left">
+<div class="stmt-tx-ico ${icoClass}" aria-hidden="true">${icoSvg}</div>
+<div class="tx-subview-main">
+<div class="tx-subview-title">${escapeHtml(primaryTitle)}</div>
+<div class="tx-subview-meta">${escapeHtml(metaParts.join(" · "))}</div>
+<div class="tx-subview-ref">${escapeHtml(formatDateTimeDisplay(tx.date))}</div>
+</div>
+</div>
+<div class="tx-subview-side">
+<span class="tx-amount ${isCredit ? "positive" : "negative"}">${isCredit ? "+" : "-"}${formatEur(tx.amount)}</span>
+${badgeHtml}
+</div>
+</div>
+`;
+}).join("");
+
+return `
+<div class="stmt-month-group">
+<div class="stmt-month-header">
+<span>${escapeHtml(monthLabel)}</span>
+<span>${groupRows.length} item${groupRows.length === 1 ? "" : "s"}</span>
+</div>
+<div class="tx-subview-list">${itemsHtml}</div>
+</div>
+`;
+}).join("");
+}
+
+function renderStatementResultsOnly() {
+const container = document.getElementById("statementFeedContainer");
+if (!container) return;
+const rows = getStatementFilteredTransactions();
+container.innerHTML = buildStatementOverviewHtml(rows) + buildGroupedTransactionsHtml(rows);
 }
 
 function updateCashFlowInsights() {
@@ -2868,21 +3286,35 @@ overviewList.innerHTML = `<div class="transaction" style="cursor:default"><div c
 } else {
 overviewList.innerHTML = visibleTxs.slice(0, 6).map((tx) => {
 const isCredit = tx.direction === "credit";
-const statusClass = "tx-" + String(tx.status || "pending").toLowerCase();
+const st = String(tx.status || "pending").toLowerCase();
+const statusClass = "tx-" + st;
+const isPending = st === "pending" || st === "pending_approval";
+const isFailed = ["declined", "rejected", "failed", "reversed"].includes(st);
 const acctNumText = tx.accountNumber ? ` (${tx.accountNumber})` : "";
 const subtitle = tx.recipientName
 ? `Counterparty: ${tx.recipientName}${acctNumText} · ${formatDateTimeDisplay(tx.date)}`
 : `${tx.accountName} · ${formatDateTimeDisplay(tx.date)}`;
-const iconSvg = isCredit
+
+let icoClass = isCredit ? "" : "blue";
+let iconSvg = isCredit
 ? `<svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg>`
 : `<svg viewBox="0 0 24 24"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>`;
+
+if (isPending) {
+icoClass = "warn";
+iconSvg = `<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>`;
+} else if (isFailed) {
+icoClass = "danger";
+iconSvg = `<svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>`;
+}
+
 return `
 <div class="transaction" onclick="openReceiptModal('${escapeHtml(tx.id)}')" title="Click to view receipt">
-<div class="trans-icon ${isCredit ? "" : "blue"}">${iconSvg}</div>
+<div class="trans-icon ${icoClass}">${iconSvg}</div>
 <div class="trans-detail">
 <strong>${escapeHtml(tx.title || "Transaction")}</strong>
 <small>${escapeHtml(subtitle)}</small>
-<span class="tx-status ${statusClass}">${escapeHtml(tx.status || "pending")}</span>
+<span class="tx-status ${statusClass}">${escapeHtml(st.replaceAll("_", " "))}</span>
 </div>
 <span class="tx-amount ${isCredit ? "positive" : "negative"}">${isCredit ? "+" : "-"}${formatEur(tx.amount)}</span>
 </div>
@@ -2937,37 +3369,38 @@ function renderSubviewContent(sectionName) {
 subviewTitle.textContent = sectionName;
 
 if (sectionName === "Transactions") {
-const rows = getFilteredTransactionsForUser();
+const pills = [
+{ key: "all", label: "All" },
+{ key: "incoming", label: "Incoming" },
+{ key: "outgoing", label: "Outgoing" },
+{ key: "pending", label: "Pending" },
+{ key: "failed", label: "Failed" }
+];
+
 subviewBody.innerHTML = `
-<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px">
-<span style="color:var(--muted);font-size:13px">Showing ${rows.length} ledger transaction(s). Tap any item to view its receipt.</span>
-<button type="button" class="btn-primary" onclick="openTransferModal('transfer')">+ New Transfer / Payment</button>
+<div class="statement-controls no-print">
+<div class="statement-search-row">
+<div class="statement-search-box">
+<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+<input type="text" id="statementLocalSearch" value="${escapeHtml(statementSearchQuery)}" placeholder="Search transactions, counterparties, refs..." oninput="onStatementSearchInput(this.value)">
 </div>
-<div class="tx-subview-list">
-${rows.length ? rows.map((tx) => {
-const isCredit = tx.direction === "credit";
-const st = String(tx.status || "pending").toLowerCase();
-const acctNumText = tx.accountNumber ? ` (${tx.accountNumber})` : "";
-const partyLine = tx.recipientName
-? `Counterparty: ${tx.recipientName}${acctNumText}`
-: `Account: ${tx.accountName || "Primary EUR"}`;
-return `
-<div class="tx-subview-row" onclick="openReceiptModal('${escapeHtml(tx.id)}')">
-<div class="tx-subview-main">
-<div class="tx-subview-title">${escapeHtml(tx.title || "Transaction")}</div>
-<div class="tx-subview-meta">${escapeHtml(partyLine)}</div>
-<div class="tx-subview-meta">${escapeHtml(formatDateTimeDisplay(tx.date))}</div>
-<div class="tx-subview-ref">Ref: ${escapeHtml(tx.reference || tx.id)}</div>
+<button type="button" class="btn-primary" onclick="openTransferModal('transfer')">+ New Transfer</button>
 </div>
-<div class="tx-subview-side">
-<span class="tx-amount ${isCredit ? "positive" : "negative"}">${isCredit ? "+" : "-"}${formatEur(tx.amount)}</span>
-<span class="status-pill status-${escapeHtml(st)}">${escapeHtml(tx.status || "pending")}</span>
+<div class="statement-toolbar-row">
+<div class="statement-pills">
+${pills.map((p) => `<button type="button" class="stmt-pill ${statementCategoryFilter === p.key ? "active" : ""}" onclick="setStatementCategory('${p.key}')">${escapeHtml(p.label)}</button>`).join("")}
+</div>
+<div class="statement-export-actions">
+<button type="button" class="stmt-action-btn" onclick="exportTransactionsCsv()">
+<svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+Export
+</button>
 </div>
 </div>
+</div>
+<div id="statementFeedContainer"></div>
 `;
-}).join("") : `<div class="tx-subview-row" style="cursor:default"><div class="tx-subview-main"><div class="tx-subview-title">No transactions found</div></div></div>`}
-</div>
-`;
+renderStatementResultsOnly();
 return;
 }
 
