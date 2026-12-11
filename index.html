@@ -1197,6 +1197,147 @@ box-shadow: 0 0 0 3px rgba(7, 85, 219, 0.12);
 }
 .modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px; flex-wrap: wrap; }
 
+/* Institutional 4-Digit Transaction Security PIN Setup & Authorization Modal */
+.pin-security-card {
+border: 1px solid var(--border);
+border-radius: 16px;
+padding: 18px;
+background: #f8faff;
+margin-top: 18px;
+}
+.pin-security-head {
+display: flex;
+justify-content: space-between;
+align-items: center;
+gap: 10px;
+margin-bottom: 6px;
+}
+.pin-grid-inputs {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+gap: 12px;
+margin-top: 10px;
+}
+.pin-auth-modal-card {
+width: 100%;
+max-width: 410px;
+background: #ffffff;
+border-radius: 18px;
+overflow: hidden;
+box-shadow: 0 24px 64px rgba(6, 20, 61, 0.34);
+border: 1px solid #cbd8f6;
+}
+.pin-auth-topbar {
+background: linear-gradient(125deg, var(--navy), var(--blue));
+color: #fff;
+padding: 12px 18px;
+display: flex;
+justify-content: space-between;
+align-items: center;
+}
+.pin-auth-topbar strong { font-size: 13.5px; letter-spacing: 0.02em; }
+.pin-auth-topbar span { font-size: 10px; font-weight: 800; letter-spacing: 0.14em; color: #bfe0ff; }
+.pin-auth-body { padding: 20px; }
+.pin-auth-summary {
+background: #f4f7ff;
+border: 1px solid #dbe6fd;
+border-radius: 12px;
+padding: 12px 14px;
+margin-bottom: 16px;
+}
+.pin-auth-summary-grid {
+display: grid;
+grid-template-columns: 1.2fr 0.8fr;
+gap: 10px;
+padding-bottom: 9px;
+border-bottom: 1px solid #dbe6fd;
+}
+.pin-auth-lbl {
+font-size: 10px;
+font-weight: 800;
+letter-spacing: 0.07em;
+color: var(--muted);
+text-transform: uppercase;
+}
+.pin-auth-val {
+font-size: 13.5px;
+font-weight: 800;
+color: var(--navy);
+margin-top: 2px;
+font-variant-numeric: tabular-nums;
+}
+.pin-auth-sub { font-size: 11px; color: var(--muted); margin-top: 1px; }
+.pin-auth-meta { padding-top: 8px; font-size: 11.5px; color: #334155; font-weight: 600; }
+.pin-boxes-panel {
+border: 1px solid var(--border);
+border-radius: 12px;
+padding: 14px;
+text-align: center;
+background: #fff;
+margin-bottom: 12px;
+}
+.pin-boxes-row {
+display: flex;
+justify-content: center;
+gap: 10px;
+margin: 12px 0 10px;
+}
+.wizink-pin-digit {
+width: 48px;
+height: 52px;
+border: 1.5px solid #cbd8f6;
+border-radius: 10px;
+text-align: center;
+font-size: 22px;
+font-weight: 800;
+color: var(--navy);
+background: #fff;
+font-variant-numeric: tabular-nums;
+}
+.wizink-pin-digit:focus {
+outline: none;
+border-color: var(--blue);
+box-shadow: 0 0 0 3px rgba(7, 85, 219, 0.14);
+}
+.wizink-pin-digit.is-error {
+border-color: #c62828;
+background: #fde8e8;
+}
+.pin-links-row {
+display: flex;
+justify-content: space-between;
+padding: 0 14px;
+font-size: 12px;
+}
+.pin-link-btn {
+background: none;
+border: 0;
+padding: 0;
+color: var(--blue);
+font-weight: 600;
+text-decoration: underline;
+text-underline-offset: 2px;
+font-size: 12px;
+}
+.pin-error-banner {
+background: var(--danger-bg);
+color: var(--danger-text);
+border-radius: 10px;
+padding: 9px 12px;
+font-size: 12.5px;
+font-weight: 600;
+margin-bottom: 12px;
+display: none;
+}
+.pin-auth-footer {
+background: #f8faff;
+border-top: 1px solid var(--border);
+padding: 9px 16px;
+font-size: 11px;
+color: var(--muted);
+text-align: center;
+}
+
 /* Customer Profile Inspector */
 .profile-summary-grid {
 display: grid;
@@ -1487,7 +1628,7 @@ Admin Panel
 </div>
 <strong>Your security<br>is our priority</strong>
 <p>Bank with confidence.</p>
-<a href="#" onclick="event.preventDefault(); notice('256-bit TLS encryption and Supabase Row-Level Security (RLS) are active.')">Learn more →</a>
+<a href="#" onclick="event.preventDefault(); notice('256-bit TLS encryption, 4-digit Transaction PINs, and Supabase RLS are active.')">Learn more →</a>
 </div>
 
 <div class="logout">
@@ -1833,7 +1974,10 @@ Welcome to Mateo WiZink Bank Support. Send a message below and a specialist will
 <h3 id="inspectorTitle">Customer Profile</h3>
 <p id="inspectorSubtitle">Inspect accounts, view all transactions, and create a new transaction for this customer.</p>
 </div>
+<div style="display:flex;gap:8px;flex-wrap:wrap">
+<button type="button" class="btn-secondary" id="inspectorResetPinBtn">Reset Customer PIN</button>
 <button type="button" class="btn-secondary" onclick="closeModal('customerProfileModal')">✕ Close</button>
+</div>
 </div>
 
 <div class="profile-summary-grid" id="inspectorSummaryGrid"></div>
@@ -1941,9 +2085,68 @@ Welcome to Mateo WiZink Bank Support. Send a message below and a specialist will
 
 <div class="modal-actions">
 <button type="button" class="btn-secondary" onclick="closeModal('transferModal')">Cancel</button>
-<button type="submit" class="btn-primary">Submit Transaction</button>
+<button type="submit" class="btn-primary">Continue to PIN Authorization</button>
 </div>
 </form>
+</div>
+</div>
+
+<!-- Institutional 4-Digit Transaction Security PIN Authorization Modal -->
+<div class="modal-backdrop" id="txPinAuthModal">
+<div class="pin-auth-modal-card">
+<div class="pin-auth-topbar">
+<strong>Mateo WiZink Bank</strong>
+<span>TRANSACTION AUTHORIZATION</span>
+</div>
+<div class="pin-auth-body">
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+<h3 style="margin:0;font-size:17px;color:var(--navy)">🔒 Enter Transaction PIN</h3>
+<button type="button" class="btn-secondary" style="padding:4px 9px" onclick="closeTxPinModal()">✕</button>
+</div>
+
+<div class="pin-auth-summary">
+<div class="pin-auth-summary-grid">
+<div>
+<div class="pin-auth-lbl">RECIPIENT</div>
+<div class="pin-auth-val" id="wizinkPinRecipient">—</div>
+<div class="pin-auth-sub" id="wizinkPinAccount">—</div>
+</div>
+<div>
+<div class="pin-auth-lbl">AMOUNT</div>
+<div class="pin-auth-val" id="wizinkPinAmount">€0.00 EUR</div>
+</div>
+</div>
+<div class="pin-auth-meta" id="wizinkPinMeta">Outgoing Transfer • Settlement: Compliance Review</div>
+</div>
+
+<div class="pin-boxes-panel">
+<p style="font-size:12.5px;color:#334155;margin:0;font-weight:500">For security, please enter your 4-digit Transaction PIN to authorize this transfer.</p>
+<div class="pin-boxes-row" id="wizinkPinDigitsGroup">
+<input type="password" inputmode="numeric" maxlength="1" class="wizink-pin-digit" aria-label="Digit 1">
+<input type="password" inputmode="numeric" maxlength="1" class="wizink-pin-digit" aria-label="Digit 2">
+<input type="password" inputmode="numeric" maxlength="1" class="wizink-pin-digit" aria-label="Digit 3">
+<input type="password" inputmode="numeric" maxlength="1" class="wizink-pin-digit" aria-label="Digit 4">
+</div>
+<div class="pin-links-row">
+<button type="button" class="pin-link-btn" id="wizinkGoToPinSetupBtn">Forgot / Set PIN?</button>
+<button type="button" class="pin-link-btn" id="wizinkTogglePinMaskBtn">Show characters</button>
+</div>
+</div>
+
+<div id="wizinkPinErrorBox" class="pin-error-banner"></div>
+
+<p style="font-size:11px;color:var(--muted);line-height:1.45;margin:0 0 14px">
+PIN verification protects your account from unauthorized transfers. Three failed attempts will temporarily restrict online transactions.
+</p>
+
+<div style="display:grid;grid-template-columns:1fr 1.25fr;gap:10px">
+<button type="button" class="btn-secondary" style="padding:11px" onclick="closeTxPinModal()">Cancel Transfer</button>
+<button type="button" class="btn-primary" id="wizinkAuthorizePinBtn" style="background:var(--navy);padding:11px" disabled>🔒 Authorize Transfer</button>
+</div>
+</div>
+<div class="pin-auth-footer">
+Security: Two-Factor Ledger Authorized • Mateo WiZink Bank
+</div>
 </div>
 </div>
 
@@ -2215,6 +2418,217 @@ let profilesByIdCache = {};
 let realtimeChannel = null;
 let supportRealtimeChannel = null;
 let inspectedCustomerId = null;
+
+/* Per-Customer 4-Digit Transaction PIN & Customer-Only Auto Sign-Out State */
+let customerHasPin = false;
+let wizinkPinMasked = true;
+let pendingPinAuthorizedCallback = null;
+
+const CUSTOMER_INACTIVITY_LIMIT_MS = 3 * 60 * 1000;
+let customerInactivityTimer = null;
+let lastCustomerActivityAt = Date.now();
+
+function stopCustomerInactivityTimer() {
+if (customerInactivityTimer) {
+clearTimeout(customerInactivityTimer);
+customerInactivityTimer = null;
+}
+}
+
+async function autoSignOutCustomer() {
+stopCustomerInactivityTimer();
+if (!currentUserId || currentRole === "admin") return;
+closeTxPinModal();
+await signOutUser();
+loginNotice.textContent = "";
+loginError.textContent = "Your session automatically signed out after 3 minutes of inactivity.";
+}
+
+function resetCustomerInactivityTimer() {
+if (!currentUserId || currentRole === "admin") {
+stopCustomerInactivityTimer();
+return;
+}
+stopCustomerInactivityTimer();
+lastCustomerActivityAt = Date.now();
+customerInactivityTimer = setTimeout(() => {
+autoSignOutCustomer().catch(() => {});
+}, CUSTOMER_INACTIVITY_LIMIT_MS);
+}
+
+["pointerdown", "keydown", "touchstart", "scroll"].forEach((evt) => {
+document.addEventListener(evt, () => {
+if (currentUserId && currentRole !== "admin") {
+resetCustomerInactivityTimer();
+}
+}, { passive: true });
+});
+
+document.addEventListener("visibilitychange", () => {
+if (document.visibilityState === "visible" && currentUserId && currentRole !== "admin") {
+if (Date.now() - lastCustomerActivityAt >= CUSTOMER_INACTIVITY_LIMIT_MS) {
+autoSignOutCustomer().catch(() => {});
+} else {
+resetCustomerInactivityTimer();
+}
+}
+});
+
+async function refreshCustomerPinStatus() {
+if (!currentUserId || currentRole === "admin") {
+customerHasPin = false;
+return false;
+}
+try {
+const { data, error } = await mateoClient.rpc("has_transaction_pin");
+customerHasPin = !error && data === true;
+} catch {
+customerHasPin = false;
+}
+const badge = document.getElementById("settingsPinStatusBadge");
+const currentWrap = document.getElementById("settingsCurrentPinWrap");
+const submitBtn = document.getElementById("settingsSavePinBtn");
+if (badge) {
+badge.textContent = customerHasPin ? "Active" : "Not Set";
+badge.className = `status-pill ${customerHasPin ? "status-approved" : "status-pending"}`;
+}
+if (currentWrap) {
+currentWrap.style.display = customerHasPin ? "block" : "none";
+}
+if (submitBtn) {
+submitBtn.textContent = customerHasPin ? "Update Security PIN" : "Create Security PIN";
+}
+return customerHasPin;
+}
+
+const wizinkPinInputs = Array.from(document.querySelectorAll(".wizink-pin-digit"));
+
+function resetTxPinModal() {
+wizinkPinInputs.forEach((inp) => {
+inp.value = "";
+inp.classList.remove("is-error");
+inp.type = wizinkPinMasked ? "password" : "text";
+});
+const errBox = document.getElementById("wizinkPinErrorBox");
+if (errBox) {
+errBox.textContent = "";
+errBox.style.display = "none";
+}
+const authBtn = document.getElementById("wizinkAuthorizePinBtn");
+if (authBtn) {
+authBtn.disabled = true;
+authBtn.textContent = "🔒 Authorize Transfer";
+}
+}
+
+function closeTxPinModal() {
+const modal = document.getElementById("txPinAuthModal");
+if (modal) modal.style.display = "none";
+pendingPinAuthorizedCallback = null;
+resetTxPinModal();
+}
+
+function openTxPinModal({ recipient, accountText, amount, metaLabel, onAuthorized }) {
+document.getElementById("wizinkPinRecipient").textContent = recipient;
+document.getElementById("wizinkPinAccount").textContent = accountText;
+document.getElementById("wizinkPinAmount").textContent = `${formatEur(amount)} EUR`;
+document.getElementById("wizinkPinMeta").textContent = metaLabel;
+pendingPinAuthorizedCallback = onAuthorized;
+resetTxPinModal();
+openModal("txPinAuthModal");
+if (wizinkPinInputs[0]) wizinkPinInputs[0].focus();
+}
+
+wizinkPinInputs.forEach((inp, idx) => {
+inp.addEventListener("input", (e) => {
+e.target.value = e.target.value.replace(/\D/g, "").slice(-1);
+wizinkPinInputs.forEach((i) => i.classList.remove("is-error"));
+const errBox = document.getElementById("wizinkPinErrorBox");
+if (errBox) errBox.style.display = "none";
+if (e.target.value && idx < wizinkPinInputs.length - 1) {
+wizinkPinInputs[idx + 1].focus();
+}
+const code = wizinkPinInputs.map((i) => i.value).join("");
+document.getElementById("wizinkAuthorizePinBtn").disabled = code.length !== 4;
+});
+
+inp.addEventListener("keydown", (e) => {
+if (e.key === "Backspace" && !inp.value && idx > 0) {
+wizinkPinInputs[idx - 1].focus();
+}
+if (e.key === "Enter" && !document.getElementById("wizinkAuthorizePinBtn").disabled) {
+document.getElementById("wizinkAuthorizePinBtn").click();
+}
+});
+
+inp.addEventListener("paste", (e) => {
+e.preventDefault();
+const pasted = (e.clipboardData || window.clipboardData).getData("text").replace(/\D/g, "").slice(0, 4);
+pasted.split("").forEach((digit, i) => {
+if (wizinkPinInputs[i]) wizinkPinInputs[i].value = digit;
+});
+const focusIdx = Math.min(pasted.length, wizinkPinInputs.length - 1);
+if (wizinkPinInputs[focusIdx]) wizinkPinInputs[focusIdx].focus();
+document.getElementById("wizinkAuthorizePinBtn").disabled = pasted.length !== 4;
+});
+});
+
+document.getElementById("wizinkTogglePinMaskBtn").addEventListener("click", () => {
+wizinkPinMasked = !wizinkPinMasked;
+wizinkPinInputs.forEach((inp) => { inp.type = wizinkPinMasked ? "password" : "text"; });
+document.getElementById("wizinkTogglePinMaskBtn").textContent = wizinkPinMasked ? "Show characters" : "Hide characters";
+});
+
+document.getElementById("wizinkGoToPinSetupBtn").addEventListener("click", () => {
+closeTxPinModal();
+navigate("Settings", document.querySelector('[data-nav="Settings"]'));
+notice("Create or update your 4-digit Transaction Security PIN below.");
+});
+
+document.getElementById("wizinkAuthorizePinBtn").addEventListener("click", async () => {
+const enteredPin = wizinkPinInputs.map((i) => i.value).join("");
+if (enteredPin.length !== 4 || !pendingPinAuthorizedCallback) return;
+
+const btn = document.getElementById("wizinkAuthorizePinBtn");
+btn.disabled = true;
+btn.textContent = "Verifying PIN…";
+
+try {
+const { data: valid, error } = await mateoClient.rpc("verify_customer_pin", {
+p_pin: enteredPin
+});
+if (error) throw error;
+if (!valid) throw new Error("Incorrect 4-digit Transaction PIN.");
+
+const callback = pendingPinAuthorizedCallback;
+closeTxPinModal();
+await callback();
+} catch (err) {
+wizinkPinInputs.forEach((i) => i.classList.add("is-error"));
+const errBox = document.getElementById("wizinkPinErrorBox");
+if (errBox) {
+errBox.textContent = err.message || "Incorrect security PIN. Please try again.";
+errBox.style.display = "block";
+}
+btn.textContent = "🔒 Authorize Transfer";
+btn.disabled = false;
+if (wizinkPinInputs[0]) wizinkPinInputs[0].focus();
+}
+});
+
+async function resetCustomerPinByAdmin(profileId, label) {
+if (currentRole !== "admin") return;
+const ok = window.confirm(`Reset the 4-digit Transaction PIN for "${label}"? They will be required to create a new PIN before their next transfer.`);
+if (!ok) return;
+const { error } = await mateoClient.rpc("admin_reset_customer_pin", {
+p_user_id: profileId
+});
+if (error) {
+notice(`PIN reset failed: ${error.message}`);
+return;
+}
+notice(`Transaction PIN cleared for ${label}`);
+}
 
 /* Statement / Transactions Subview Filter State */
 let statementCategoryFilter = "all"; // all | incoming | outgoing | pending | failed
@@ -3494,7 +3908,7 @@ return;
 
 if (sectionName === "Payments") {
 subviewBody.innerHTML = `
-<p style="color:var(--muted);margin-bottom:16px;font-size:14px">Initiate a EUR payment or internal transfer. All outgoing customer transfers require Account Name, Account Number, Amount, and Description.</p>
+<p style="color:var(--muted);margin-bottom:16px;font-size:14px">Initiate a EUR payment or internal transfer. All outgoing customer transfers require Account Name, Account Number, Amount, Description, and your 4-digit Transaction Security PIN.</p>
 <div style="display:flex;gap:10px;flex-wrap:wrap">
 <button type="button" class="btn-primary" onclick="openTransferModal('send')">Send Money</button>
 <button type="button" class="btn-secondary" style="padding:10px 16px" onclick="openTransferModal('payment')">Make a Payment</button>
@@ -3505,10 +3919,87 @@ return;
 }
 
 if (sectionName === "Settings") {
+const pinSectionHtml = currentRole === "admin" ? "" : `
+<div class="pin-security-card">
+<div class="pin-security-head">
+<strong style="font-size:15px;color:var(--navy)">Transaction Security PIN</strong>
+<span id="settingsPinStatusBadge" class="status-pill ${customerHasPin ? "status-approved" : "status-pending"}">${customerHasPin ? "Active" : "Not Set"}</span>
+</div>
+<p style="margin:0 0 10px;font-size:13px;color:var(--muted)">Required before authorizing outgoing transfers or bill payments.</p>
+<form id="settingsPinSetupForm" autocomplete="off">
+<div id="settingsCurrentPinWrap" class="field-group" style="display:${customerHasPin ? "block" : "none"};max-width:220px">
+<label for="settingsCurrentPinInput">Current 4-Digit PIN</label>
+<input type="password" id="settingsCurrentPinInput" inputmode="numeric" maxlength="4" pattern="\\d{4}" placeholder="••••">
+</div>
+<div class="pin-grid-inputs">
+<div class="field-group" style="margin-bottom:0">
+<label for="settingsNewPinInput">New 4-Digit PIN</label>
+<input type="password" id="settingsNewPinInput" inputmode="numeric" maxlength="4" pattern="\\d{4}" placeholder="••••" required>
+</div>
+<div class="field-group" style="margin-bottom:0">
+<label for="settingsConfirmPinInput">Confirm PIN</label>
+<input type="password" id="settingsConfirmPinInput" inputmode="numeric" maxlength="4" pattern="\\d{4}" placeholder="••••" required>
+</div>
+</div>
+<div style="margin-top:14px">
+<button type="submit" id="settingsSavePinBtn" class="btn-primary">${customerHasPin ? "Update Security PIN" : "Create Security PIN"}</button>
+</div>
+</form>
+<p style="margin:12px 0 0;font-size:12px;color:var(--muted)">Your customer session automatically signs out after 3 minutes of inactivity.</p>
+</div>
+`;
+
 subviewBody.innerHTML = `
 <p style="color:var(--muted);margin-bottom:14px;font-size:14px">Primary Account Label: <strong>${escapeHtml(currentUserAccountName)}</strong> · Legal Name: <strong>${escapeHtml(currentUserDisplayName)}</strong> · Phone: <strong>${escapeHtml(currentUserPhone || "Not set")}</strong></p>
 <button type="button" class="btn-primary" onclick="openProfileEditModal()">Edit Profile & Account Name</button>
+${pinSectionHtml}
 `;
+
+const pinForm = document.getElementById("settingsPinSetupForm");
+if (pinForm) {
+["settingsCurrentPinInput", "settingsNewPinInput", "settingsConfirmPinInput"].forEach((id) => {
+const el = document.getElementById(id);
+if (el) {
+el.addEventListener("input", (e) => {
+e.target.value = e.target.value.replace(/\D/g, "").slice(0, 4);
+});
+}
+});
+
+pinForm.addEventListener("submit", async (e) => {
+e.preventDefault();
+const currentPin = document.getElementById("settingsCurrentPinInput")?.value.trim() || null;
+const newPin = document.getElementById("settingsNewPinInput")?.value.trim() || "";
+const confirmPin = document.getElementById("settingsConfirmPinInput")?.value.trim() || "";
+
+if (!/^\d{4}$/.test(newPin)) {
+notice("Please enter a valid 4-digit numeric PIN.");
+return;
+}
+if (newPin !== confirmPin) {
+notice("New PIN and confirmation PIN do not match.");
+return;
+}
+
+const btn = document.getElementById("settingsSavePinBtn");
+btn.disabled = true;
+try {
+const { error } = await mateoClient.rpc("set_customer_pin", {
+p_new_pin: newPin,
+p_current_pin: customerHasPin ? currentPin : null
+});
+if (error) throw error;
+pinForm.reset();
+await refreshCustomerPinStatus();
+notice("Your 4-digit Transaction Security PIN has been saved.");
+} catch (err) {
+notice(err.message || "Unable to save Transaction PIN.");
+} finally {
+btn.disabled = false;
+}
+});
+refreshCustomerPinStatus();
+}
 return;
 }
 
@@ -3583,12 +4074,16 @@ document.getElementById(id).style.display = "none";
 
 document.querySelectorAll(".modal-backdrop").forEach((backdrop) => {
 backdrop.addEventListener("click", (e) => {
-if (e.target === backdrop) backdrop.style.display = "none";
+if (e.target === backdrop) {
+if (backdrop.id === "txPinAuthModal") closeTxPinModal();
+else backdrop.style.display = "none";
+}
 });
 });
 document.addEventListener("keydown", (e) => {
 if (e.key === "Escape") {
 document.querySelectorAll(".modal-backdrop").forEach((b) => { b.style.display = "none"; });
+closeTxPinModal();
 closeCustomerSupportChat();
 }
 });
@@ -3701,6 +4196,7 @@ notice(`Insufficient available balance (${formatEur(sourceAvailable)}).`);
 return;
 }
 
+const executeTransferRpc = async () => {
 try {
 const { data: rpcRes, error: rpcErr } = await mateoClient.rpc("initiate_pending_transfer_eur", {
 p_sender_account_id: senderAccount.id,
@@ -3718,13 +4214,36 @@ return;
 }
 
 await syncPortalDataFromSupabase();
-closeModal("transferModal");
 renderAllBalancesAndTransactions();
 if (currentRole === "admin") renderAdminProfiles();
-notice(`${formatEur(amount)} transfer submitted for compliance approval (Hold placed).`);
+notice(`${formatEur(amount)} transfer authorized & submitted for compliance approval.`);
 } catch (err) {
 notice(`Transaction failed: ${err.message}`);
 }
+};
+
+if (currentRole === "admin") {
+closeModal("transferModal");
+await executeTransferRpc();
+return;
+}
+
+const hasPin = await refreshCustomerPinStatus();
+if (!hasPin) {
+closeModal("transferModal");
+navigate("Settings", document.querySelector('[data-nav="Settings"]'));
+notice("Create your 4-digit Transaction Security PIN first to authorize transfers.");
+return;
+}
+
+closeModal("transferModal");
+openTxPinModal({
+recipient: accountNameVal,
+accountText: `Account •••• ${accountNumberVal.slice(-4)}`,
+amount,
+metaLabel: `Outgoing Transfer • ${descriptionVal}`,
+onAuthorized: executeTransferRpc
+});
 });
 
 function openProfileEditModal() {
@@ -3846,6 +4365,7 @@ welcomeHeading.textContent = firstNameOnly;
 document.getElementById("overviewAccountName").textContent = acctName;
 
 if (role === "admin") {
+stopCustomerInactivityTimer();
 userRoleBadge.style.display = "inline-block";
 userRoleBadge.textContent = "Admin";
 adminNavBtn.style.display = "flex";
@@ -3857,6 +4377,7 @@ welcomeSubtext.textContent = `Here is your financial overview.`;
 if (adminPanel.style.display === "block") {
 navigate("Account Overview", document.querySelector('[data-nav="Account Overview"]'));
 }
+resetCustomerInactivityTimer();
 }
 updateSupportUnreadBadge();
 }
@@ -3903,6 +4424,7 @@ const viewProfileBtn = `<button type="button" class="btn-secondary" onclick="ope
 const adminActionControls = isAdminAccount
 ? `${viewProfileBtn}<span class="protected-pill">Protected Admin</span>`
 : `${viewProfileBtn}
+<button type="button" class="btn-secondary" onclick="resetCustomerPinByAdmin('${escapeHtml(p.id)}', '${escapeHtml(p.full_name || p.email || "customer")}')">Reset PIN</button>
 <button type="button" class="btn-approve" ${status === "approved" ? "disabled" : ""} onclick="updateProfileApproval('${escapeHtml(p.id)}', 'approved')">Approve</button>
 <button type="button" class="btn-reject" ${status === "rejected" ? "disabled" : ""} onclick="updateProfileApproval('${escapeHtml(p.id)}', 'rejected')">Reject</button>
 <button type="button" class="btn-credit" onclick="openAdjustBalanceModal('${escapeHtml(p.id)}', 'credit')">Credit</button>
@@ -3927,6 +4449,12 @@ return `
 async function openCustomerProfileInspector(profileId) {
 if (currentRole !== "admin") return;
 inspectedCustomerId = profileId;
+const prof = profilesByIdCache[profileId] || allProfilesCache.find((p) => p.id === profileId);
+const resetBtn = document.getElementById("inspectorResetPinBtn");
+if (resetBtn) {
+resetBtn.style.display = prof && prof.role === "admin" ? "none" : "inline-block";
+resetBtn.onclick = () => resetCustomerPinByAdmin(profileId, prof?.full_name || prof?.email || "customer");
+}
 await syncPortalDataFromSupabase();
 await renderCustomerProfileInspector(profileId);
 document.getElementById("inspectorDateTime").value = toDatetimeLocalValue(new Date());
@@ -4696,6 +5224,7 @@ pendingScreen.style.display = screenName === "pending" ? "flex" : "none";
 dashboard.style.display = screenName === "app" ? "" : "none";
 if (screenName !== "app") {
 closeCustomerSupportChat();
+closeTxPinModal();
 }
 
 if (screenName === "pending") {
@@ -4711,12 +5240,15 @@ authResolveInFlight = true;
 
 try {
 if (!session || !session.user) {
+stopCustomerInactivityTimer();
 currentUserId = null;
 currentUserEmail = "";
 selectedAccountId = null;
 sessionProcessedForUser = null;
 activePrechatSession = null;
+customerHasPin = false;
 closeCustomerSupportChat();
+closeTxPinModal();
 updateSupportUnreadBadge();
 if (realtimeChannel) {
 mateoClient.removeChannel(realtimeChannel);
@@ -4747,6 +5279,7 @@ const { data: profile, error } = await mateoClient
 .maybeSingle();
 
 if (error || !profile) {
+stopCustomerInactivityTimer();
 showScreen("pending", session.user.email);
 setupRealtimeSubscriptions();
 return;
@@ -4759,6 +5292,12 @@ if (isApprovedCustomer || isAdmin) {
 applyUserHeader(profile, session.user.email);
 await syncPortalDataFromSupabase();
 await loadSupportMessages();
+if (!isAdmin) {
+await refreshCustomerPinStatus();
+resetCustomerInactivityTimer();
+} else {
+stopCustomerInactivityTimer();
+}
 if (sessionProcessedForUser !== session.user.id) {
 sessionProcessedForUser = session.user.id;
 const lastLoginFormatted = recordUserLoginTimestamp(session.user.id);
@@ -4774,6 +5313,7 @@ renderAdminTransactionsTable();
 renderAdminSupportInbox();
 }
 } else {
+stopCustomerInactivityTimer();
 showScreen("pending", session.user.email);
 setupRealtimeSubscriptions();
 }
@@ -4788,10 +5328,13 @@ await resolveUserAccess(session);
 }
 
 async function signOutUser() {
+stopCustomerInactivityTimer();
 sessionProcessedForUser = null;
 selectedAccountId = null;
 activePrechatSession = null;
+customerHasPin = false;
 closeCustomerSupportChat();
+closeTxPinModal();
 if (realtimeChannel) {
 mateoClient.removeChannel(realtimeChannel);
 realtimeChannel = null;
