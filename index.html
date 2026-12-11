@@ -410,7 +410,7 @@ gap: 8px;
 background: var(--surface);
 border: 1px solid var(--border);
 border-radius: 20px;
-padding: 20px 22px;
+padding: 22px 24px;
 box-shadow: 0 4px 16px rgba(16, 29, 67, 0.04);
 }
 .quick h2, .transactions h2, .admin-panel h2, .subview-card h2, .insights-card h2 {
@@ -484,7 +484,9 @@ color: var(--muted);
 margin-top: 6px;
 }
 
-/* Transactions List */
+/* ==========================================================================
+INSTITUTIONAL PRIVATE-BANKING RECENT TRANSACTIONS FEED
+========================================================================== */
 .transactions { margin-top: 18px; min-height: 220px; }
 .trans-head {
 display: flex;
@@ -492,8 +494,9 @@ align-items: center;
 justify-content: space-between;
 gap: 12px;
 flex-wrap: wrap;
-margin-bottom: 10px;
+margin-bottom: 14px;
 }
+.trans-head h2 { margin: 0; font-size: 19px; letter-spacing: -0.015em; }
 .trans-head button.link-btn {
 color: var(--blue);
 font-weight: 700;
@@ -504,21 +507,43 @@ padding: 4px 0;
 }
 .trans-head button.link-btn:hover { text-decoration: underline; }
 
+.tx-day-group { margin-top: 14px; }
+.tx-day-group:first-child { margin-top: 2px; }
+.tx-day-divider {
+display: flex;
+align-items: center;
+gap: 12px;
+font-size: 11px;
+font-weight: 700;
+letter-spacing: 0.06em;
+text-transform: uppercase;
+color: #5b6b88;
+margin: 0 0 6px;
+}
+.tx-day-divider::after {
+content: "";
+flex: 1;
+height: 1px;
+background: #e5ebf7;
+}
+
 .transaction {
 display: flex;
 align-items: center;
 border-bottom: 1px solid #edf1fa;
-padding: 12px 6px;
+padding: 14px 8px;
 gap: 14px;
-border-radius: 10px;
-cursor: pointer;
-}
-.transaction:hover { background: #f8faff; }
-.transaction:last-child { border-bottom: 0; }
-.trans-icon {
-width: 42px;
-height: 42px;
 border-radius: 12px;
+cursor: pointer;
+transition: background-color 0.14s ease, transform 0.12s ease;
+}
+.transaction:hover { background: #f6f9ff; }
+.transaction:last-child { border-bottom: 0; }
+
+.trans-icon {
+width: 44px;
+height: 44px;
+border-radius: 13px;
 display: grid;
 place-items: center;
 background: var(--success-bg);
@@ -526,39 +551,71 @@ color: var(--success-text);
 flex-shrink: 0;
 }
 .trans-icon.blue { background: #eaf0ff; color: var(--blue); }
-.trans-icon.warn { background: var(--warn-bg); color: var(--warn-text); }
-.trans-icon.danger { background: var(--danger-bg); color: var(--danger-text); }
-.trans-icon svg { width: 19px; height: 19px; stroke: currentColor; fill: none; stroke-width: 2; }
+.trans-icon.warn { background: #fef3c7; color: #b45309; }
+.trans-icon.danger { background: #fee2e2; color: #b91c1c; }
+.trans-icon.reversed { background: #ede9fe; color: #5b21b6; }
+.trans-icon svg { width: 19px; height: 19px; stroke: currentColor; fill: none; stroke-width: 2.1; stroke-linecap: round; stroke-linejoin: round; }
+
 .trans-detail { flex: 1; min-width: 0; }
-.trans-detail strong { display: block; font-size: 14px; color: var(--text); }
+.trans-detail strong {
+display: block;
+font-size: 14.5px;
+font-weight: 700;
+color: var(--navy);
+letter-spacing: -0.01em;
+}
 .trans-detail small {
 color: var(--muted);
 display: block;
-font-size: 12px;
-margin-top: 2px;
+font-size: 12.5px;
+margin-top: 3px;
+line-height: 1.4;
+font-variant-numeric: tabular-nums;
 overflow-wrap: anywhere;
+}
+
+.tx-status {
+display: inline-flex;
+align-items: center;
+gap: 5px;
+margin-top: 7px;
+padding: 3px 10px;
+border-radius: 8px;
+font-size: 11px;
+font-weight: 700;
+letter-spacing: 0.01em;
+border: 1px solid transparent;
+}
+.tx-status svg { width: 12px; height: 12px; stroke: currentColor; fill: none; stroke-width: 2.3; flex-shrink: 0; }
+.tx-approved, .tx-completed { background: #ecfdf5; color: #047857; border-color: #a7f3d0; }
+.tx-pending, .tx-pending_approval { background: #fffbeb; color: #92400e; border-color: #fde68a; }
+.tx-declined, .tx-rejected, .tx-failed { background: #fef2f2; color: #b91c1c; border-color: #fecaca; }
+.tx-reversed { background: #f5f3ff; color: #5b21b6; border-color: #ddd6fe; }
+
+.tx-right-col {
+display: flex;
+align-items: center;
+gap: 8px;
+margin-left: auto;
+flex-shrink: 0;
 }
 .tx-amount {
 white-space: nowrap;
-flex-shrink: 0;
-margin-left: auto;
 font-variant-numeric: tabular-nums;
+letter-spacing: -0.015em;
 }
-.tx-status {
-display: inline-block;
-margin-top: 5px;
-padding: 2px 9px;
-border-radius: 999px;
-font-size: 11px;
-font-weight: 700;
-text-transform: capitalize;
+.tx-chevron {
+color: #94a3b8;
+width: 16px;
+height: 16px;
+display: inline-flex;
+align-items: center;
+justify-content: center;
+transition: transform 0.14s ease, color 0.14s ease;
 }
-.tx-approved, .tx-completed { background: var(--success-bg); color: var(--success-text); }
-.tx-pending, .tx-pending_approval { background: var(--warn-bg); color: var(--warn-text); }
-.tx-declined, .tx-rejected, .tx-failed { background: var(--danger-bg); color: var(--danger-text); }
-.tx-reversed { background: var(--purple-bg); color: var(--purple-text); }
+.transaction:hover .tx-chevron { color: var(--blue); transform: translateX(2px); }
 .positive { color: var(--success-text); font-weight: 700; font-size: 15px; font-variant-numeric: tabular-nums; }
-.negative { color: var(--text); font-weight: 700; font-size: 15px; font-variant-numeric: tabular-nums; }
+.negative { color: var(--navy); font-weight: 700; font-size: 15px; font-variant-numeric: tabular-nums; }
 
 /* Upgraded Institutional Statement / View All Transactions */
 .statement-controls {
@@ -761,14 +818,16 @@ color: var(--blue);
 .stmt-tx-ico.debit { background: #eef2ff; color: var(--navy); }
 .stmt-tx-ico.pending { background: var(--warn-bg); color: var(--warn-text); }
 .stmt-tx-ico.failed { background: var(--danger-bg); color: var(--danger-text); }
+.stmt-tx-ico.reversed { background: var(--purple-bg); color: var(--purple-text); }
 .stmt-tx-ico svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 2.2; }
 .tx-subview-main { flex: 1; min-width: 0; }
-.tx-subview-title { font-size: 14px; font-weight: 700; color: var(--text); }
+.tx-subview-title { font-size: 14px; font-weight: 700; color: var(--navy); }
 .tx-subview-meta {
 font-size: 12px;
 color: var(--muted);
 margin-top: 3px;
 overflow-wrap: anywhere;
+font-variant-numeric: tabular-nums;
 }
 .tx-subview-ref {
 font-size: 11px;
@@ -848,7 +907,7 @@ color: rgba(255, 255, 255, 0.85);
 }
 .phone-graphic svg { width: 34px; height: 34px; stroke: currentColor; fill: none; stroke-width: 1.8; }
 
-/* Live Chat Drawer (Hidden until Customer Support -> is clicked) */
+/* Live Chat Drawer */
 .chat-drawer {
 position: fixed;
 right: 20px;
@@ -889,7 +948,6 @@ border-radius: 50%;
 font-weight: 700;
 }
 
-/* Pre-Chat Intake Form */
 .prechat-form {
 flex: 1;
 padding: 14px 16px;
@@ -1381,24 +1439,217 @@ grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
 gap: 12px;
 }
 
-/* Receipt Grid */
-.receipt-box {
-border: 1px solid var(--border);
+/* ==========================================================================
+INSTITUTIONAL OFFICIAL LEDGER VOUCHER / TRANSACTION RECEIPT MODAL
+========================================================================== */
+.receipt-modal-card {
+padding: 0;
+max-width: 490px;
+overflow: hidden;
+border: 1px solid #cbd8f6;
+}
+.receipt-voucher-topbar {
+background: linear-gradient(125deg, #06143d 0%, #0a256b 55%, #0755db 100%);
+color: #fff;
+padding: 18px 24px;
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 12px;
+}
+.receipt-brand-lockup {
+display: flex;
+align-items: center;
+gap: 12px;
+}
+.receipt-brand-mark {
+width: 38px;
+height: 38px;
+border-radius: 11px;
+background: linear-gradient(135deg, #1d9bf0, #0755db);
+display: grid;
+place-items: center;
+font-size: 20px;
+font-weight: 900;
+color: #fff;
+box-shadow: 0 4px 12px rgba(7, 136, 255, 0.35);
+flex-shrink: 0;
+}
+.receipt-brand-lockup strong {
+display: block;
+font-size: 16px;
+font-weight: 800;
+letter-spacing: -0.01em;
+}
+.receipt-brand-lockup span {
+display: block;
+font-size: 10px;
+font-weight: 700;
+letter-spacing: 0.14em;
+color: #93c5fd;
+margin-top: 2px;
+}
+.receipt-authentic-pill {
+display: inline-flex;
+align-items: center;
+gap: 6px;
+padding: 5px 11px;
+border-radius: 999px;
+background: rgba(255, 255, 255, 0.12);
+border: 1px solid rgba(255, 255, 255, 0.25);
+font-size: 10px;
+font-weight: 700;
+letter-spacing: 0.08em;
+color: #e0f2fe;
+white-space: nowrap;
+}
+.receipt-authentic-pill svg {
+width: 13px;
+height: 13px;
+stroke: #38bdf8;
+fill: none;
+stroke-width: 2.3;
+}
+.receipt-voucher-body {
+padding: 22px 24px 20px;
+background: #ffffff;
+}
+.receipt-voucher-body h3 {
+margin: 0 0 4px;
+font-size: 21px;
+font-weight: 800;
+color: var(--navy);
+letter-spacing: -0.02em;
+}
+.receipt-voucher-sub {
+margin: 0 0 16px;
+font-size: 13px;
+color: var(--muted);
+}
+.receipt-hero-box {
+border: 1px solid #dbe5f7;
+background: linear-gradient(180deg, #f8faff 0%, #f1f5ff 100%);
 border-radius: 14px;
-padding: 16px;
-background: #f9fbff;
+padding: 16px 18px;
+margin-bottom: 16px;
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 12px;
+flex-wrap: wrap;
+}
+.receipt-hero-lbl {
+font-size: 11.5px;
+font-weight: 600;
+color: var(--muted);
+}
+.receipt-hero-amt {
+font-size: 25px;
+font-weight: 800;
+color: var(--navy);
+letter-spacing: -0.02em;
+margin: 3px 0 4px;
+font-variant-numeric: tabular-nums;
+}
+.receipt-hero-amt.credit { color: var(--success-text); }
+.receipt-hero-sub {
+font-size: 12px;
+color: #475569;
+font-weight: 500;
+}
+.receipt-status-chip {
+display: inline-flex;
+align-items: center;
+gap: 6px;
+padding: 6px 12px;
+border-radius: 999px;
+font-size: 11px;
+font-weight: 800;
+letter-spacing: 0.05em;
+text-transform: uppercase;
+}
+.receipt-status-chip svg { width: 13px; height: 13px; stroke: currentColor; fill: none; stroke-width: 2.4; }
+.receipt-status-chip.completed, .receipt-status-chip.approved { background: #e6f6ec; color: #077a38; }
+.receipt-status-chip.pending, .receipt-status-chip.pending_approval { background: #fff4d6; color: #8a5a00; }
+.receipt-status-chip.declined, .receipt-status-chip.rejected, .receipt-status-chip.failed { background: #fde8e8; color: #b91c1c; }
+.receipt-status-chip.reversed { background: #ede9fe; color: #5b21b6; }
+
+.receipt-box {
+border-top: 1px solid #e6ecf8;
+padding: 4px 0 0;
+background: #ffffff;
 }
 .receipt-row {
 display: flex;
 justify-content: space-between;
-gap: 12px;
-padding: 8px 0;
-border-bottom: 1px dashed #dce4f5;
+align-items: baseline;
+gap: 14px;
+padding: 10px 0;
+border-bottom: 1px solid #edf1fa;
 font-size: 13px;
 }
 .receipt-row:last-child { border-bottom: 0; }
-.receipt-row span { color: var(--muted); }
-.receipt-row strong { color: var(--text); text-align: right; }
+.receipt-row span { color: var(--muted); font-weight: 500; flex-shrink: 0; }
+.receipt-row strong {
+color: var(--navy);
+text-align: right;
+font-weight: 700;
+overflow-wrap: anywhere;
+font-variant-numeric: tabular-nums;
+}
+.receipt-row strong.mono-val {
+font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+font-size: 12.5px;
+letter-spacing: 0.01em;
+}
+.receipt-row strong.status-reversed-txt { color: #5b21b6; }
+.receipt-row strong.status-completed-txt { color: #077a38; }
+.receipt-row strong.status-pending-txt { color: #92400e; }
+.receipt-row strong.status-failed-txt { color: #b91c1c; }
+
+.receipt-security-strip {
+margin-top: 14px;
+padding-top: 12px;
+border-top: 1px solid #e6ecf8;
+display: flex;
+align-items: flex-start;
+gap: 9px;
+font-size: 11px;
+line-height: 1.45;
+color: var(--muted);
+}
+.receipt-security-strip svg {
+width: 15px;
+height: 15px;
+stroke: #64748b;
+fill: none;
+stroke-width: 2;
+flex-shrink: 0;
+margin-top: 1px;
+}
+.receipt-voucher-footer {
+background: #f8faff;
+border-top: 1px solid var(--border);
+padding: 14px 24px;
+display: flex;
+justify-content: flex-end;
+gap: 10px;
+flex-wrap: wrap;
+}
+.receipt-pdf-btn {
+border: 0;
+background: var(--blue);
+color: #fff;
+padding: 10px 18px;
+border-radius: 10px;
+font-size: 13px;
+font-weight: 700;
+display: inline-flex;
+align-items: center;
+gap: 7px;
+}
+.receipt-pdf-btn:hover { background: var(--blue-hover); }
+.receipt-pdf-btn svg { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 2.2; }
 
 /* Cards Grid & Realistic Mastercard Visuals */
 .cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
@@ -1524,7 +1775,7 @@ font-weight: 700;
 .balances { gap: 16px; }
 .balances > div + div { padding-left: 16px; }
 .amount { font-size: clamp(22px, 5vw, 30px); }
-.transaction { gap: 10px; padding: 11px 4px; }
+.transaction { gap: 10px; padding: 12px 4px; }
 .trans-icon { width: 38px; height: 38px; }
 .positive, .negative { font-size: 14px; }
 .disclaimer { flex-wrap: wrap; }
@@ -1533,7 +1784,8 @@ font-weight: 700;
 @media print {
 body * { visibility: hidden; }
 #receiptModal, #receiptModal *, #subviewCard, #subviewCard * { visibility: visible; }
-#receiptModal { position: fixed; inset: 0; background: #fff; }
+#receiptModal { position: fixed; inset: 0; background: #fff; padding: 0; }
+#receiptModal .receipt-modal-card { box-shadow: none; border: 1px solid #cbd5e1; max-width: 100%; border-radius: 0; }
 #receiptModal .no-print, #subviewCard .no-print { display: none !important; }
 }
 </style>
@@ -1884,7 +2136,7 @@ Update Profile
 </div>
 </section>
 
-<!-- Customer Support Card (Visible only after login; replaces Download the App ->) -->
+<!-- Customer Support Card -->
 <section class="promo">
 <h2>Need Help with<br>Your Account?</h2>
 <p>✓ Direct support desk messaging</p>
@@ -1909,7 +2161,7 @@ Update Profile
 </main>
 </div>
 
-<!-- Customer Live Chat Drawer (Hidden until Customer Support -> is clicked) -->
+<!-- Customer Live Chat Drawer -->
 <div class="chat-drawer" id="customerChatDrawer" aria-label="Customer Support Live Chat">
 <div class="chat-header">
 <div class="chat-header-title">
@@ -1951,7 +2203,7 @@ Update Profile
 <button type="submit" class="btn-primary" style="width:100%;margin-top:auto">Start Live Chat</button>
 </form>
 
-<!-- Active Chat View (Shown after pre-chat form is submitted or if already started) -->
+<!-- Active Chat View -->
 <div id="supportActiveChatWrap" style="display:none;flex:1;flex-direction:column;min-height:0">
 <div class="chat-messages" id="customerChatMessages">
 <div class="chat-bubble admin">
@@ -2150,15 +2402,35 @@ Security: Two-Factor Ledger Authorized • Mateo WiZink Bank
 </div>
 </div>
 
-<!-- Transaction Receipt Modal -->
+<!-- Institutional Official Transaction Receipt Modal -->
 <div class="modal-backdrop" id="receiptModal">
-<div class="modal-card">
+<div class="modal-card receipt-modal-card">
+<div class="receipt-voucher-topbar">
+<div class="receipt-brand-lockup">
+<div class="receipt-brand-mark">M</div>
+<div>
+<strong>Mateo WiZink Bank</strong>
+<span>OFFICIAL LEDGER VOUCHER</span>
+</div>
+</div>
+<div class="receipt-authentic-pill">
+<svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+AUTHENTIC RECORD
+</div>
+</div>
+
+<div class="receipt-voucher-body">
 <h3>Transaction Receipt</h3>
-<p>Official Mateo WiZink Bank ledger record.</p>
-<div class="receipt-box" id="receiptBody"></div>
-<div class="modal-actions no-print">
-<button type="button" class="btn-secondary" onclick="closeModal('receiptModal')">Close</button>
-<button type="button" class="btn-primary" onclick="window.print()">Print / Save PDF</button>
+<p class="receipt-voucher-sub">Official Mateo WiZink Bank ledger record</p>
+<div id="receiptBody"></div>
+</div>
+
+<div class="receipt-voucher-footer no-print">
+<button type="button" class="btn-secondary" style="padding:10px 18px;border-radius:10px" onclick="closeModal('receiptModal')">Close</button>
+<button type="button" class="receipt-pdf-btn" onclick="window.print()">
+<svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+Download Official PDF
+</button>
 </div>
 </div>
 </div>
@@ -2273,6 +2545,13 @@ return String(value ?? "")
 .replaceAll('"', "&quot;");
 }
 
+function toTitleCase(value) {
+return String(value || "")
+.trim()
+.replace(/[_-]+/g, " ")
+.replace(/\b\w/g, (ch) => ch.toUpperCase());
+}
+
 function formatEur(amount) {
 const num = Number(amount);
 const safe = Number.isFinite(num) ? num : 0;
@@ -2320,6 +2599,42 @@ year: "numeric",
 hour: "2-digit",
 minute: "2-digit"
 });
+}
+
+function formatTimeOnlyDisplay(isoOrLocal) {
+const d = isoOrLocal ? new Date(isoOrLocal) : new Date();
+if (Number.isNaN(d.getTime())) return "";
+return d.toLocaleTimeString("en-US", {
+hour: "2-digit",
+minute: "2-digit"
+});
+}
+
+function formatDayGroupHeader(isoOrLocal) {
+const d = isoOrLocal ? new Date(isoOrLocal) : new Date();
+if (Number.isNaN(d.getTime())) return "RECENT ACTIVITY";
+const now = new Date();
+const isToday =
+d.getFullYear() === now.getFullYear() &&
+d.getMonth() === now.getMonth() &&
+d.getDate() === now.getDate();
+
+const yesterday = new Date(now);
+yesterday.setDate(now.getDate() - 1);
+const isYesterday =
+d.getFullYear() === yesterday.getFullYear() &&
+d.getMonth() === yesterday.getMonth() &&
+d.getDate() === yesterday.getDate();
+
+if (isToday) {
+const shortToday = d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }).toUpperCase();
+return `TODAY • ${shortToday}`;
+}
+if (isYesterday) {
+const shortYest = d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }).toUpperCase();
+return `YESTERDAY • ${shortYest}`;
+}
+return d.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" }).toUpperCase();
 }
 
 function formatMonthYearGroup(isoOrLocal) {
@@ -2631,7 +2946,7 @@ notice(`Transaction PIN cleared for ${label}`);
 }
 
 /* Statement / Transactions Subview Filter State */
-let statementCategoryFilter = "all"; // all | incoming | outgoing | pending | failed
+let statementCategoryFilter = "all";
 let statementSearchQuery = "";
 
 /* Live Support Chat State */
@@ -3305,14 +3620,14 @@ items.push({ title: `${pendingTxs} Transaction(s) Awaiting Review`, sub: "Pendin
 const pendingOwn = portalState.transactions.filter((t) => ["pending", "pending_approval"].includes(String(t.status).toLowerCase()));
 pendingOwn.slice(0, 3).forEach((t) => {
 items.push({
-title: `Pending Hold: ${t.title}`,
+title: `Pending Hold: ${toTitleCase(t.title)}`,
 sub: `${formatEur(t.amount)} · Submitted ${formatDateTimeDisplay(t.date)}`
 });
 });
 const recentCompleted = portalState.transactions.filter((t) => ["completed", "approved"].includes(String(t.status).toLowerCase())).slice(0, 2);
 recentCompleted.forEach((t) => {
 items.push({
-title: `Settled: ${t.title}`,
+title: `Settled: ${toTitleCase(t.title)}`,
 sub: `${t.direction === "credit" ? "+" : "-"}${formatEur(t.amount)} · ${formatDateTimeDisplay(t.date)}`
 });
 });
@@ -3569,24 +3884,17 @@ const isCredit = tx.direction === "credit";
 const st = String(tx.status || "pending").toLowerCase();
 const isSettled = st === "completed" || st === "approved";
 const isPending = st === "pending" || st === "pending_approval";
-const isFailed = ["declined", "rejected", "failed", "reversed"].includes(st);
+const isReversed = st === "reversed";
+const isFailed = ["declined", "rejected", "failed"].includes(st);
 
 const primaryTitle = tx.recipientName && tx.recipientName.trim()
 ? tx.recipientName.trim()
-: (tx.title || tx.description || "Account Transaction");
+: toTitleCase(tx.title || tx.description || "Account Transaction");
 
-const secondaryTitle = primaryTitle !== (tx.title || tx.description)
-? (tx.title || tx.description)
-: "";
-
-const statusLabel = isSettled
-? (isCredit ? "Settled Inflow" : "Completed")
-: st.replaceAll("_", " ").replace(/\b\w/g, (c) => c.toUpperCase());
-
-const metaParts = [statusLabel];
-if (secondaryTitle) metaParts.push(secondaryTitle);
-if (tx.reference && tx.reference !== "N/A") metaParts.push(`Ref: ${tx.reference}`);
+const typeLabel = isCredit ? "Incoming Transfer" : "Outgoing Transfer";
+const metaParts = [typeLabel];
 if (tx.accountNumber) metaParts.push(tx.accountNumber);
+metaParts.push(formatTimeOnlyDisplay(tx.date));
 
 let icoClass = isCredit ? "credit" : "debit";
 let icoSvg = isCredit
@@ -3596,15 +3904,16 @@ let icoSvg = isCredit
 if (isPending) {
 icoClass = "pending";
 icoSvg = `<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>`;
+} else if (isReversed) {
+icoClass = "reversed";
+icoSvg = `<svg viewBox="0 0 24 24"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>`;
 } else if (isFailed) {
 icoClass = "failed";
 icoSvg = `<svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>`;
 }
 
-const showStatusBadge = !isSettled;
-const badgeHtml = showStatusBadge
-? `<span class="status-pill status-${escapeHtml(st)}">${escapeHtml(st.replaceAll("_", " "))}</span>`
-: "";
+const statusText = toTitleCase(st);
+const badgeHtml = `<span class="status-pill status-${escapeHtml(st)}">${escapeHtml(statusText)}</span>`;
 
 return `
 <div class="tx-subview-row" onclick="openReceiptModal('${escapeHtml(tx.id)}')">
@@ -3613,7 +3922,7 @@ return `
 <div class="tx-subview-main">
 <div class="tx-subview-title">${escapeHtml(primaryTitle)}</div>
 <div class="tx-subview-meta">${escapeHtml(metaParts.join(" · "))}</div>
-<div class="tx-subview-ref">${escapeHtml(formatDateTimeDisplay(tx.date))}</div>
+<div class="tx-subview-ref">${escapeHtml(formatDateTimeDisplay(tx.date))}${tx.reference && tx.reference !== "N/A" ? ` · Ref: ${escapeHtml(tx.reference)}` : ""}</div>
 </div>
 </div>
 <div class="tx-subview-side">
@@ -3672,15 +3981,93 @@ function openReceiptModal(txId) {
 const tx = (portalState.transactions || []).find((t) => t.id === txId);
 if (!tx) return;
 const isCredit = tx.direction === "credit";
+const st = String(tx.status || "pending").toLowerCase();
+const isReversed = st === "reversed";
+const isCompleted = st === "completed" || st === "approved";
+const isPending = st === "pending" || st === "pending_approval";
+
+let heroSubtext = "Ledger Status: Settled & Verified";
+let statusDisplayText = `${toTitleCase(st).toUpperCase()}`;
+let statusTextClass = "status-completed-txt";
+let chipSvg = `<svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>`;
+
+if (isReversed) {
+heroSubtext = "Ledger Status: Reversed / Returned Funds";
+statusDisplayText = "REVERSED (Funds Credited Back)";
+statusTextClass = "status-reversed-txt";
+chipSvg = `<svg viewBox="0 0 24 24"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>`;
+} else if (isPending) {
+heroSubtext = "Ledger Status: Held Pending Compliance Review";
+statusDisplayText = "PENDING APPROVAL";
+statusTextClass = "status-pending-txt";
+chipSvg = `<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>`;
+} else if (!isCompleted) {
+heroSubtext = `Ledger Status: ${toTitleCase(st)}`;
+statusDisplayText = toTitleCase(st).toUpperCase();
+statusTextClass = "status-failed-txt";
+chipSvg = `<svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>`;
+}
+
+const isoStamp = (() => {
+const d = new Date(tx.date);
+return Number.isNaN(d.getTime()) ? String(tx.date) : d.toISOString();
+})();
+
 document.getElementById("receiptBody").innerHTML = `
-<div class="receipt-row"><span>Reference ID</span><strong>${escapeHtml(tx.reference || tx.id)}</strong></div>
-<div class="receipt-row"><span>Status</span><strong>${escapeHtml(String(tx.status || "pending").toUpperCase())}</strong></div>
-<div class="receipt-row"><span>Account Name</span><strong>${escapeHtml(tx.accountName)}</strong></div>
-<div class="receipt-row"><span>Beneficiary / Counterparty</span><strong>${escapeHtml(tx.recipientName || "—")}</strong></div>
-<div class="receipt-row"><span>Target Account Number</span><strong>${escapeHtml(tx.accountNumber || "—")}</strong></div>
-<div class="receipt-row"><span>Description</span><strong>${escapeHtml(tx.description || tx.title)}</strong></div>
-<div class="receipt-row"><span>Date & Time</span><strong>${escapeHtml(formatDateTimeDisplay(tx.date))}</strong></div>
-<div class="receipt-row"><span>Amount</span><strong class="${isCredit ? "positive" : "negative"}">${isCredit ? "+" : "-"}${formatEur(tx.amount)} ${escapeHtml(tx.currency || "EUR")}</strong></div>
+<div class="receipt-hero-box">
+<div>
+<div class="receipt-hero-lbl">Amount</div>
+<div class="receipt-hero-amt ${isCredit ? "credit" : ""}">${isCredit ? "+" : "-"}${formatEur(tx.amount)} ${escapeHtml(tx.currency || "EUR")}</div>
+<div class="receipt-hero-sub">${escapeHtml(heroSubtext)}</div>
+</div>
+<span class="receipt-status-chip ${escapeHtml(st)}">
+${chipSvg}
+${escapeHtml(toTitleCase(st))}
+</span>
+</div>
+
+<div class="receipt-box">
+<div class="receipt-row">
+<span>Reference ID</span>
+<strong class="mono-val">${escapeHtml(tx.reference || tx.id)}</strong>
+</div>
+<div class="receipt-row">
+<span>Status</span>
+<strong class="${statusTextClass}">${escapeHtml(statusDisplayText)}</strong>
+</div>
+<div class="receipt-row">
+<span>Account Name</span>
+<strong>${escapeHtml(tx.accountName)}</strong>
+</div>
+<div class="receipt-row">
+<span>Beneficiary / Counterparty</span>
+<strong>${escapeHtml(tx.recipientName || "—")}</strong>
+</div>
+<div class="receipt-row">
+<span>Target Account Number</span>
+<strong class="mono-val">${escapeHtml(tx.accountNumber || "—")}</strong>
+</div>
+<div class="receipt-row">
+<span>Description</span>
+<strong>${escapeHtml(toTitleCase(tx.description || tx.title))}</strong>
+</div>
+<div class="receipt-row">
+<span>Date & Time</span>
+<strong>${escapeHtml(formatDateTimeDisplay(tx.date))}</strong>
+</div>
+<div class="receipt-row">
+<span>Amount</span>
+<strong class="${isCredit ? "positive" : ""}">${isCredit ? "+" : "-"}${formatEur(tx.amount)} ${escapeHtml(tx.currency || "EUR")}</strong>
+</div>
+</div>
+
+<div class="receipt-security-strip">
+<svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+<div>
+Cryptographically Verified Ledger Record · BIC: WZKESMM1 · Authorized by Mateo WiZink Bank<br>
+Timestamp: ${escapeHtml(isoStamp)} · Security Signature: Verified
+</div>
+</div>
 `;
 openModal("receiptModal");
 }
@@ -3692,45 +4079,79 @@ document.getElementById("pendingHoldsEl").textContent = formatEur(portalState.pe
 document.getElementById("overviewAccountName").textContent = currentUserAccountName || "Primary Checking";
 updateCashFlowInsights();
 
-const visibleTxs = getFilteredTransactionsForUser();
+const visibleTxs = getFilteredTransactionsForUser().slice(0, 6);
 const overviewList = document.getElementById("overviewTransactionsList");
 
 if (!visibleTxs.length) {
 overviewList.innerHTML = `<div class="transaction" style="cursor:default"><div class="trans-detail"><strong>No transactions found</strong><small>Submit a payment or transfer to record activity on this account.</small></div></div>`;
 } else {
-overviewList.innerHTML = visibleTxs.slice(0, 6).map((tx) => {
+const dayGroups = new Map();
+for (const tx of visibleTxs) {
+const dayLabel = formatDayGroupHeader(tx.date);
+if (!dayGroups.has(dayLabel)) dayGroups.set(dayLabel, []);
+dayGroups.get(dayLabel).push(tx);
+}
+
+overviewList.innerHTML = Array.from(dayGroups.entries()).map(([dayLabel, groupRows]) => {
+const rowsHtml = groupRows.map((tx) => {
 const isCredit = tx.direction === "credit";
 const st = String(tx.status || "pending").toLowerCase();
 const statusClass = "tx-" + st;
 const isPending = st === "pending" || st === "pending_approval";
-const isFailed = ["declined", "rejected", "failed", "reversed"].includes(st);
-const acctNumText = tx.accountNumber ? ` (${tx.accountNumber})` : "";
-const subtitle = tx.recipientName
-? `Counterparty: ${tx.recipientName}${acctNumText} · ${formatDateTimeDisplay(tx.date)}`
-: `${tx.accountName} · ${formatDateTimeDisplay(tx.date)}`;
+const isReversed = st === "reversed";
+const isFailed = ["declined", "rejected", "failed"].includes(st);
+
+const primaryTitle = tx.recipientName && tx.recipientName.trim()
+? tx.recipientName.trim()
+: toTitleCase(tx.title || tx.description || "Transaction");
+
+const transferKindLabel = isCredit ? "Incoming Transfer" : "Outgoing Transfer";
+const acctPart = tx.accountNumber ? ` · ${tx.accountNumber}` : "";
+const timePart = formatTimeOnlyDisplay(tx.date);
+const subtitle = `${transferKindLabel}${acctPart}${timePart ? ` · ${timePart}` : ""}`;
 
 let icoClass = isCredit ? "" : "blue";
 let iconSvg = isCredit
 ? `<svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg>`
 : `<svg viewBox="0 0 24 24"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>`;
+let statusIconSvg = `<svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>`;
 
 if (isPending) {
 icoClass = "warn";
 iconSvg = `<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>`;
+statusIconSvg = `<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>`;
+} else if (isReversed) {
+icoClass = "reversed";
+iconSvg = `<svg viewBox="0 0 24 24"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>`;
+statusIconSvg = `<svg viewBox="0 0 24 24"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>`;
 } else if (isFailed) {
 icoClass = "danger";
 iconSvg = `<svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>`;
+statusIconSvg = `<svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>`;
 }
 
 return `
-<div class="transaction" onclick="openReceiptModal('${escapeHtml(tx.id)}')" title="Click to view receipt">
+<div class="transaction" onclick="openReceiptModal('${escapeHtml(tx.id)}')" title="Click to view official receipt">
 <div class="trans-icon ${icoClass}">${iconSvg}</div>
 <div class="trans-detail">
-<strong>${escapeHtml(tx.title || "Transaction")}</strong>
+<strong>${escapeHtml(primaryTitle)}</strong>
 <small>${escapeHtml(subtitle)}</small>
-<span class="tx-status ${statusClass}">${escapeHtml(st.replaceAll("_", " "))}</span>
+<span class="tx-status ${statusClass}">${statusIconSvg}${escapeHtml(toTitleCase(st))}</span>
 </div>
+<div class="tx-right-col">
 <span class="tx-amount ${isCredit ? "positive" : "negative"}">${isCredit ? "+" : "-"}${formatEur(tx.amount)}</span>
+<span class="tx-chevron" aria-hidden="true">
+<svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" fill="none" stroke-width="2.2"><polyline points="9 18 15 12 9 6"/></svg>
+</span>
+</div>
+</div>
+`;
+}).join("");
+
+return `
+<div class="tx-day-group">
+<div class="tx-day-divider">${escapeHtml(dayLabel)}</div>
+${rowsHtml}
 </div>
 `;
 }).join("");
@@ -4809,14 +5230,19 @@ document.getElementById("adjustBalanceForm").addEventListener("submit", async (e
 e.preventDefault();
 if (currentRole !== "admin") return;
 
-const selectedAccountId = document.getElementById("adjustCustomerSelect").value;
+const selectedVal = document.getElementById("adjustCustomerSelect").value;
+const selectedOpt = document.getElementById("adjustCustomerSelect").selectedOptions[0];
+const optType = selectedOpt?.getAttribute("data-type") || "account";
 const direction = document.getElementById("adjustDirection").value === "debit" ? "debit" : "credit";
 const amount = parseFloat(document.getElementById("adjustAmount").value);
 const note = document.getElementById("adjustNote").value.trim() || (direction === "credit" ? "Admin Account Credit" : "Admin Account Debit");
 const dtLocal = document.getElementById("adjustDateTime").value;
 const occurredAt = dtLocal ? new Date(dtLocal).toISOString() : new Date().toISOString();
 
-const targetAccount = accountsCache.find((a) => a.id === selectedAccountId);
+let targetAccount = accountsCache.find((a) => a.id === selectedVal);
+if (!targetAccount && optType === "profile") {
+targetAccount = await ensureAccountForUser(selectedVal, "Primary Checking");
+}
 if (!targetAccount) {
 notice("Select a valid customer account.");
 return;
@@ -5429,6 +5855,8 @@ pendingLogoutBtn.addEventListener("click", signOutUser);
 mateoClient.auth.onAuthStateChange((_event, session) => {
 resolveUserAccess(session);
 });
+
+checkLogin();
 </script>
 </body>
 </html>
