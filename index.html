@@ -303,16 +303,32 @@ display: none;
 .notif-dropdown.open { display: block; }
 .notif-dropdown h4 { margin: 0 0 10px; font-size: 14px; color: var(--navy); }
 .notif-item {
-padding: 9px 10px;
+width: 100%;
+text-align: left;
+display: block;
+padding: 10px 12px;
 border-radius: 10px;
 background: #f8faff;
 border: 1px solid #e7edf9;
 font-size: 12px;
 margin-bottom: 8px;
+color: var(--text);
+}
+.notif-item:hover {
+background: #eef4ff;
+border-color: #c2d4fa;
 }
 .notif-item:last-child { margin-bottom: 0; }
-.notif-item strong { display: block; color: var(--text); margin-bottom: 2px; }
-.notif-item span { color: var(--muted); }
+.notif-item strong { display: block; color: var(--navy); margin-bottom: 2px; font-size: 12.5px; }
+.notif-item span { color: var(--muted); display: block; line-height: 1.35; }
+.notif-item em {
+display: inline-block;
+margin-top: 5px;
+font-style: normal;
+font-size: 11px;
+font-weight: 700;
+color: var(--blue);
+}
 
 /* Hero Welcome Banner */
 .welcome {
@@ -534,7 +550,7 @@ margin-top: 6px;
 }
 
 /* ==========================================================================
- INSTITUTIONAL PRIVATE-BANKING RECENT TRANSACTIONS FEED
+ RECENT TRANSACTIONS FEED (EXACT SCREENSHOT LAYOUT)
  ========================================================================== */
 .transactions { margin-top: 18px; min-height: 220px; }
 .trans-head {
@@ -545,29 +561,29 @@ gap: 12px;
 flex-wrap: wrap;
 margin-bottom: 14px;
 }
-.trans-head h2 { margin: 0; font-size: 19px; letter-spacing: -0.015em; }
+.trans-head h2 { margin: 0; font-size: 20px; font-weight: 800; letter-spacing: -0.02em; color: var(--navy); }
 .trans-head button.link-btn {
 color: var(--blue);
 font-weight: 700;
-font-size: 13px;
+font-size: 13.5px;
 background: none;
 border: 0;
 padding: 4px 0;
 }
 .trans-head button.link-btn:hover { text-decoration: underline; }
 
-.tx-day-group { margin-top: 14px; }
+.tx-day-group { margin-top: 16px; }
 .tx-day-group:first-child { margin-top: 2px; }
 .tx-day-divider {
 display: flex;
 align-items: center;
-gap: 12px;
+gap: 10px;
 font-size: 11px;
-font-weight: 700;
+font-weight: 800;
 letter-spacing: 0.06em;
 text-transform: uppercase;
 color: #5b6b88;
-margin: 0 0 6px;
+margin: 0 0 8px;
 }
 .tx-day-divider::after {
 content: "";
@@ -580,39 +596,41 @@ background: #e5ebf7;
 display: flex;
 align-items: center;
 border-bottom: 1px solid #edf1fa;
-padding: 14px 8px;
-gap: 14px;
-border-radius: 12px;
+padding: 13px 10px;
+gap: 12px;
+border-radius: 14px;
 cursor: pointer;
-transition: background-color 0.14s ease, transform 0.12s ease;
+transition: background-color 0.14s ease;
 min-width: 0;
+background: transparent;
 }
-.transaction:hover { background: #f6f9ff; }
+.transaction:hover, .transaction:active { background: #f4f7fd; }
 .transaction:last-child { border-bottom: 0; }
 
 .trans-icon {
-width: 44px;
-height: 44px;
-border-radius: 13px;
+width: 38px;
+height: 38px;
+border-radius: 50%;
 display: grid;
 place-items: center;
-background: var(--success-bg);
-color: var(--success-text);
+background: #e6f6ec;
+color: #16a34a;
 flex-shrink: 0;
 }
 .trans-icon.blue { background: #eaf0ff; color: var(--blue); }
-.trans-icon.warn { background: #fef3c7; color: #b45309; }
-.trans-icon.danger { background: #fee2e2; color: #b91c1c; }
-.trans-icon.reversed { background: #ede9fe; color: #5b21b6; }
-.trans-icon svg { width: 19px; height: 19px; stroke: currentColor; fill: none; stroke-width: 2.1; stroke-linecap: round; stroke-linejoin: round; }
+.trans-icon.warn { background: #fef9c3; color: #ca8a04; }
+.trans-icon.danger { background: #fee2e2; color: #dc2626; }
+.trans-icon.reversed { background: #ede9fe; color: #7c3aed; }
+.trans-icon svg { width: 17px; height: 17px; stroke: currentColor; fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 
 .trans-detail { flex: 1; min-width: 0; }
 .trans-detail strong {
 display: block;
-font-size: 14.5px;
+font-size: 15px;
 font-weight: 700;
 color: var(--navy);
 letter-spacing: -0.01em;
+line-height: 1.25;
 overflow-wrap: anywhere;
 }
 .trans-detail small {
@@ -620,7 +638,7 @@ color: var(--muted);
 display: block;
 font-size: 12.5px;
 margin-top: 3px;
-line-height: 1.4;
+line-height: 1.35;
 font-variant-numeric: tabular-nums;
 overflow-wrap: anywhere;
 }
@@ -631,22 +649,22 @@ align-items: center;
 gap: 5px;
 margin-top: 7px;
 padding: 3px 10px;
-border-radius: 8px;
-font-size: 11px;
+border-radius: 999px;
+font-size: 11.5px;
 font-weight: 700;
 letter-spacing: 0.01em;
 border: 1px solid transparent;
 }
 .tx-status svg { width: 12px; height: 12px; stroke: currentColor; fill: none; stroke-width: 2.3; flex-shrink: 0; }
 .tx-approved, .tx-completed { background: #ecfdf5; color: #047857; border-color: #a7f3d0; }
-.tx-pending, .tx-pending_approval { background: #fffbeb; color: #92400e; border-color: #fde68a; }
-.tx-declined, .tx-rejected, .tx-failed { background: #fef2f2; color: #b91c1c; border-color: #fecaca; }
-.tx-reversed { background: #f5f3ff; color: #5b21b6; border-color: #ddd6fe; }
+.tx-pending, .tx-pending_approval { background: #fefce8; color: #a16207; border-color: #fef08a; }
+.tx-declined, .tx-rejected, .tx-failed { background: #fef2f2; color: #dc2626; border-color: #fecaca; }
+.tx-reversed { background: #f5f3ff; color: #6d28d9; border-color: #ddd6fe; }
 
 .tx-right-col {
 display: flex;
 align-items: center;
-gap: 8px;
+gap: 5px;
 margin-left: auto;
 flex-shrink: 0;
 }
@@ -657,8 +675,8 @@ letter-spacing: -0.015em;
 }
 .tx-chevron {
 color: #94a3b8;
-width: 16px;
-height: 16px;
+width: 15px;
+height: 15px;
 display: inline-flex;
 align-items: center;
 justify-content: center;
@@ -858,7 +876,7 @@ min-width: 0;
 .stmt-tx-ico {
 width: 36px;
 height: 36px;
-border-radius: 10px;
+border-radius: 50%;
 display: grid;
 place-items: center;
 flex-shrink: 0;
@@ -1262,7 +1280,7 @@ button:disabled { opacity: 0.42; cursor: not-allowed; }
 .modal-backdrop {
 position: fixed;
 inset: 0;
-background: rgba(6, 20, 61, 0.58);
+background: rgba(6, 20, 61, 0.62);
 backdrop-filter: blur(2px);
 display: none;
 align-items: center;
@@ -1672,47 +1690,25 @@ gap: 12px;
 }
 
 /* ==========================================================================
- INSTITUTIONAL OFFICIAL LEDGER VOUCHER / TRANSACTION RECEIPT MODAL
+ OFFICIAL LEDGER VOUCHER / TRANSACTION RECEIPT MODAL (EXACT SCREENSHOT LAYOUT)
  ========================================================================== */
 .receipt-modal-card {
 padding: 0;
-max-width: 490px;
+max-width: 480px;
 overflow: hidden;
 border: 1px solid #cbd8f6;
+border-radius: 22px;
 }
 .receipt-voucher-topbar {
-background: linear-gradient(125deg, #06143d 0%, #0a256b 55%, #0755db 100%);
+background: linear-gradient(125deg, #07194b 0%, #0d2b7a 55%, #0755db 100%);
 color: #fff;
-padding: 18px 24px;
+padding: 18px 22px 16px;
+}
+.receipt-topbar-row {
 display: flex;
 align-items: center;
 justify-content: space-between;
 gap: 12px;
-flex-wrap: wrap;
-}
-.receipt-topbar-actions {
-display: flex;
-align-items: center;
-gap: 8px;
-flex-shrink: 0;
-}
-.receipt-close-btn {
-width: 32px;
-height: 32px;
-border-radius: 50%;
-border: 1px solid rgba(255, 255, 255, 0.28);
-background: rgba(255, 255, 255, 0.14);
-color: #fff;
-display: grid;
-place-items: center;
-font-size: 14px;
-font-weight: 700;
-line-height: 1;
-flex-shrink: 0;
-}
-.receipt-close-btn:hover {
-background: rgba(255, 255, 255, 0.25);
-border-color: rgba(255, 255, 255, 0.45);
 }
 .receipt-brand-lockup {
 display: flex;
@@ -1744,18 +1740,43 @@ display: block;
 font-size: 10px;
 font-weight: 700;
 letter-spacing: 0.14em;
-color: #93c5fd;
+color: #a5c8ff;
 margin-top: 2px;
+}
+.receipt-topbar-actions {
+display: flex;
+align-items: center;
+gap: 8px;
+flex-shrink: 0;
+}
+.receipt-close-btn {
+width: 32px;
+height: 32px;
+border-radius: 50%;
+border: 1px solid rgba(255, 255, 255, 0.22);
+background: rgba(255, 255, 255, 0.14);
+color: #fff;
+display: grid;
+place-items: center;
+font-size: 14px;
+font-weight: 700;
+line-height: 1;
+flex-shrink: 0;
+}
+.receipt-close-btn:hover {
+background: rgba(255, 255, 255, 0.24);
+border-color: rgba(255, 255, 255, 0.45);
 }
 .receipt-authentic-pill {
 display: inline-flex;
 align-items: center;
 gap: 6px;
-padding: 5px 11px;
+margin-top: 12px;
+padding: 5px 12px;
 border-radius: 999px;
 background: rgba(255, 255, 255, 0.12);
-border: 1px solid rgba(255, 255, 255, 0.25);
-font-size: 10px;
+border: 1px solid rgba(255, 255, 255, 0.22);
+font-size: 10.5px;
 font-weight: 700;
 letter-spacing: 0.08em;
 color: #e0f2fe;
@@ -1764,17 +1785,17 @@ white-space: nowrap;
 .receipt-authentic-pill svg {
 width: 13px;
 height: 13px;
-stroke: #38bdf8;
+stroke: #60a5fa;
 fill: none;
 stroke-width: 2.3;
 }
 .receipt-voucher-body {
-padding: 22px 24px 20px;
+padding: 20px 22px 16px;
 background: #ffffff;
 }
 .receipt-voucher-body h3 {
-margin: 0 0 4px;
-font-size: 21px;
+margin: 0 0 3px;
+font-size: 22px;
 font-weight: 800;
 color: var(--navy);
 letter-spacing: -0.02em;
@@ -1785,24 +1806,19 @@ font-size: 13px;
 color: var(--muted);
 }
 .receipt-hero-box {
-border: 1px solid #dbe5f7;
-background: linear-gradient(180deg, #f8faff 0%, #f1f5ff 100%);
+border: 1px solid #e2e8f0;
+background: #f8fafc;
 border-radius: 14px;
 padding: 16px 18px;
 margin-bottom: 16px;
-display: flex;
-align-items: center;
-justify-content: space-between;
-gap: 12px;
-flex-wrap: wrap;
 }
 .receipt-hero-lbl {
-font-size: 11.5px;
+font-size: 12px;
 font-weight: 600;
 color: var(--muted);
 }
 .receipt-hero-amt {
-font-size: clamp(20px, 5vw, 25px);
+font-size: clamp(22px, 5.5vw, 27px);
 font-weight: 800;
 color: var(--navy);
 letter-spacing: -0.02em;
@@ -1810,17 +1826,18 @@ margin: 3px 0 4px;
 font-variant-numeric: tabular-nums;
 overflow-wrap: anywhere;
 }
-.receipt-hero-amt.credit { color: var(--success-text); }
+.receipt-hero-amt.credit { color: #059669; }
 .receipt-hero-sub {
-font-size: 12px;
+font-size: 12.5px;
 color: #475569;
 font-weight: 500;
+margin-bottom: 11px;
 }
 .receipt-status-chip {
 display: inline-flex;
 align-items: center;
 gap: 6px;
-padding: 6px 12px;
+padding: 4px 12px;
 border-radius: 999px;
 font-size: 11px;
 font-weight: 800;
@@ -1828,14 +1845,14 @@ letter-spacing: 0.05em;
 text-transform: uppercase;
 }
 .receipt-status-chip svg { width: 13px; height: 13px; stroke: currentColor; fill: none; stroke-width: 2.4; }
-.receipt-status-chip.completed, .receipt-status-chip.approved { background: #e6f6ec; color: #077a38; }
-.receipt-status-chip.pending, .receipt-status-chip.pending_approval { background: #fff4d6; color: #8a5a00; }
-.receipt-status-chip.declined, .receipt-status-chip.rejected, .receipt-status-chip.failed { background: #fde8e8; color: #b91c1c; }
+.receipt-status-chip.completed, .receipt-status-chip.approved { background: #dcfce7; color: #15803d; }
+.receipt-status-chip.pending, .receipt-status-chip.pending_approval { background: #fef9c3; color: #a16207; }
+.receipt-status-chip.declined, .receipt-status-chip.rejected, .receipt-status-chip.failed { background: #fee2e2; color: #b91c1c; }
 .receipt-status-chip.reversed { background: #ede9fe; color: #5b21b6; }
 
 .receipt-box {
 border-top: 1px solid #e6ecf8;
-padding: 4px 0 0;
+padding: 2px 0 0;
 background: #ffffff;
 }
 .receipt-row {
@@ -1843,7 +1860,7 @@ display: flex;
 justify-content: space-between;
 align-items: baseline;
 gap: 14px;
-padding: 10px 0;
+padding: 10.5px 0;
 border-bottom: 1px solid #edf1fa;
 font-size: 13px;
 }
@@ -1858,16 +1875,17 @@ font-variant-numeric: tabular-nums;
 }
 .receipt-row strong.mono-val {
 font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-font-size: 12.5px;
+font-size: 12px;
 letter-spacing: 0.01em;
 }
 .receipt-row strong.status-reversed-txt { color: #5b21b6; }
-.receipt-row strong.status-completed-txt { color: #077a38; }
-.receipt-row strong.status-pending-txt { color: #92400e; }
+.receipt-row strong.status-completed-txt { color: #15803d; letter-spacing: 0.03em; }
+.receipt-row strong.status-pending-txt { color: #a16207; }
 .receipt-row strong.status-failed-txt { color: #b91c1c; }
+.receipt-row strong.amt-credit-txt { color: #059669; }
 
 .receipt-security-strip {
-margin-top: 14px;
+margin-top: 12px;
 padding-top: 12px;
 border-top: 1px solid #e6ecf8;
 display: flex;
@@ -1887,28 +1905,42 @@ flex-shrink: 0;
 margin-top: 1px;
 }
 .receipt-voucher-footer {
-background: #f8faff;
-border-top: 1px solid var(--border);
-padding: 14px 24px;
-display: flex;
-justify-content: flex-end;
-gap: 10px;
-flex-wrap: wrap;
+background: #ffffff;
+border-top: 1px solid #edf1fa;
+padding: 14px 22px 18px;
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 12px;
 }
-.receipt-pdf-btn {
-border: 0;
-background: var(--blue);
-color: #fff;
-padding: 10px 18px;
-border-radius: 10px;
-font-size: 13px;
+.receipt-outline-btn {
+border: 1px solid #cbd5e1;
+background: #ffffff;
+color: var(--navy);
+padding: 12px 14px;
+border-radius: 12px;
+font-size: 13.5px;
 font-weight: 700;
 display: inline-flex;
 align-items: center;
+justify-content: center;
 gap: 7px;
 }
-.receipt-pdf-btn:hover { background: var(--blue-hover); }
-.receipt-pdf-btn svg { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 2.2; }
+.receipt-outline-btn:hover { background: #f8fafc; border-color: #94a3b8; }
+.receipt-share-btn {
+border: 0;
+background: var(--navy);
+color: #fff;
+padding: 12px 14px;
+border-radius: 12px;
+font-size: 13.5px;
+font-weight: 700;
+display: inline-flex;
+align-items: center;
+justify-content: center;
+gap: 7px;
+}
+.receipt-share-btn:hover { background: var(--navy-mid); }
+.receipt-share-btn svg, .receipt-outline-btn svg { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 2.2; }
 
 /* Cards Grid & Realistic Mastercard Visuals */
 .cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
@@ -2066,6 +2098,7 @@ display: inline-flex;
 .topbar { flex-direction: column; align-items: stretch; gap: 10px; }
 .search { width: 100%; max-width: 100%; }
 .user { justify-content: flex-start; }
+.notif-dropdown { left: 0; right: auto; width: min(310px, calc(100vw - 24px)); }
 .content { grid-template-columns: minmax(0, 1fr); gap: 14px; }
 .welcome { padding: 18px 16px; border-radius: 16px; }
 .welcome h1 { font-size: 24px; }
@@ -2076,20 +2109,36 @@ display: inline-flex;
 .amount { font-size: clamp(22px, 6vw, 28px); }
 .quick, .transactions, .promo, .insights-card, .subview-card, .admin-panel { padding: 16px; border-radius: 16px; }
 .quick-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.transaction { gap: 10px; padding: 12px 4px; }
-.trans-icon { width: 38px; height: 38px; }
-.positive, .negative { font-size: 14px; }
+.transaction { gap: 10px; padding: 12px 6px; }
+.trans-icon { width: 36px; height: 36px; }
+.positive, .negative { font-size: 14.5px; }
 .statement-metrics-grid { grid-template-columns: 1fr; gap: 10px; }
 .tx-subview-row { flex-direction: column; align-items: stretch; gap: 10px; padding: 13px 14px; }
 .tx-subview-side { flex-direction: row; align-items: center; justify-content: space-between; padding-top: 6px; border-top: 1px dashed #edf1fa; }
 .disclaimer { flex-wrap: wrap; }
 .time { margin-left: 0; }
 .transfer-actions-bar { grid-template-columns: 1fr; }
-.receipt-voucher-topbar { padding: 16px 18px; }
-.receipt-voucher-body { padding: 18px 16px; }
-.receipt-voucher-footer { padding: 12px 16px; }
+
+/* Bottom-sheet receipt presentation matching screenshot on mobile */
+#receiptModal {
+align-items: flex-end;
+padding: 0;
+background: rgba(6, 20, 61, 0.72);
+}
+#receiptModal .receipt-modal-card {
+max-width: 100%;
+border-radius: 22px 22px 0 0;
+border-bottom: 0;
+max-height: 92dvh;
+}
+.receipt-voucher-topbar { padding: 16px 18px 14px; }
+.receipt-voucher-body { padding: 18px 18px 14px; }
+.receipt-voucher-footer { padding: 12px 18px 20px; grid-template-columns: 1fr 1fr; gap: 10px; }
 .login-card { padding: 24px 20px; border-radius: 18px; }
 .field-group input, .field-group select, .search input, .prechat-field input, .prechat-field select, .chat-input-form input, .login-card input { font-size: 16px; }
+}
+@media (max-width: 420px) {
+.notif-dropdown { left: 0; right: auto; width: min(300px, calc(100vw - 24px)); }
 }
 @media print {
 body * { visibility: hidden; }
@@ -2482,6 +2531,26 @@ Update Profile
 </main>
 </div>
 
+<!-- Notification Message Reader Modal -->
+<div class="modal-backdrop" id="notificationDetailModal">
+<div class="modal-card">
+<div class="transfer-modal-topbar">
+<div class="transfer-brand-pill">
+<span class="transfer-brand-icon">M</span>
+<span id="notifDetailCategory">Account Notification</span>
+</div>
+<button type="button" class="modal-close-circle" onclick="closeModal('notificationDetailModal')" aria-label="Close notification">✕</button>
+</div>
+<h3 id="notifDetailTitle">Notification</h3>
+<p id="notifDetailMeta" style="margin-bottom:14px;font-size:12px;color:var(--muted)"></p>
+<div style="background:#f6f9ff;border:1px solid var(--border);border-radius:14px;padding:15px;font-size:14px;line-height:1.55;color:var(--text)" id="notifDetailMessage"></div>
+<div class="modal-actions">
+<button type="button" class="btn-secondary" onclick="closeModal('notificationDetailModal')">Close</button>
+<button type="button" class="btn-primary" id="notifDetailActionBtn" style="display:none">Open Details</button>
+</div>
+</div>
+</div>
+
 <!-- Customer Live Chat Drawer -->
 <div class="chat-drawer" id="customerChatDrawer" aria-label="Customer Support Live Chat">
 <div class="chat-header">
@@ -2775,6 +2844,7 @@ Security: Two-Factor Ledger Authorized • Mateo WiZink Bank
 <div class="modal-backdrop" id="receiptModal">
 <div class="modal-card receipt-modal-card">
 <div class="receipt-voucher-topbar">
+<div class="receipt-topbar-row">
 <div class="receipt-brand-lockup">
 <div class="receipt-brand-mark">M</div>
 <div>
@@ -2783,11 +2853,12 @@ Security: Two-Factor Ledger Authorized • Mateo WiZink Bank
 </div>
 </div>
 <div class="receipt-topbar-actions no-print" id="receiptHeaderActions">
+<button type="button" class="receipt-close-btn" id="receiptCloseTopBtn" onclick="closeModal('receiptModal')" aria-label="Close receipt">✕</button>
+</div>
+</div>
 <div class="receipt-authentic-pill">
 <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
 AUTHENTIC RECORD
-</div>
-<button type="button" class="receipt-close-btn" id="receiptCloseTopBtn" onclick="closeModal('receiptModal')" aria-label="Close receipt">✕</button>
 </div>
 </div>
 
@@ -2798,11 +2869,8 @@ AUTHENTIC RECORD
 </div>
 
 <div class="receipt-voucher-footer no-print">
-<button type="button" class="btn-secondary" style="padding:10px 18px;border-radius:10px" onclick="closeModal('receiptModal')">Close</button>
-<button type="button" class="receipt-pdf-btn" onclick="window.print()">
-<svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-Download Official PDF
-</button>
+<button type="button" class="receipt-outline-btn" onclick="window.print()">Download PDF</button>
+<button type="button" class="receipt-share-btn" id="shareReceiptBtn" onclick="shareActiveReceipt()">Share Receipt</button>
 </div>
 </div>
 </div>
@@ -2930,6 +2998,16 @@ const safe = Number.isFinite(num) ? num : 0;
 return "€" + safe.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 }
 
+function formatTruncatedIban(rawIban) {
+const clean = String(rawIban || "").replace(/\s+/g, " ").trim();
+if (!clean) return "";
+const parts = clean.split(" ");
+if (parts.length >= 4) {
+return `${parts[0]} ${parts[1]} ${parts[2]} ${parts[3]}`;
+}
+return clean.length > 19 ? clean.slice(0, 19).trim() : clean;
+}
+
 function buildFallbackIban(seedId, lastFour) {
 const digits = String(seedId || "").replace(/\D/g, "").padEnd(14, "0").slice(0, 14);
 const suffix = String(lastFour || "4821").replace(/\D/g, "").padStart(4, "0").slice(-4);
@@ -2971,6 +3049,14 @@ year: "numeric",
 hour: "2-digit",
 minute: "2-digit"
 });
+}
+
+function formatReceiptDateTimeDisplay(isoOrLocal) {
+const d = isoOrLocal ? new Date(isoOrLocal) : new Date();
+if (Number.isNaN(d.getTime())) return String(isoOrLocal || "—");
+const dateStr = d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+const timeStr = d.toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit" });
+return `${dateStr} at ${timeStr}`;
 }
 
 function formatTimeOnlyDisplay(isoOrLocal) {
@@ -3105,6 +3191,8 @@ let profilesByIdCache = {};
 let realtimeChannel = null;
 let supportRealtimeChannel = null;
 let inspectedCustomerId = null;
+let notificationsCache = [];
+let activeReceiptTx = null;
 
 /* Per-Customer 4-Digit Transaction PIN & 3-Minute Session Inactivity Auto Sign-Out */
 let customerHasPin = false;
@@ -3825,6 +3913,9 @@ account,
 ownerProfile?.email || (account?.user_id === currentUserId ? currentUserEmail : ""),
 ownerProfile?.full_name || (account?.user_id === currentUserId ? currentUserDisplayName : "Customer Account")
 );
+const ownerDisplayName =
+(ownerProfile && ownerProfile.full_name && String(ownerProfile.full_name).trim()) ||
+(account?.user_id === currentUserId ? currentUserDisplayName : resolvedAcctName);
 const parsedMeta = parseStructuredTransferMetadata(tx.description || tx.title || "Transaction");
 return {
 id: tx.id,
@@ -3833,6 +3924,7 @@ accountUserId: account?.user_id || null,
 targetUserId: tx.target_user_id || null,
 accountEmail: ownerProfile?.email || (account?.user_id === currentUserId ? currentUserEmail : "") || "account@portal.local",
 accountName: resolvedAcctName,
+senderAccountDisplay: `${ownerDisplayName} · ${resolvedAcctName}`,
 recipientName: tx.recipient_name || "",
 recipientBank: tx.recipient_bank || parsedMeta.recipientBank || "",
 bicSwift: tx.bic_swift || parsedMeta.bicSwift || "",
@@ -4002,37 +4094,107 @@ updateNotificationsUI();
 savePortalState(portalState);
 }
 
+function openNotificationReader(notifId) {
+const notif = notificationsCache.find((n) => n.id === notifId);
+if (!notif) return;
+
+document.getElementById("notifDropdown").classList.remove("open");
+document.getElementById("notifDetailCategory").textContent = notif.category || "Account Notification";
+document.getElementById("notifDetailTitle").textContent = notif.title || "Notification";
+document.getElementById("notifDetailMeta").textContent = notif.meta || "";
+document.getElementById("notifDetailMessage").textContent = notif.message || "";
+
+const actionBtn = document.getElementById("notifDetailActionBtn");
+if (notif.txId) {
+actionBtn.style.display = "inline-block";
+actionBtn.textContent = "View Transaction Receipt";
+actionBtn.onclick = () => {
+closeModal("notificationDetailModal");
+openReceiptModal(notif.txId);
+};
+} else if (notif.openAdmin) {
+actionBtn.style.display = "inline-block";
+actionBtn.textContent = "Open Admin Panel";
+actionBtn.onclick = () => {
+closeModal("notificationDetailModal");
+navigate("Admin Panel", document.querySelector('[data-nav="Admin Panel"]'));
+};
+} else {
+actionBtn.style.display = "none";
+actionBtn.onclick = null;
+}
+
+openModal("notificationDetailModal");
+}
+
 function updateNotificationsUI() {
 const items = [];
 if (currentRole === "admin") {
-const pendingUsers = allProfilesCache.filter((p) => (p.approval_status || "pending") === "pending").length;
-const pendingTxs = portalState.transactions.filter((t) => ["pending", "pending_approval"].includes(String(t.status).toLowerCase())).length;
-if (pendingUsers > 0) {
-items.push({ title: `${pendingUsers} Customer Approval(s) Pending`, sub: "Review newly registered users in Admin Panel." });
+const pendingUsers = allProfilesCache.filter((p) => (p.approval_status || "pending") === "pending");
+const pendingTxs = portalState.transactions.filter((t) => ["pending", "pending_approval"].includes(String(t.status).toLowerCase()));
+if (pendingUsers.length > 0) {
+items.push({
+id: "admin-pending-users",
+category: "Compliance Alert",
+title: `${pendingUsers.length} Customer Approval(s) Pending`,
+summary: "Review newly registered users in Admin Panel.",
+message: `${pendingUsers.length} customer registration(s) are currently awaiting compliance approval before portal access is enabled. Open the Admin Panel to review names, contact details, and approve or reject requests.`,
+meta: "Administrator Queue · Action Required",
+openAdmin: true
+});
 }
-if (pendingTxs > 0) {
-items.push({ title: `${pendingTxs} Transaction(s) Awaiting Review`, sub: "Pending customer transfers require action." });
+if (pendingTxs.length > 0) {
+items.push({
+id: "admin-pending-txs",
+category: "Ledger Queue",
+title: `${pendingTxs.length} Transaction(s) Awaiting Review`,
+summary: "Pending customer transfers require action.",
+message: `There are ${pendingTxs.length} pending transfer hold(s) waiting in the Admin Transaction Ledger. Open the Admin Panel to inspect the transfer details and approve or decline each request.`,
+meta: "Transaction Settlement · Pending Holds",
+openAdmin: true
+});
 }
 } else {
 const pendingOwn = portalState.transactions.filter((t) => ["pending", "pending_approval"].includes(String(t.status).toLowerCase()));
 pendingOwn.slice(0, 3).forEach((t) => {
+const counter = t.recipientName ? ` to ${t.recipientName}` : "";
 items.push({
+id: `notif-tx-${t.id}`,
+category: "Pending Hold",
 title: `Pending Hold: ${toTitleCase(t.title)}`,
-sub: `${formatEur(t.amount)} · Submitted ${formatDateTimeDisplay(t.date)}`
+summary: `${formatEur(t.amount)} · Submitted ${formatDateTimeDisplay(t.date)}`,
+message: `A debit hold of ${formatEur(t.amount)} (${t.currency || "EUR"}) for "${toTitleCase(t.title)}"${counter} is currently pending review on account ${t.accountName}. Reference: ${t.reference}.`,
+meta: `Submitted ${formatDateTimeDisplay(t.date)} · Ref: ${t.reference}`,
+txId: t.id
 });
 });
 const recentCompleted = portalState.transactions.filter((t) => ["completed", "approved"].includes(String(t.status).toLowerCase())).slice(0, 2);
 recentCompleted.forEach((t) => {
+const counter = t.recipientName ? ` · ${t.recipientName}` : "";
 items.push({
+id: `notif-tx-${t.id}`,
+category: "Settled Transaction",
 title: `Settled: ${toTitleCase(t.title)}`,
-sub: `${t.direction === "credit" ? "+" : "-"}${formatEur(t.amount)} · ${formatDateTimeDisplay(t.date)}`
+summary: `${t.direction === "credit" ? "+" : "-"}${formatEur(t.amount)} · ${formatDateTimeDisplay(t.date)}`,
+message: `Transaction "${toTitleCase(t.title)}"${counter} has settled on ${t.accountName} for ${t.direction === "credit" ? "+" : "-"}${formatEur(t.amount)} (${t.currency || "EUR"}). Reference: ${t.reference}.`,
+meta: `Settled ${formatDateTimeDisplay(t.date)} · Ref: ${t.reference}`,
+txId: t.id
 });
 });
 }
 
 if (!items.length) {
-items.push({ title: "All caught up", sub: "No new alerts or pending items." });
+items.push({
+id: "notif-all-caught-up",
+category: "System Status",
+title: "All caught up",
+summary: "No new alerts or pending items.",
+message: "Your Mateo WiZink Bank account has no unread alerts or pending compliance holds at this time.",
+meta: "Account Status · Normal"
+});
 }
+
+notificationsCache = items;
 
 const badgeCount = currentRole === "admin"
 ? allProfilesCache.filter((p) => (p.approval_status || "pending") === "pending").length +
@@ -4041,10 +4203,11 @@ portalState.transactions.filter((t) => ["pending", "pending_approval"].includes(
 
 document.getElementById("notifCountBadge").textContent = String(badgeCount);
 document.getElementById("notifList").innerHTML = items.map((i) => `
-<div class="notif-item">
+<button type="button" class="notif-item" onclick="openNotificationReader('${escapeHtml(i.id)}')">
 <strong>${escapeHtml(i.title)}</strong>
-<span>${escapeHtml(i.sub)}</span>
-</div>
+<span>${escapeHtml(i.summary)}</span>
+<em>Tap to read message →</em>
+</button>
 `).join("");
 }
 
@@ -4289,9 +4452,10 @@ const primaryTitle = tx.recipientName && tx.recipientName.trim()
 : toTitleCase(tx.title || tx.description || "Account Transaction");
 
 const typeLabel = isCredit ? "Incoming Transfer" : "Outgoing Transfer";
+const shortIban = formatTruncatedIban(tx.accountNumber);
 const metaParts = [typeLabel];
-if (tx.recipientBank) metaParts.push(tx.recipientBank);
-if (tx.accountNumber) metaParts.push(tx.accountNumber);
+if (shortIban) metaParts.push(`IBAN: ${shortIban}`);
+else if (tx.recipientBank) metaParts.push(tx.recipientBank);
 metaParts.push(formatTimeOnlyDisplay(tx.date));
 
 let icoClass = isCredit ? "credit" : "debit";
@@ -4310,7 +4474,7 @@ icoClass = "failed";
 icoSvg = `<svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>`;
 }
 
-const statusText = toTitleCase(st);
+const statusText = isPending ? "Pending Approval" : toTitleCase(st);
 const badgeHtml = `<span class="status-pill status-${escapeHtml(st)}">${escapeHtml(statusText)}</span>`;
 
 return `
@@ -4375,9 +4539,46 @@ document.getElementById("reserveGoalLabel").textContent = `Reserve target: ${for
 document.getElementById("reserveGoalPct").textContent = `${progressPct}%`;
 }
 
+function shareActiveReceipt() {
+if (!activeReceiptTx) return;
+const tx = activeReceiptTx;
+const isCredit = tx.direction === "credit";
+const st = toTitleCase(String(tx.status || "pending")).toUpperCase();
+const recipient = tx.recipientName && tx.recipientName.trim() ? tx.recipientName.trim() : (tx.accountName || "Primary Checking");
+const shareText = [
+"Mateo WiZink Bank — Official Transaction Receipt",
+`Amount: ${isCredit ? "+" : "-"}${formatEur(tx.amount)} ${tx.currency || "EUR"}`,
+`Status: ${st}`,
+`Reference ID: ${tx.reference || tx.id}`,
+`Sender Account: ${tx.senderAccountDisplay || tx.accountName}`,
+`Recipient / Beneficiary: ${recipient}`,
+`Target Account Number: ${tx.accountNumber || "—"}`,
+`Description: ${toTitleCase(tx.description || tx.title)}`,
+`Date & Time: ${formatReceiptDateTimeDisplay(tx.date)}`
+].join("\n");
+
+if (navigator.share) {
+navigator.share({
+title: `Mateo WiZink Bank Receipt (${tx.reference || tx.id})`,
+text: shareText
+}).catch(() => {});
+return;
+}
+
+if (navigator.clipboard && navigator.clipboard.writeText) {
+navigator.clipboard.writeText(shareText)
+.then(() => notice("Official receipt details copied to clipboard for sharing"))
+.catch(() => notice("Receipt ready to share"));
+} else {
+notice("Receipt ready to share");
+}
+}
+
 function openReceiptModal(txId) {
 const tx = (portalState.transactions || []).find((t) => t.id === txId);
 if (!tx) return;
+activeReceiptTx = tx;
+
 const isCredit = tx.direction === "credit";
 const st = String(tx.status || "pending").toLowerCase();
 const isReversed = st === "reversed";
@@ -4386,22 +4587,26 @@ const isPending = st === "pending" || st === "pending_approval";
 
 let heroSubtext = `Ledger Status: ${toTitleCase(st)} & Verified`;
 let statusDisplayText = `${toTitleCase(st).toUpperCase()}`;
+let statusBadgeLabel = toTitleCase(st).toUpperCase();
 let statusTextClass = "status-completed-txt";
 let chipSvg = `<svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>`;
 
 if (isReversed) {
 heroSubtext = "Ledger Status: Reversed / Returned Funds";
 statusDisplayText = "REVERSED (Funds Credited Back)";
+statusBadgeLabel = "REVERSED";
 statusTextClass = "status-reversed-txt";
 chipSvg = `<svg viewBox="0 0 24 24"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>`;
 } else if (isPending) {
 heroSubtext = "Ledger Status: Held Pending Compliance Review";
 statusDisplayText = "PENDING APPROVAL";
+statusBadgeLabel = "PENDING APPROVAL";
 statusTextClass = "status-pending-txt";
 chipSvg = `<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>`;
 } else if (!isCompleted) {
 heroSubtext = `Ledger Status: ${toTitleCase(st)}`;
 statusDisplayText = toTitleCase(st).toUpperCase();
+statusBadgeLabel = toTitleCase(st).toUpperCase();
 statusTextClass = "status-failed-txt";
 chipSvg = `<svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>`;
 }
@@ -4411,24 +4616,23 @@ const d = new Date(tx.date);
 return Number.isNaN(d.getTime()) ? String(tx.date) : d.toISOString();
 })();
 
-const recipientBankRow = tx.recipientBank
-? `<div class="receipt-row"><span>Recipient Bank</span><strong>${escapeHtml(tx.recipientBank)}${tx.bicSwift ? ` (${escapeHtml(tx.bicSwift)})` : ""}</strong></div>`
-: "";
+const settlementMethodText = tx.deliverySpeed
+? `${tx.deliverySpeed} Credit Transfer`
+: "Standard SEPA Credit Transfer";
 
-const deliverySpeedRow = tx.deliverySpeed
-? `<div class="receipt-row"><span>Settlement Method</span><strong>${escapeHtml(tx.deliverySpeed)}</strong></div>`
-: "";
+const senderAccountText = tx.senderAccountDisplay || tx.accountName || "Primary Checking";
+const recipientBeneficiaryText = tx.recipientName && tx.recipientName.trim()
+? tx.recipientName.trim()
+: (tx.accountName || "Primary Checking");
 
 document.getElementById("receiptBody").innerHTML = `
 <div class="receipt-hero-box">
-<div>
 <div class="receipt-hero-lbl">Amount</div>
 <div class="receipt-hero-amt ${isCredit ? "credit" : ""}">${isCredit ? "+" : "-"}${formatEur(tx.amount)} ${escapeHtml(tx.currency || "EUR")}</div>
 <div class="receipt-hero-sub">${escapeHtml(heroSubtext)}</div>
-</div>
 <span class="receipt-status-chip ${escapeHtml(st)}">
 ${chipSvg}
-${escapeHtml(toTitleCase(st))}
+${escapeHtml(statusBadgeLabel)}
 </span>
 </div>
 
@@ -4442,38 +4646,39 @@ ${escapeHtml(toTitleCase(st))}
 <strong class="${statusTextClass}">${escapeHtml(statusDisplayText)}</strong>
 </div>
 <div class="receipt-row">
-<span>Account Name</span>
-<strong>${escapeHtml(tx.accountName)}</strong>
+<span>Sender Account</span>
+<strong>${escapeHtml(senderAccountText)}</strong>
 </div>
 <div class="receipt-row">
-<span>Beneficiary / Counterparty</span>
-<strong>${escapeHtml(tx.recipientName || "—")}</strong>
+<span>Recipient / Beneficiary</span>
+<strong>${escapeHtml(recipientBeneficiaryText)}</strong>
 </div>
-${recipientBankRow}
 <div class="receipt-row">
 <span>Target Account Number</span>
 <strong class="mono-val">${escapeHtml(tx.accountNumber || "—")}</strong>
 </div>
-${deliverySpeedRow}
 <div class="receipt-row">
-<span>Description</span>
+<span>Settlement Method</span>
+<strong>${escapeHtml(settlementMethodText)}</strong>
+</div>
+<div class="receipt-row">
+<span>Description / Purpose</span>
 <strong>${escapeHtml(toTitleCase(tx.description || tx.title))}</strong>
 </div>
 <div class="receipt-row">
 <span>Date & Time</span>
-<strong>${escapeHtml(formatDateTimeDisplay(tx.date))}</strong>
+<strong>${escapeHtml(formatReceiptDateTimeDisplay(tx.date))}</strong>
 </div>
 <div class="receipt-row">
 <span>Amount</span>
-<strong class="${isCredit ? "positive" : ""}">${isCredit ? "+" : "-"}${formatEur(tx.amount)} ${escapeHtml(tx.currency || "EUR")}</strong>
+<strong class="${isCredit ? "amt-credit-txt" : ""}">${isCredit ? "+" : "-"}${formatEur(tx.amount)} ${escapeHtml(tx.currency || "EUR")}</strong>
 </div>
 </div>
 
 <div class="receipt-security-strip">
 <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
 <div>
-Cryptographically Verified Ledger Record · BIC: WZKESMM1 · Authorized by Mateo WiZink Bank<br>
-Timestamp: ${escapeHtml(isoStamp)} · Security Signature: Verified
+Cryptographically Verified Ledger Record · BIC: WZKESMM1 · Authorized by Mateo WiZink Bank · Timestamp: ${escapeHtml(isoStamp)} · Security Certified
 </div>
 </div>
 `;
@@ -4514,10 +4719,12 @@ const primaryTitle = tx.recipientName && tx.recipientName.trim()
 : toTitleCase(tx.title || tx.description || "Transaction");
 
 const transferKindLabel = isCredit ? "Incoming Transfer" : "Outgoing Transfer";
-const bankPart = tx.recipientBank ? ` · ${tx.recipientBank}` : "";
-const acctPart = tx.accountNumber ? ` · ${tx.accountNumber}` : "";
+const shortIban = formatTruncatedIban(tx.accountNumber);
+const idOrAcctPart = shortIban
+? `IBAN: ${shortIban}`
+: (tx.reference && tx.reference !== "N/A" ? `Ref: ${tx.reference}` : "");
 const timePart = formatTimeOnlyDisplay(tx.date);
-const subtitle = `${transferKindLabel}${bankPart}${acctPart}${timePart ? ` · ${timePart}` : ""}`;
+const subtitle = `${transferKindLabel}${idOrAcctPart ? ` · ${idOrAcctPart}` : ""}${timePart ? ` · ${timePart}` : ""}`;
 
 let icoClass = isCredit ? "" : "blue";
 let iconSvg = isCredit
@@ -4539,18 +4746,20 @@ iconSvg = `<svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x
 statusIconSvg = `<svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>`;
 }
 
+const statusPillLabel = isPending ? "Pending Approval" : toTitleCase(st);
+
 return `
 <div class="transaction" onclick="openReceiptModal('${escapeHtml(tx.id)}')" title="Click to view official receipt">
 <div class="trans-icon ${icoClass}">${iconSvg}</div>
 <div class="trans-detail">
 <strong>${escapeHtml(primaryTitle)}</strong>
 <small>${escapeHtml(subtitle)}</small>
-<span class="tx-status ${statusClass}">${statusIconSvg}${escapeHtml(toTitleCase(st))}</span>
+<span class="tx-status ${statusClass}">${statusIconSvg}${escapeHtml(statusPillLabel)}</span>
 </div>
 <div class="tx-right-col">
 <span class="tx-amount ${isCredit ? "positive" : "negative"}">${isCredit ? "+" : "-"}${formatEur(tx.amount)}</span>
 <span class="tx-chevron" aria-hidden="true">
-<svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" fill="none" stroke-width="2.2"><polyline points="9 18 15 12 9 6"/></svg>
+<svg viewBox="0 0 24 24" width="15" height="15" stroke="currentColor" fill="none" stroke-width="2.2"><polyline points="9 18 15 12 9 6"/></svg>
 </span>
 </div>
 </div>
@@ -5491,29 +5700,38 @@ document.getElementById("inspectorCreateTxForm").addEventListener("submit", asyn
 e.preventDefault();
 if (currentRole !== "admin" || !inspectedCustomerId) return;
 
-const targetAcctId = document.getElementById("inspectorAccountSelect").value;
+const accountId = document.getElementById("inspectorAccountSelect").value;
 const mode = document.getElementById("inspectorTxMode").value;
 const amount = parseFloat(document.getElementById("inspectorAmount").value);
-const dtLocal = document.getElementById("inspectorDateTime").value;
-const occurredAt = dtLocal ? new Date(dtLocal).toISOString() : new Date().toISOString();
+const dtVal = document.getElementById("inspectorDateTime").value;
 const description = document.getElementById("inspectorDescription").value.trim();
+const recipientName = document.getElementById("inspectorRecipientName").value.trim();
+const recipientAcct = document.getElementById("inspectorRecipientAcct").value.trim();
 
-const targetAcct = accountsCache.find((a) => a.id === targetAcctId);
-if (!targetAcct || Number.isNaN(amount) || amount <= 0 || !description) {
-notice("Please complete all required transaction fields.");
+if (!accountId || !description || Number.isNaN(amount) || amount <= 0) {
+notice("Please enter a valid amount and description.");
+return;
+}
+
+const occurredIso = dtVal ? new Date(dtVal).toISOString() : new Date().toISOString();
+const targetAccount = accountsCache.find((a) => a.id === accountId);
+if (!targetAccount) {
+notice("Selected customer account was not found.");
 return;
 }
 
 try {
 if (mode === "pending_transfer") {
-const recipientName = document.getElementById("inspectorRecipientName").value.trim();
-const recipientAcct = document.getElementById("inspectorRecipientAcct").value.trim();
 if (!recipientName || !recipientAcct) {
-notice("Enter recipient name and account/IBAN for a pending transfer.");
+notice("Enter recipient name and recipient account number.");
+return;
+}
+if (amount > Number(targetAccount.available_balance || 0)) {
+notice(`Insufficient customer available balance (${formatEur(targetAccount.available_balance)}).`);
 return;
 }
 const { data: rpcRes, error: rpcErr } = await mateoClient.rpc("initiate_pending_transfer_eur", {
-p_sender_account_id: targetAcct.id,
+p_sender_account_id: targetAccount.id,
 p_recipient_iban: recipientAcct,
 p_recipient_name: recipientName,
 p_amount: amount,
@@ -5522,50 +5740,49 @@ p_target_user_id: null
 });
 if (rpcErr) throw rpcErr;
 if (rpcRes && rpcRes.success === false) {
-notice(`Could not create pending transfer: ${rpcRes.error}`);
+notice(rpcRes.error || "Could not create pending transfer.");
 return;
 }
-notice(`Created pending transfer of ${formatEur(amount)} for customer.`);
+if (rpcRes && rpcRes.transaction_id) {
+await mateoClient
+.from("transactions")
+.update({ occurred_at: occurredIso })
+.eq("id", rpcRes.transaction_id);
+}
 } else {
-const direction = mode === "debit" ? "debit" : "credit";
-const delta = direction === "credit" ? amount : -amount;
-const nextAvail = Number((Number(targetAcct.available_balance || 0) + delta).toFixed(2));
-const nextCurr = Number((Number(targetAcct.current_balance || 0) + delta).toFixed(2));
+const direction = mode === "credit" ? "credit" : "debit";
+const currentBal = Number(targetAccount.current_balance || 0);
+const availBal = Number(targetAccount.available_balance || 0);
+if (direction === "debit" && amount > availBal) {
+notice(`Insufficient customer available balance (${formatEur(availBal)}).`);
+return;
+}
+const nextCurrent = Number((direction === "credit" ? currentBal + amount : currentBal - amount).toFixed(2));
+const nextAvailable = Number((direction === "credit" ? availBal + amount : availBal - amount).toFixed(2));
 
 const { error: acctErr } = await mateoClient
 .from("accounts")
-.update({
-available_balance: nextAvail,
-current_balance: nextCurr,
-updated_at: new Date().toISOString()
-})
-.eq("id", targetAcct.id);
+.update({ current_balance: nextCurrent, available_balance: nextAvailable })
+.eq("id", targetAccount.id);
 if (acctErr) throw acctErr;
 
-const refPrefix = direction === "credit" ? "ADM-CR-" : "ADM-DR-";
-const reference = refPrefix + new Date().toISOString().replace(/[-:TZ.]/g, "").slice(0, 14);
-
+const refCode = "ADM-" + Math.random().toString(36).slice(2, 10).toUpperCase();
 const { error: txErr } = await mateoClient
 .from("transactions")
 .insert({
-account_id: targetAcct.id,
-recipient_name: targetAcct.account_name,
+account_id: targetAccount.id,
 title: description,
 description,
-category: direction === "credit" ? "deposit" : "withdrawal",
+category: direction === "credit" ? "deposit" : "adjustment",
 direction,
 amount,
-currency: targetAcct.currency || "EUR",
-status: "completed",
+currency: targetAccount.currency || "EUR",
+status: "COMPLETED",
 balance_applied: true,
-reference,
-occurred_at: occurredAt,
-created_by_admin: currentUserId
+reference: refCode,
+occurred_at: occurredIso
 });
 if (txErr) throw txErr;
-
-await recalculateAvailableBalanceInDb(targetAcct.id);
-notice(`${direction === "credit" ? "Credited" : "Debited"} ${formatEur(amount)} on customer account.`);
 }
 
 await syncPortalDataFromSupabase();
@@ -5574,108 +5791,242 @@ renderAdminProfiles();
 await renderCustomerProfileInspector(inspectedCustomerId);
 document.getElementById("inspectorAmount").value = "";
 document.getElementById("inspectorDescription").value = "";
-document.getElementById("inspectorRecipientName").value = "";
-document.getElementById("inspectorRecipientAcct").value = "";
+notice("Customer transaction recorded successfully");
 } catch (err) {
 notice(`Failed to create transaction: ${err.message}`);
 }
 });
 
-async function loadAdminProfiles() {
-if (currentRole !== "admin") return;
-adminProfilesBody.innerHTML = `<tr><td colspan="8">Loading profiles...</td></tr>`;
-
-const { data, error } = await mateoClient
-.from("profiles")
-.select("*")
-.order("created_at", { ascending: false });
-
-if (error) {
-adminProfilesBody.innerHTML = `<tr><td colspan="8">Could not load profiles: ${escapeHtml(error.message)}</td></tr>`;
-return;
-}
-
-allProfilesCache = data || [];
-profilesByIdCache = Object.fromEntries(allProfilesCache.map((p) => [p.id, p]));
-renderAdminProfiles();
-}
-
-async function updateProfileApproval(profileId, nextStatus) {
-if (currentRole !== "admin") return;
-const target = allProfilesCache.find((p) => p.id === profileId);
-if (target && target.role === "admin") {
-notice("Administrator accounts cannot be modified.");
-return;
-}
-
-const { error } = await mateoClient
-.from("profiles")
-.update({ approval_status: nextStatus })
-.eq("id", profileId)
-.neq("role", "admin");
-
-if (error) {
-notice(`Approval update failed: ${error.message}`);
-return;
-}
-
-notice(`Account marked as ${nextStatus}`);
-await loadAdminProfiles();
-updateNotificationsUI();
-}
-
-async function deleteCustomerProfile(profileId, label) {
-if (currentRole !== "admin") return;
-
-const target = (allProfilesCache || []).find((p) => p.id === profileId);
-if (profileId === currentUserId || (target && target.role === "admin")) {
-notice("Administrator accounts are protected and cannot be deleted.");
-return;
-}
-
-const displayLabel = label || target?.full_name || target?.email || "this customer";
-const confirmed = window.confirm(
-`Delete customer account "${displayLabel}"? This removes the profile, accounts, and transactions.`
-);
-if (!confirmed) return;
-
-const { error } = await mateoClient.rpc("admin_delete_customer", {
-p_target_user_id: profileId
+function renderAdminTransactionsTable() {
+const searchTerm = (document.getElementById("search").value || "").toLowerCase().trim();
+const list = (portalState.transactions || []).filter((tx) => {
+const st = String(tx.status || "pending").toLowerCase();
+const matchesStatus =
+activeTxFilter === "all" ||
+(activeTxFilter === "pending" && (st === "pending" || st === "pending_approval")) ||
+(activeTxFilter === "completed" && (st === "completed" || st === "approved")) ||
+(activeTxFilter === "declined" && (st === "declined" || st === "rejected" || st === "failed")) ||
+(activeTxFilter === "reversed" && st === "reversed");
+if (!matchesStatus) return false;
+if (!searchTerm) return true;
+return `${tx.accountName || ""} ${tx.accountEmail || ""} ${tx.title || ""} ${tx.description || ""} ${tx.recipientName || ""} ${tx.recipientBank || ""} ${tx.accountNumber || ""} ${tx.reference || ""} ${st}`.toLowerCase().includes(searchTerm);
 });
 
+if (!list.length) {
+adminTransactionsBody.innerHTML = `<tr><td colspan="6">No transactions match the selected filter.</td></tr>`;
+return;
+}
+
+adminTransactionsBody.innerHTML = list.map((tx) => {
+const isCredit = tx.direction === "credit";
+const st = String(tx.status || "pending").toLowerCase();
+const isPending = st === "pending" || st === "pending_approval";
+const isCompleted = st === "completed" || st === "approved";
+const isReversed = st === "reversed";
+const badgeClass =
+isCompleted ? "status-completed" :
+isReversed ? "status-reversed" :
+isPending ? "status-pending" : "status-declined";
+
+const counterpartyLine = tx.recipientName
+? `<br><small style="color:var(--muted)">To: ${escapeHtml(tx.recipientName)}${tx.recipientBank ? ` · ${escapeHtml(tx.recipientBank)}` : ""}${tx.accountNumber ? ` (${escapeHtml(tx.accountNumber)})` : ""}</small>`
+: "";
+
+return `
+<tr>
+<td><strong>${escapeHtml(tx.accountName || "Primary Checking")}</strong><br><small style="color:var(--muted)">${escapeHtml(tx.accountEmail || "")}</small></td>
+<td><strong>${escapeHtml(tx.title || tx.description || "Transaction")}</strong>${counterpartyLine}</td>
+<td>${escapeHtml(formatDateTimeDisplay(tx.date))}</td>
+<td class="${isCredit ? "positive" : "negative"}">${isCredit ? "+" : "-"}${formatEur(tx.amount)}</td>
+<td><span class="status-pill ${badgeClass}">${escapeHtml(st)}</span></td>
+<td>
+<div class="action-btns">
+<button type="button" class="btn-approve" ${!isPending ? "disabled" : ""} onclick="adminApproveTransaction('${escapeHtml(tx.id)}')">Approve</button>
+<button type="button" class="btn-reject" ${!isPending ? "disabled" : ""} onclick="adminDeclineTransaction('${escapeHtml(tx.id)}')">Decline</button>
+<button type="button" class="btn-warn" ${!isCompleted ? "disabled" : ""} onclick="adminReverseTransaction('${escapeHtml(tx.id)}')">Reverse</button>
+<button type="button" class="btn-secondary" onclick="openEditTxDateModal('${escapeHtml(tx.id)}')">Edit Date/Time</button>
+</div>
+</td>
+</tr>
+`;
+}).join("");
+}
+
+async function adminApproveTransaction(txId) {
+if (currentRole !== "admin") return;
+const { data: res, error } = await mateoClient.rpc("admin_approve_transfer_eur", {
+p_transaction_id: txId
+});
 if (error) {
-notice(`Delete failed: ${error.message}`);
+notice(`Approve failed: ${error.message}`);
+return;
+}
+if (res && res.success === false) {
+notice(`Approve failed: ${res.error}`);
 return;
 }
 
 await syncPortalDataFromSupabase();
 renderAllBalancesAndTransactions();
-if (typeof loadAdminProfiles === "function") await loadAdminProfiles();
 renderAdminProfiles();
-if (typeof updateNotificationsUI === "function") updateNotificationsUI();
-notice(`Customer "${displayLabel}" deleted`);
+notice("Transaction approved and settled");
 }
 
-async function ensureAccountForUser(targetUserId, fallbackLabel) {
-const existing = accountsCache.find((a) => a.user_id === targetUserId);
-if (existing) return existing;
+async function adminDeclineTransaction(txId) {
+if (currentRole !== "admin") return;
+const { data: res, error } = await mateoClient.rpc("admin_reject_transfer_eur", {
+p_transaction_id: txId,
+p_reason: "Declined by administrator"
+});
+if (error) {
+notice(`Decline failed: ${error.message}`);
+return;
+}
+if (res && res.success === false) {
+notice(`Decline failed: ${res.error}`);
+return;
+}
 
-const prof = profilesByIdCache[targetUserId];
-const chosenName = resolveAccountName(prof, null, prof?.email, fallbackLabel || "Primary Checking");
-const shortId = String(targetUserId || "USER").replaceAll("-", "").slice(0, 8).toUpperCase();
-const suffix = String(Math.floor(1000 + Math.random() * 9000));
-const iban = buildFallbackIban(targetUserId, suffix);
+await syncPortalDataFromSupabase();
+renderAllBalancesAndTransactions();
+renderAdminProfiles();
+notice("Transaction declined and pending hold released");
+}
+
+async function adminReverseTransaction(txId) {
+if (currentRole !== "admin") return;
+const tx = (portalState.transactions || []).find((t) => t.id === txId);
+if (!tx) return;
+const st = String(tx.status || "").toLowerCase();
+if (!["completed", "approved"].includes(st)) {
+notice("Only completed transactions can be reversed.");
+return;
+}
+
+const acct = accountsCache.find((a) => a.id === tx.accountId);
+if (acct) {
+const amt = Number(tx.amount) || 0;
+const curBal = Number(acct.current_balance || 0);
+const availBal = Number(acct.available_balance || 0);
+const nextCur = tx.direction === "debit" ? curBal + amt : Math.max(0, curBal - amt);
+const nextAvail = tx.direction === "debit" ? availBal + amt : Math.max(0, availBal - amt);
+
+const { error: acctErr } = await mateoClient
+.from("accounts")
+.update({
+current_balance: Number(nextCur.toFixed(2)),
+available_balance: Number(nextAvail.toFixed(2))
+})
+.eq("id", acct.id);
+if (acctErr) {
+notice(`Reversal balance update failed: ${acctErr.message}`);
+return;
+}
+}
+
+const { error: txErr } = await mateoClient
+.from("transactions")
+.update({ status: "REVERSED", balance_applied: false })
+.eq("id", txId);
+
+if (txErr) {
+notice(`Reversal failed: ${txErr.message}`);
+return;
+}
+
+await syncPortalDataFromSupabase();
+renderAllBalancesAndTransactions();
+renderAdminProfiles();
+notice("Transaction reversed and balance restored");
+}
+
+function openEditTxDateModal(txId) {
+if (currentRole !== "admin") return;
+const tx = (portalState.transactions || []).find((t) => t.id === txId);
+if (!tx) return;
+document.getElementById("editTxId").value = tx.id;
+document.getElementById("editTxDescLabel").textContent = `Transaction: ${tx.title || tx.description} (${formatEur(tx.amount)})`;
+document.getElementById("editTxDateTimeInput").value = toDatetimeLocalValue(tx.date);
+openModal("editTxDateModal");
+}
+
+document.getElementById("editTxDateForm").addEventListener("submit", async (e) => {
+e.preventDefault();
+if (currentRole !== "admin") return;
+const txId = document.getElementById("editTxId").value;
+const dtVal = document.getElementById("editTxDateTimeInput").value;
+if (!dtVal) return;
+
+const iso = new Date(dtVal).toISOString();
+const { error } = await mateoClient
+.from("transactions")
+.update({ occurred_at: iso })
+.eq("id", txId);
+
+if (error) {
+notice(`Date update failed: ${error.message}`);
+return;
+}
+
+await syncPortalDataFromSupabase();
+closeModal("editTxDateModal");
+renderAllBalancesAndTransactions();
+notice("Transaction date & time updated");
+});
+
+function populateAdjustCustomerSelect(preselectedUserId) {
+const sel = document.getElementById("adjustCustomerSelect");
+const candidates = allProfilesCache.length
+? allProfilesCache
+: [{ id: currentUserId, email: currentUserEmail, full_name: currentUserDisplayName, account_name: currentUserAccountName }];
+
+sel.innerHTML = candidates.map((p) => {
+const acct = accountsCache.find((a) => a.user_id === p.id && a.is_primary) || accountsCache.find((a) => a.user_id === p.id);
+const acctName = resolveAccountName(p, acct, p.email, p.full_name);
+const label = `${acctName} (${p.email || p.id})`;
+return `<option value="${escapeHtml(p.id)}" ${p.id === preselectedUserId ? "selected" : ""}>${escapeHtml(label)}</option>`;
+}).join("");
+}
+
+function openAdjustBalanceModal(preselectedUserId, direction) {
+if (currentRole !== "admin") return;
+populateAdjustCustomerSelect(preselectedUserId);
+document.getElementById("adjustDirection").value = direction || "credit";
+document.getElementById("adjustAmount").value = "";
+document.getElementById("adjustNote").value = direction === "debit" ? "Administrative debit" : "Administrative credit";
+document.getElementById("adjustDateTime").value = toDatetimeLocalValue(new Date());
+openModal("adjustBalanceModal");
+}
+
+async function ensureAccountForUser(userId, accountNameLabel) {
+let acct = accountsCache.find((a) => a.user_id === userId && a.is_primary) || accountsCache.find((a) => a.user_id === userId);
+if (acct) return acct;
+
+const { data: existing } = await mateoClient
+.from("accounts")
+.select("*")
+.eq("user_id", userId)
+.limit(1)
+.maybeSingle();
+
+if (existing) {
+accountsCache.push(existing);
+return existing;
+}
+
+const shortId = String(userId).replaceAll("-", "").slice(0, 8).toUpperCase();
+const iban = buildFallbackIban(userId, "4821");
 const { data: created, error } = await mateoClient
 .from("accounts")
 .insert({
-user_id: targetUserId,
-account_name: chosenName,
+user_id: userId,
+account_name: accountNameLabel || "Primary Checking",
 tier: "Standard",
 account_type: "checking",
-account_number_full: `MWB-${shortId}-${suffix}`,
+account_number_full: `MWB-${shortId}-4821`,
 iban,
 bic_swift: "WZKESMM1",
-last_four: suffix,
+last_four: "4821",
 currency: "EUR",
 available_balance: 0,
 current_balance: 0,
@@ -5690,408 +6041,156 @@ accountsCache.push(created);
 return created;
 }
 
-async function openAdjustBalanceModal(targetId, direction) {
-if (currentRole !== "admin") return;
-const select = document.getElementById("adjustCustomerSelect");
-
-await syncPortalDataFromSupabase();
-
-const customers = (allProfilesCache || []).filter(
-(p) => p && p.id && p.id !== currentUserId && p.role !== "admin"
-);
-
-if (!customers.length) {
-notice("No customer profiles found. Check Supabase RLS policies on 'profiles' and 'accounts'.");
-return;
-}
-
-const options = [];
-for (const p of customers) {
-const ownerName = p.full_name || p.account_name || p.email || "Customer";
-const userAccts = (accountsCache || []).filter((a) => a.user_id === p.id);
-
-if (userAccts.length > 0) {
-for (const a of userAccts) {
-const label = `${a.account_name || "Checking"} (${a.account_number_full || a.last_four || "Account"}) — ${ownerName}`;
-options.push(`<option value="${escapeHtml(a.id)}" data-type="account">${escapeHtml(label)}</option>`);
-}
-} else {
-const label = `Primary Checking (New Account) — ${ownerName}`;
-options.push(`<option value="${escapeHtml(p.id)}" data-type="profile">${escapeHtml(label)}</option>`);
-}
-}
-
-select.innerHTML = options.join("");
-
-if (targetId) {
-const matchingAcct = (accountsCache || []).find((a) => a.user_id === targetId || a.id === targetId);
-const valToSelect = matchingAcct ? matchingAcct.id : targetId;
-if (select.querySelector(`option[value="${CSS.escape(valToSelect)}"]`)) {
-select.value = valToSelect;
-}
-}
-
-document.getElementById("adjustDirection").value = direction || "credit";
-document.getElementById("adjustAmount").value = "";
-document.getElementById("adjustNote").value = direction === "debit" ? "Admin account debit" : "Admin account credit";
-document.getElementById("adjustDateTime").value = toDatetimeLocalValue(new Date());
-openModal("adjustBalanceModal");
-}
-
 document.getElementById("adjustBalanceForm").addEventListener("submit", async (e) => {
 e.preventDefault();
 if (currentRole !== "admin") return;
 
-const selectedVal = document.getElementById("adjustCustomerSelect").value;
-const selectedOpt = document.getElementById("adjustCustomerSelect").selectedOptions[0];
-const optType = selectedOpt?.getAttribute("data-type") || "account";
-const direction = document.getElementById("adjustDirection").value === "debit" ? "debit" : "credit";
+const targetUserId = document.getElementById("adjustCustomerSelect").value;
+const direction = document.getElementById("adjustDirection").value;
 const amount = parseFloat(document.getElementById("adjustAmount").value);
 const note = document.getElementById("adjustNote").value.trim() || "Administrative adjustment";
-const dtLocal = document.getElementById("adjustDateTime").value;
-const occurredAt = dtLocal ? new Date(dtLocal).toISOString() : new Date().toISOString();
+const dtVal = document.getElementById("adjustDateTime").value;
+const occurredIso = dtVal ? new Date(dtVal).toISOString() : new Date().toISOString();
 
-if (!selectedVal || Number.isNaN(amount) || amount <= 0) {
-notice("Enter a valid positive amount.");
+if (!targetUserId || Number.isNaN(amount) || amount <= 0) {
+notice("Please enter a valid positive EUR amount.");
 return;
 }
 
+const targetProfile = allProfilesCache.find((p) => p.id === targetUserId);
+const acctNameLabel = resolveAccountName(targetProfile, null, targetProfile?.email, targetProfile?.full_name);
+
 try {
-let acct = (accountsCache || []).find((a) => a.id === selectedVal);
-if (!acct && optType === "profile") {
-acct = await ensureAccountForUser(selectedVal, "Primary Checking");
-}
-if (!acct) {
-acct = await ensureAccountForUser(selectedVal, "Primary Checking");
+const targetAccount = await ensureAccountForUser(targetUserId, acctNameLabel);
+const currentBal = Number(targetAccount.current_balance || 0);
+const availBal = Number(targetAccount.available_balance || 0);
+
+if (direction === "debit" && amount > availBal) {
+notice(`Insufficient customer available balance (${formatEur(availBal)}).`);
+return;
 }
 
-const delta = direction === "credit" ? amount : -amount;
-const nextAvail = Number((Number(acct.available_balance || 0) + delta).toFixed(2));
-const nextCurr = Number((Number(acct.current_balance || 0) + delta).toFixed(2));
+const nextCurrent = Number((direction === "credit" ? currentBal + amount : currentBal - amount).toFixed(2));
+const nextAvailable = Number((direction === "credit" ? availBal + amount : availBal - amount).toFixed(2));
 
 const { error: acctErr } = await mateoClient
 .from("accounts")
 .update({
-available_balance: nextAvail,
-current_balance: nextCurr,
-updated_at: new Date().toISOString()
+current_balance: nextCurrent,
+available_balance: nextAvailable
 })
-.eq("id", acct.id);
+.eq("id", targetAccount.id);
 
 if (acctErr) throw acctErr;
 
-const refPrefix = direction === "credit" ? "ADM-CR-" : "ADM-DR-";
-const reference = refPrefix + new Date().toISOString().replace(/[-:TZ.]/g, "").slice(0, 14);
-
+const refCode = "ADM-" + Math.random().toString(36).slice(2, 10).toUpperCase();
 const { error: txErr } = await mateoClient
 .from("transactions")
 .insert({
-account_id: acct.id,
-recipient_name: acct.account_name,
+account_id: targetAccount.id,
 title: note,
 description: note,
-category: direction === "credit" ? "deposit" : "withdrawal",
+category: direction === "credit" ? "deposit" : "adjustment",
 direction,
 amount,
-currency: acct.currency || "EUR",
-status: "completed",
+currency: targetAccount.currency || "EUR",
+status: "COMPLETED",
 balance_applied: true,
-reference,
-occurred_at: occurredAt,
-created_by_admin: currentUserId
+reference: refCode,
+occurred_at: occurredIso
 });
 
 if (txErr) throw txErr;
 
-await recalculateAvailableBalanceInDb(acct.id);
 await syncPortalDataFromSupabase();
-renderAllBalancesAndTransactions();
-renderAdminProfiles();
-if (inspectedCustomerId && document.getElementById("customerProfileModal").style.display === "flex") {
-await renderCustomerProfileInspector(inspectedCustomerId);
-}
 closeModal("adjustBalanceModal");
-notice(`${direction === "credit" ? "Credited" : "Debited"} ${formatEur(amount)} on ${acct.account_name || "account"}`);
-} catch (err) {
-notice(`Adjustment failed: ${err.message}`);
-}
-});
-
-async function recalculateAvailableBalanceInDb(accountId) {
-const { data: acctRow, error: acctErr } = await mateoClient
-.from("accounts")
-.select("id, current_balance")
-.eq("id", accountId)
-.single();
-if (acctErr || !acctRow) return;
-
-const { data: pendingRows, error: txErr } = await mateoClient
-.from("transactions")
-.select("amount, direction, status")
-.eq("account_id", accountId);
-if (txErr) return;
-
-const pendingHoldSum = (pendingRows || [])
-.filter((r) => ["pending", "pending_approval"].includes(String(r.status).toLowerCase()) && r.direction === "debit")
-.reduce((sum, r) => sum + (Number(r.amount) || 0), 0);
-
-const currentBal = Number(acctRow.current_balance || 0);
-const computedAvail = Number((currentBal - pendingHoldSum).toFixed(2));
-
-await mateoClient
-.from("accounts")
-.update({ available_balance: computedAvail, updated_at: new Date().toISOString() })
-.eq("id", accountId);
-}
-
-function renderAdminTransactionsTable() {
-if (currentRole !== "admin") return;
-const searchTerm = (document.getElementById("search").value || "").toLowerCase().trim();
-
-const filtered = (portalState.transactions || []).filter((tx) => {
-const st = String(tx.status || "pending").toLowerCase();
-const matchesFilter =
-activeTxFilter === "all" ||
-(activeTxFilter === "pending" && (st === "pending" || st === "pending_approval")) ||
-(activeTxFilter === "completed" && (st === "completed" || st === "approved")) ||
-(activeTxFilter === "declined" && ["declined", "rejected", "failed"].includes(st)) ||
-(activeTxFilter === "reversed" && st === "reversed");
-
-if (!matchesFilter) return false;
-if (!searchTerm) return true;
-return `${tx.accountName || ""} ${tx.accountEmail || ""} ${tx.title || ""} ${tx.description || ""} ${tx.recipientName || ""} ${tx.recipientBank || ""} ${tx.accountNumber || ""} ${tx.reference || ""}`
-.toLowerCase()
-.includes(searchTerm);
-});
-
-if (!filtered.length) {
-adminTransactionsBody.innerHTML = `<tr><td colspan="6">No transactions match "${escapeHtml(activeTxFilter)}".</td></tr>`;
-return;
-}
-
-adminTransactionsBody.innerHTML = filtered.map((tx) => {
-const isCredit = tx.direction === "credit";
-const st = String(tx.status || "pending").toLowerCase();
-const isPending = st === "pending" || st === "pending_approval";
-const isCompleted = st === "completed" || st === "approved";
-const isReversed = st === "reversed";
-const counterparty = tx.recipientName
-? `<br><small style="color:var(--muted)">To: ${escapeHtml(tx.recipientName)}${tx.recipientBank ? ` · ${escapeHtml(tx.recipientBank)}` : ""}${tx.accountNumber ? ` (${escapeHtml(tx.accountNumber)})` : ""}</small>`
-: "";
-
-const actionButtons = [
-isPending
-? `<button type="button" class="btn-approve" onclick="adminSetTransactionStatus('${escapeHtml(tx.id)}', 'completed')">Approve</button>`
-: "",
-isPending
-? `<button type="button" class="btn-reject" onclick="adminSetTransactionStatus('${escapeHtml(tx.id)}', 'declined')">Decline</button>`
-: "",
-isCompleted && !isReversed && !isCredit
-? `<button type="button" class="btn-warn" onclick="adminReverseTransaction('${escapeHtml(tx.id)}')">Reverse</button>`
-: "",
-`<button type="button" class="btn-secondary" onclick="openEditTxDateModal('${escapeHtml(tx.id)}')">Edit Date/Time</button>`,
-`<button type="button" class="btn-delete" onclick="adminDeleteTransaction('${escapeHtml(tx.id)}')">Delete</button>`
-].filter(Boolean).join("");
-
-return `
-<tr>
-<td><strong>${escapeHtml(tx.accountName || tx.accountEmail)}</strong><br><small style="color:var(--muted)">${escapeHtml(tx.accountEmail)}</small></td>
-<td><strong>${escapeHtml(tx.title || tx.description || "Transaction")}</strong>${counterparty}</td>
-<td>${escapeHtml(formatDateTimeDisplay(tx.date))}</td>
-<td class="${isCredit ? "positive" : "negative"}">${isCredit ? "+" : "-"}${formatEur(tx.amount)}</td>
-<td><span class="status-pill status-${escapeHtml(st)}">${escapeHtml(st)}</span></td>
-<td><div class="action-btns">${actionButtons}</div></td>
-</tr>
-`;
-}).join("");
-}
-
-async function adminSetTransactionStatus(txId, nextStatus) {
-if (currentRole !== "admin") return;
-const tx = (portalState.transactions || []).find((t) => t.id === txId);
-if (!tx) return;
-
-const acct = accountsCache.find((a) => a.id === tx.accountId);
-if (!acct) return;
-
-try {
-const amt = Number(tx.amount) || 0;
-const prevStatus = String(tx.status || "pending").toLowerCase();
-const wasPending = prevStatus === "pending" || prevStatus === "pending_approval";
-const wasCompleted = prevStatus === "completed" || prevStatus === "approved";
-
-let nextCurr = Number(acct.current_balance || 0);
-let nextAvail = Number(acct.available_balance || 0);
-
-if (nextStatus === "completed") {
-if (wasPending) {
-if (tx.direction === "debit") {
-nextCurr = Number((nextCurr - amt).toFixed(2));
-} else {
-nextCurr = Number((nextCurr + amt).toFixed(2));
-}
-} else if (!wasCompleted) {
-if (tx.direction === "debit") {
-nextCurr = Number((nextCurr - amt).toFixed(2));
-} else {
-nextCurr = Number((nextCurr + amt).toFixed(2));
-}
-}
-} else if (nextStatus === "declined") {
-if (wasCompleted) {
-if (tx.direction === "debit") {
-nextCurr = Number((nextCurr + amt).toFixed(2));
-} else {
-nextCurr = Number((nextCurr - amt).toFixed(2));
-}
-}
-}
-
-const { error: acctErr } = await mateoClient
-.from("accounts")
-.update({ current_balance: nextCurr, available_balance: nextAvail, updated_at: new Date().toISOString() })
-.eq("id", acct.id);
-if (acctErr) throw acctErr;
-
-const { error: txErr } = await mateoClient
-.from("transactions")
-.update({ status: nextStatus, balance_applied: nextStatus === "completed" })
-.eq("id", tx.id);
-if (txErr) throw txErr;
-
-await recalculateAvailableBalanceInDb(acct.id);
-await syncPortalDataFromSupabase();
-renderAllBalancesAndTransactions();
 renderAdminProfiles();
-notice(`Transaction marked as ${nextStatus}`);
+renderAllBalancesAndTransactions();
+notice(`${direction === "credit" ? "Credited" : "Debited"} ${formatEur(amount)} on ${acctNameLabel}`);
 } catch (err) {
-notice(`Status update failed: ${err.message}`);
+notice(`Balance adjustment failed: ${err.message}`);
 }
-}
-
-async function adminReverseTransaction(txId) {
-if (currentRole !== "admin") return;
-const tx = (portalState.transactions || []).find((t) => t.id === txId);
-if (!tx) return;
-const acct = accountsCache.find((a) => a.id === tx.accountId);
-if (!acct) return;
-
-const confirmed = window.confirm(`Reverse this ${formatEur(tx.amount)} transaction and refund the customer account?`);
-if (!confirmed) return;
-
-try {
-const amt = Number(tx.amount) || 0;
-const nextCurr = Number((Number(acct.current_balance || 0) + amt).toFixed(2));
-
-const { error: acctErr } = await mateoClient
-.from("accounts")
-.update({ current_balance: nextCurr, updated_at: new Date().toISOString() })
-.eq("id", acct.id);
-if (acctErr) throw acctErr;
-
-const { error: txErr } = await mateoClient
-.from("transactions")
-.update({ status: "reversed" })
-.eq("id", tx.id);
-if (txErr) throw txErr;
-
-const ref = "REV-" + new Date().toISOString().replace(/[-:TZ.]/g, "").slice(0, 14);
-await mateoClient
-.from("transactions")
-.insert({
-account_id: acct.id,
-recipient_name: acct.account_name,
-title: `Reversal: ${tx.title || tx.description || "Transaction"}`,
-description: `Reversed reference ${tx.reference || tx.id}`,
-category: "reversal",
-direction: "credit",
-amount: amt,
-currency: acct.currency || "EUR",
-status: "completed",
-balance_applied: true,
-reference: ref,
-occurred_at: new Date().toISOString(),
-created_by_admin: currentUserId
 });
 
-await recalculateAvailableBalanceInDb(acct.id);
-await syncPortalDataFromSupabase();
-renderAllBalancesAndTransactions();
-renderAdminProfiles();
-notice(`Reversed ${formatEur(amt)} and credited back to account`);
-} catch (err) {
-notice(`Reversal failed: ${err.message}`);
-}
-}
-
-function openEditTxDateModal(txId) {
+async function loadAdminProfiles() {
 if (currentRole !== "admin") return;
-const tx = (portalState.transactions || []).find((t) => t.id === txId);
-if (!tx) return;
-document.getElementById("editTxId").value = tx.id;
-document.getElementById("editTxDescLabel").textContent = `${tx.title || tx.description || "Transaction"} (${formatEur(tx.amount)})`;
-document.getElementById("editTxDateTimeInput").value = toDatetimeLocalValue(tx.date);
-openModal("editTxDateModal");
-}
-
-document.getElementById("editTxDateForm").addEventListener("submit", async (e) => {
-e.preventDefault();
-if (currentRole !== "admin") return;
-const txId = document.getElementById("editTxId").value;
-const dtLocal = document.getElementById("editTxDateTimeInput").value;
-if (!txId || !dtLocal) return;
-
-const isoStamp = new Date(dtLocal).toISOString();
-const { error } = await mateoClient
-.from("transactions")
-.update({ occurred_at: isoStamp })
-.eq("id", txId);
+const { data, error } = await mateoClient
+.from("profiles")
+.select("*")
+.order("created_at", { ascending: false });
 
 if (error) {
-notice(`Could not update date/time: ${error.message}`);
+adminProfilesBody.innerHTML = `<tr><td colspan="8">${escapeHtml(error.message)}</td></tr>`;
 return;
 }
 
-closeModal("editTxDateModal");
-await syncPortalDataFromSupabase();
-renderAllBalancesAndTransactions();
-notice("Transaction date & time updated");
-});
-
-async function adminDeleteTransaction(txId) {
-if (currentRole !== "admin") return;
-const tx = (portalState.transactions || []).find((t) => t.id === txId);
-if (!tx) return;
-
-const confirmed = window.confirm(`Permanently delete transaction "${tx.title || tx.description || txId}" (${formatEur(tx.amount)})?`);
-if (!confirmed) return;
-
-try {
-const { error } = await mateoClient
-.from("transactions")
-.delete()
-.eq("id", txId);
-if (error) throw error;
-
-if (tx.accountId) {
-await recalculateAvailableBalanceInDb(tx.accountId);
-}
-await syncPortalDataFromSupabase();
-renderAllBalancesAndTransactions();
+allProfilesCache = data || [];
+profilesByIdCache = Object.fromEntries(allProfilesCache.map((p) => [p.id, p]));
+updateNotificationsUI();
 renderAdminProfiles();
-notice("Transaction deleted");
-} catch (err) {
-notice(`Delete failed: ${err.message}`);
-}
+renderAdminSupportInbox();
 }
 
 async function refreshAdminDashboard() {
-await syncPortalDataFromSupabase();
+if (currentRole !== "admin") return;
 await loadAdminProfiles();
-renderAdminTransactionsTable();
-await loadSupportMessages();
-renderAdminSupportInbox();
+await syncPortalDataFromSupabase();
+renderAllBalancesAndTransactions();
 notice("Admin dashboard refreshed");
+}
+
+async function updateProfileApproval(profileId, nextStatus) {
+if (currentRole !== "admin") return;
+const targetProfile = allProfilesCache.find((p) => p.id === profileId);
+if (targetProfile && targetProfile.role === "admin") {
+notice("Administrator accounts are protected and cannot be modified.");
+return;
+}
+
+const { error } = await mateoClient
+.from("profiles")
+.update({ approval_status: nextStatus })
+.eq("id", profileId);
+
+if (error) {
+notice(`Update failed: ${error.message}`);
+return;
+}
+
+allProfilesCache = allProfilesCache.map((p) => p.id === profileId ? { ...p, approval_status: nextStatus } : p);
+updateNotificationsUI();
+renderAdminProfiles();
+notice(`Account marked as ${nextStatus}.`);
+}
+
+async function deleteCustomerProfile(profileId, label) {
+if (currentRole !== "admin") return;
+const targetProfile = allProfilesCache.find((p) => p.id === profileId);
+if (targetProfile && targetProfile.role === "admin") {
+notice("Administrator accounts are protected and cannot be deleted.");
+return;
+}
+if (profileId === currentUserId) {
+notice("You cannot delete your own active administrator account.");
+return;
+}
+
+const confirmed = window.confirm(`Are you sure you want to permanently delete "${label}"? This action cannot be undone.`);
+if (!confirmed) return;
+
+const { error } = await mateoClient
+.from("profiles")
+.delete()
+.eq("id", profileId);
+
+if (error) {
+notice(`Delete failed: ${error.message}`);
+return;
+}
+
+allProfilesCache = allProfilesCache.filter((p) => p.id !== profileId);
+renderAdminProfiles();
+notice(`Deleted profile for ${label}.`);
 }
 
 document.querySelectorAll(".filter-btn[data-filter]").forEach((btn) => {
@@ -6120,22 +6219,22 @@ if (mode === "register") {
 tabRegister.classList.add("active");
 tabSignIn.classList.remove("active");
 registerNameInput.style.display = "block";
-registerAccountNameInput.style.display = "block";
-registerPhoneInput.style.display = "block";
 registerNameInput.required = true;
-registerAccountNameInput.required = false;
+registerAccountNameInput.style.display = "block";
+registerAccountNameInput.required = true;
+registerPhoneInput.style.display = "block";
 registerPhoneInput.required = true;
 loginPasswordInput.autocomplete = "new-password";
-authSubtitle.textContent = "Register for a Mateo WiZink Bank customer account";
+authSubtitle.textContent = "Create your Mateo WiZink Bank account (requires admin approval)";
 authSubmitBtn.textContent = "Create Account";
 } else {
 tabSignIn.classList.add("active");
 tabRegister.classList.remove("active");
 registerNameInput.style.display = "none";
-registerAccountNameInput.style.display = "none";
-registerPhoneInput.style.display = "none";
 registerNameInput.required = false;
+registerAccountNameInput.style.display = "none";
 registerAccountNameInput.required = false;
+registerPhoneInput.style.display = "none";
 registerPhoneInput.required = false;
 loginPasswordInput.autocomplete = "current-password";
 authSubtitle.textContent = "Sign in to your digital banking portal";
@@ -6146,183 +6245,84 @@ authSubmitBtn.textContent = "Sign In";
 tabSignIn.addEventListener("click", () => setAuthMode("signin"));
 tabRegister.addEventListener("click", () => setAuthMode("register"));
 
-function showLoginView() {
-stopSessionInactivityTimer();
-closeCustomerSupportChat();
-dashboard.style.display = "none";
-pendingScreen.style.display = "none";
-loginScreen.style.display = "flex";
-}
-
-function showPendingView(profile) {
-stopSessionInactivityTimer();
-closeCustomerSupportChat();
-dashboard.style.display = "none";
-loginScreen.style.display = "none";
-pendingScreen.style.display = "flex";
-const status = (profile && profile.approval_status) || "pending";
-if (status === "rejected") {
-pendingMessage.textContent = "Your registration was declined during compliance review. Please contact support at mateowizinkbank2@gmail.com for assistance.";
-} else {
-pendingMessage.textContent = "Your account is awaiting administrator approval. Once approved, click Check Approval Status to enter your banking portal.";
-}
-}
-
-async function showApprovedDashboard(profile, user) {
-dashboard.style.display = "flex";
-loginScreen.style.display = "none";
-pendingScreen.style.display = "none";
-
-currentUserId = user.id;
-currentUserEmail = user.email || "";
-applyUserHeader(profile, user.email);
-
-const lastLoginText = recordUserLoginTimestamp(user.id);
-setLastLoginLabel(lastLoginText);
-
-portalState = loadPortalState(user.id);
-await syncPortalDataFromSupabase();
-await refreshCustomerPinStatus();
-renderAllBalancesAndTransactions();
-setupRealtimeSubscriptions();
-
-if (currentRole === "admin") {
-loadAdminProfiles();
-renderAdminTransactionsTable();
-loadSupportMessages().then(renderAdminSupportInbox);
-} else {
-loadSupportMessages().then(() => {
-if (isSupportDrawerOpen()) syncSupportDrawerMode();
-});
-}
-}
-
-async function fetchOrCreateProfile(user) {
-const { data: existing, error: fetchError } = await mateoClient
+async function fetchOrCreateProfile(session) {
+const user = session.user;
+const { data: existingProfile, error } = await mateoClient
 .from("profiles")
 .select("*")
 .eq("id", user.id)
 .maybeSingle();
 
-if (fetchError) throw fetchError;
-if (existing) return existing;
+if (error) throw error;
+if (existingProfile) {
+const metaAccountName = user.user_metadata?.account_name;
+const metaFullName = user.user_metadata?.full_name;
+const metaPhone = user.user_metadata?.phone;
+const patch = {};
+if (!existingProfile.account_name && (metaAccountName || metaFullName)) {
+patch.account_name = metaAccountName || metaFullName;
+}
+if (!existingProfile.full_name && metaFullName) {
+patch.full_name = metaFullName;
+}
+if (!existingProfile.phone && metaPhone) {
+patch.phone = metaPhone;
+}
+if (Object.keys(patch).length) {
+const { data: updated } = await mateoClient
+.from("profiles")
+.update(patch)
+.eq("id", user.id)
+.select()
+.single();
+if (updated) return updated;
+}
+return existingProfile;
+}
 
-const meta = user.user_metadata || {};
-const chosenAccountName = (meta.account_name || meta.full_name || user.email?.split("@")[0] || "Primary Checking").trim();
-const newProfile = {
+const fullName =
+user.user_metadata?.full_name ||
+registerNameInput.value.trim() ||
+(user.email ? user.email.split("@")[0] : "New Customer");
+
+const accountName =
+user.user_metadata?.account_name ||
+registerAccountNameInput.value.trim() ||
+fullName;
+
+const phone =
+user.user_metadata?.phone ||
+registerPhoneInput.value.trim() ||
+"";
+
+const { data: insertedProfile, error: insertError } = await mateoClient
+.from("profiles")
+.insert({
 id: user.id,
 email: user.email,
-full_name: meta.full_name || user.email?.split("@")[0] || "Customer",
-account_name: chosenAccountName,
-phone: meta.phone || "",
+full_name: fullName,
+account_name: accountName,
+phone,
 role: "customer",
 approval_status: "pending"
-};
-
-const { data: inserted, error: insertError } = await mateoClient
-.from("profiles")
-.upsert(newProfile, { onConflict: "id" })
+})
 .select()
 .single();
 
 if (insertError) throw insertError;
-return inserted;
+return insertedProfile;
 }
 
 async function resolveUserAccess(session) {
-if (authResolveInFlight) return;
-authResolveInFlight = true;
-try {
 if (!session || !session.user) {
-sessionProcessedForUser = null;
+stopSessionInactivityTimer();
 currentUserId = null;
-stopSessionInactivityTimer();
-showLoginView();
-return;
-}
-
-const user = session.user;
-const profile = await fetchOrCreateProfile(user);
-
-if (profile.role === "admin" || profile.approval_status === "approved") {
-await showApprovedDashboard(profile, user);
-} else {
-showPendingView(profile);
-}
-} catch (err) {
-loginError.textContent = err.message || "Unable to verify account status.";
-showLoginView();
-} finally {
-authResolveInFlight = false;
-}
-}
-
-loginForm.addEventListener("submit", async (e) => {
-e.preventDefault();
-loginError.textContent = "";
-loginNotice.textContent = "";
-
-const email = loginEmailInput.value.trim();
-const password = loginPasswordInput.value;
-
-if (authMode === "register") {
-const fullName = registerNameInput.value.trim();
-const acctLabelInput = registerAccountNameInput.value.trim();
-const phone = registerPhoneInput.value.trim();
-const chosenAcctName = acctLabelInput || fullName || email.split("@")[0] || "Primary Checking";
-
-if (!fullName || !phone) {
-loginError.textContent = "Please enter your full name and phone number.";
-return;
-}
-
-const { data, error } = await mateoClient.auth.signUp({
-email,
-password,
-options: {
-data: { full_name: fullName, account_name: chosenAcctName, phone }
-}
-});
-
-if (error) {
-loginError.textContent = error.message;
-return;
-}
-
-if (data.session && data.user) {
-await fetchOrCreateProfile(data.user);
-await resolveUserAccess(data.session);
-} else {
-setAuthMode("signin");
-loginNotice.textContent = "Account created. If email confirmation is enabled, verify your email, then sign in to await approval.";
-}
-return;
-}
-
-const { data, error } = await mateoClient.auth.signInWithPassword({ email, password });
-if (error) {
-loginError.textContent = error.message;
-return;
-}
-
-if (data.session) {
-sessionProcessedForUser = data.session.user.id;
-await resolveUserAccess(data.session);
-}
-});
-
-refreshApprovalBtn.addEventListener("click", async () => {
-const { data: { session } } = await mateoClient.auth.getSession();
-if (!session) {
-showLoginView();
-return;
-}
-await resolveUserAccess(session);
-});
-
-async function signOutUser() {
-stopSessionInactivityTimer();
-closeCustomerSupportChat();
+currentUserEmail = "";
+currentRole = "customer";
+selectedAccountId = null;
+accountsCache = [];
+sessionProcessedForUser = null;
+activePrechatSession = null;
 if (realtimeChannel) {
 mateoClient.removeChannel(realtimeChannel);
 realtimeChannel = null;
@@ -6331,47 +6331,161 @@ if (supportRealtimeChannel) {
 mateoClient.removeChannel(supportRealtimeChannel);
 supportRealtimeChannel = null;
 }
-sessionProcessedForUser = null;
-currentUserId = null;
-currentRole = "customer";
-customerHasPin = false;
-pendingPinAuthorizedCallback = null;
-accountsCache = [];
-selectedAccountId = null;
-supportMessagesCache = [];
-onlineCustomerPresence = {};
-typingCustomerUsers = {};
-activePrechatSession = null;
-await mateoClient.auth.signOut();
-showLoginView();
+closeCustomerSupportChat();
+updateSupportUnreadBadge();
+dashboard.style.display = "none";
+pendingScreen.style.display = "none";
+loginScreen.style.display = "flex";
+return;
 }
+
+if (authResolveInFlight) return;
+authResolveInFlight = true;
+
+try {
+const user = session.user;
+const isNewSessionTurn = sessionProcessedForUser !== user.id;
+currentUserId = user.id;
+currentUserEmail = user.email || "";
+portalState = loadPortalState(currentUserId);
+const profile = await fetchOrCreateProfile(session);
+const role = profile.role || "customer";
+const approvalStatus = profile.approval_status || "pending";
+
+if (role === "admin" || approvalStatus === "approved") {
+loginScreen.style.display = "none";
+pendingScreen.style.display = "none";
+dashboard.style.display = "flex";
+applyUserHeader(profile, user.email);
+
+if (isNewSessionTurn) {
+sessionProcessedForUser = user.id;
+const prevLoginText = recordUserLoginTimestamp(user.id);
+setLastLoginLabel(prevLoginText);
+setupRealtimeSubscriptions();
+}
+
+await syncPortalDataFromSupabase();
+await refreshCustomerPinStatus();
+await loadSupportMessages();
+renderAllBalancesAndTransactions();
+
+if (role === "admin") {
+await loadAdminProfiles();
+}
+} else {
+stopSessionInactivityTimer();
+dashboard.style.display = "none";
+loginScreen.style.display = "none";
+pendingScreen.style.display = "flex";
+pendingMessage.textContent = approvalStatus === "rejected"
+? `Access for ${user.email} was rejected by an administrator. Contact mateowizinkbank2@gmail.com for assistance.`
+: `Account ${user.email} (${resolveAccountName(profile, null, user.email, profile.full_name)}) is registered and awaiting administrator approval before portal access is enabled.`;
+}
+} catch (err) {
+stopSessionInactivityTimer();
+dashboard.style.display = "none";
+pendingScreen.style.display = "none";
+loginScreen.style.display = "flex";
+loginError.textContent = err.message || "Unable to verify account status.";
+} finally {
+authResolveInFlight = false;
+}
+}
+
+async function signOutUser() {
+stopSessionInactivityTimer();
+await mateoClient.auth.signOut();
+currentUserId = null;
+currentUserEmail = "";
+currentRole = "customer";
+selectedAccountId = null;
+accountsCache = [];
+sessionProcessedForUser = null;
+activePrechatSession = null;
+if (realtimeChannel) {
+mateoClient.removeChannel(realtimeChannel);
+realtimeChannel = null;
+}
+if (supportRealtimeChannel) {
+mateoClient.removeChannel(supportRealtimeChannel);
+supportRealtimeChannel = null;
+}
+closeCustomerSupportChat();
+updateSupportUnreadBadge();
+dashboard.style.display = "none";
+pendingScreen.style.display = "none";
+loginScreen.style.display = "flex";
+}
+
+loginForm.addEventListener("submit", async (e) => {
+e.preventDefault();
+loginError.textContent = "";
+loginNotice.textContent = "";
+authSubmitBtn.disabled = true;
+
+const email = loginEmailInput.value.trim();
+const password = loginPasswordInput.value;
+
+try {
+if (authMode === "register") {
+const fullName = registerNameInput.value.trim();
+const accountName = registerAccountNameInput.value.trim();
+const phone = registerPhoneInput.value.trim();
+if (!fullName || !accountName || !phone) {
+throw new Error("Please enter your full name, account label, and phone number.");
+}
+
+const { data, error } = await mateoClient.auth.signUp({
+email,
+password,
+options: {
+data: {
+full_name: fullName,
+account_name: accountName,
+phone
+}
+}
+});
+if (error) throw error;
+
+if (data.session) {
+await resolveUserAccess(data.session);
+} else {
+setAuthMode("signin");
+loginNotice.textContent = "Account created. Please confirm your email if required and wait for administrator approval.";
+}
+} else {
+const { data, error } = await mateoClient.auth.signInWithPassword({
+email,
+password
+});
+if (error) throw error;
+await resolveUserAccess(data.session);
+}
+} catch (err) {
+loginError.textContent = err.message || "Authentication failed. Please try again.";
+} finally {
+authSubmitBtn.disabled = false;
+}
+});
+
+refreshApprovalBtn.addEventListener("click", async () => {
+const { data: { session } } = await mateoClient.auth.getSession();
+if (session) {
+await resolveUserAccess(session);
+}
+});
 
 pendingLogoutBtn.addEventListener("click", signOutUser);
 
-mateoClient.auth.onAuthStateChange(async (event, session) => {
-if (event === "SIGNED_OUT" || !session) {
-sessionProcessedForUser = null;
-currentUserId = null;
-stopSessionInactivityTimer();
-showLoginView();
-return;
-}
-if (event === "SIGNED_IN" && session.user && sessionProcessedForUser === session.user.id) {
-return;
-}
-if (session.user) {
-sessionProcessedForUser = session.user.id;
-}
-await resolveUserAccess(session);
+mateoClient.auth.onAuthStateChange((_event, session) => {
+resolveUserAccess(session);
 });
 
-(async function initAuthGate() {
-const { data: { session } } = await mateoClient.auth.getSession();
-if (session && session.user) {
-sessionProcessedForUser = session.user.id;
-}
-await resolveUserAccess(session);
-})();
+mateoClient.auth.getSession().then(({ data: { session } }) => {
+resolveUserAccess(session);
+});
 </script>
 </body>
 </html>
