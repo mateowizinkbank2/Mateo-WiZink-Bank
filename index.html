@@ -14,6 +14,8 @@ display: none;
 html, body {
 -ms-overflow-style: none;
 scrollbar-width: none;
+max-width: 100%;
+overflow-x: hidden;
 }
 :root {
 --navy: #06143d;
@@ -46,7 +48,7 @@ color: var(--text);
 button, input, select { font: inherit; }
 button { cursor: pointer; transition: background-color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease; }
 
-.app { display: flex; min-height: 100vh; }
+.app { display: flex; min-height: 100vh; width: 100%; max-width: 100%; overflow-x: hidden; }
 
 /* Sidebar */
 .sidebar {
@@ -152,9 +154,10 @@ border-radius: 8px;
 .logout svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2; }
 
 /* Main Layout */
-.main { min-width: 0; flex: 1; padding: 20px 24px 16px; }
+.main { min-width: 0; max-width: 100%; flex: 1; padding: 20px 24px 16px; overflow-x: hidden; }
 .topbar {
 min-height: 52px;
+max-width: 100%;
 display: flex;
 align-items: center;
 justify-content: space-between;
@@ -185,6 +188,7 @@ gap: 10px;
 font-size: 14px;
 font-weight: 600;
 flex-wrap: wrap;
+max-width: 100%;
 position: relative;
 }
 .avatar {
@@ -197,6 +201,7 @@ display: grid;
 place-items: center;
 font-weight: 700;
 font-size: 15px;
+flex-shrink: 0;
 }
 .role-badge {
 background: #e3edff;
@@ -284,6 +289,8 @@ margin-bottom: 8px;
 /* Hero Welcome Banner */
 .welcome {
 min-height: 176px;
+width: 100%;
+max-width: 100%;
 border-radius: 20px;
 background: linear-gradient(90deg, rgba(4, 20, 65, 0.96), rgba(4, 39, 104, 0.58)),
 url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1800&q=85') center 48%/cover;
@@ -292,16 +299,18 @@ padding: 28px 36px;
 margin-bottom: 18px;
 overflow: hidden;
 }
-.welcome small { font-size: 16px; color: #dbe7ff; font-weight: 500; }
-.welcome h1 { font-size: 34px; margin: 4px 0 8px; letter-spacing: -0.02em; }
-.welcome p { font-size: 15px; margin: 0; color: #e8f0ff; }
+.welcome small { font-size: 16px; color: #dbe7ff; font-weight: 500; display: block; }
+.welcome h1 { font-size: 34px; margin: 4px 0 8px; letter-spacing: -0.02em; overflow-wrap: anywhere; }
+.welcome p { font-size: 15px; margin: 0; color: #e8f0ff; overflow-wrap: anywhere; }
 .line { height: 5px; width: 68px; background: var(--accent); border-radius: 10px; margin-top: 14px; }
 
 /* Dashboard Grid */
-.content { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(320px, 0.85fr); gap: 18px; }
+.content { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(320px, 0.85fr); gap: 18px; width: 100%; max-width: 100%; }
+.content > div { min-width: 0; max-width: 100%; }
 
 .balance {
 min-height: 268px;
+max-width: 100%;
 border-radius: 20px;
 padding: 26px 34px;
 color: #fff;
@@ -331,7 +340,7 @@ flex-wrap: wrap;
 position: relative;
 z-index: 2;
 }
-.account-title { display: flex; align-items: center; gap: 14px; font-size: 20px; font-weight: 700; }
+.account-title { display: flex; align-items: center; gap: 14px; font-size: 20px; font-weight: 700; min-width: 0; flex-wrap: wrap; }
 .wallet-icon {
 width: 44px;
 height: 44px;
@@ -339,6 +348,7 @@ border-radius: 12px;
 background: rgba(255, 255, 255, 0.12);
 display: grid;
 place-items: center;
+flex-shrink: 0;
 }
 .wallet-icon svg { width: 22px; height: 22px; stroke: #fff; fill: none; stroke-width: 2; }
 .tier-badge {
@@ -358,6 +368,7 @@ padding: 7px 12px;
 font-size: 13px;
 font-weight: 600;
 outline: none;
+max-width: 100%;
 }
 .account-switcher option { color: var(--navy); background: #fff; }
 .account-meta-bar {
@@ -369,7 +380,7 @@ flex-wrap: wrap;
 position: relative;
 z-index: 2;
 }
-.number { color: #dbe6ff; font-size: 13px; letter-spacing: 0.02em; }
+.number { color: #dbe6ff; font-size: 13px; letter-spacing: 0.02em; overflow-wrap: anywhere; }
 .copy-chip {
 border: 1px solid rgba(255, 255, 255, 0.28);
 background: rgba(255, 255, 255, 0.12);
@@ -412,6 +423,7 @@ border: 1px solid var(--border);
 border-radius: 20px;
 padding: 22px 24px;
 box-shadow: 0 4px 16px rgba(16, 29, 67, 0.04);
+max-width: 100%;
 }
 .quick h2, .transactions h2, .admin-panel h2, .subview-card h2, .insights-card h2 {
 font-size: 18px;
@@ -854,6 +866,7 @@ white-space: nowrap;
 .promo {
 margin-top: 18px;
 min-height: 210px;
+max-width: 100%;
 border-radius: 20px;
 background: linear-gradient(125deg, #071943, #075bd8);
 color: #fff;
@@ -1113,6 +1126,7 @@ flex-wrap: wrap;
 /* Footer Disclaimer */
 .disclaimer {
 margin-top: 18px;
+max-width: 100%;
 border: 1px solid #cbd8f6;
 background: #f8faff;
 border-radius: 16px;
@@ -1929,21 +1943,24 @@ font-weight: 700;
 
 @media (max-width: 1024px) {
 .sidebar { width: 215px; }
-.content { grid-template-columns: 1fr; }
+.content { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 680px) {
-.app { display: block; }
-.sidebar { width: 100%; padding: 14px; display: block; }
+.app { display: block !important; width: 100%; max-width: 100%; overflow-x: hidden; }
+.sidebar { width: 100%; max-width: 100%; padding: 14px; display: block; }
 .brand { margin: 0 0 12px; font-size: 18px; }
 .logo { width: 40px; height: 40px; font-size: 22px; margin-bottom: 6px; }
-.nav { display: flex; overflow-x: auto; gap: 6px; padding-bottom: 4px; }
+.nav { display: flex; overflow-x: auto; gap: 6px; padding-bottom: 4px; max-width: 100%; }
 .nav button { white-space: nowrap; padding: 9px 12px; }
 .security, .logout { display: none; }
-.main { display: block; width: 100%; padding: 14px; }
+.main { display: block !important; width: 100% !important; max-width: 100%; padding: 14px; overflow-x: hidden; }
+.topbar { flex-direction: column; align-items: stretch; gap: 10px; }
 .search { width: 100%; max-width: none; }
-.welcome { padding: 22px 20px; }
+.user { justify-content: flex-start; }
+.content { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+.welcome { padding: 20px 18px; }
 .welcome h1 { font-size: 26px; }
-.balance { padding: 22px 18px; }
+.balance { padding: 20px 16px; }
 .account-meta-bar { margin-left: 0; }
 .balances { gap: 16px; }
 .balances > div + div { padding-left: 16px; }
@@ -5764,44 +5781,53 @@ notice(`Approval failed: ${rpcRes.error}`);
 return;
 }
 
+const tx = (portalState.transactions || []).find((t) => t.id === txId);
+if (tx && tx.accountId) await recalculateAvailableBalanceInDb(tx.accountId);
+if (tx && tx.targetUserId && tx.targetUserId !== tx.accountUserId) {
+const recipientAcct = accountsCache.find((a) => a.user_id === tx.targetUserId);
+if (recipientAcct) {
+await applyBalanceDeltaToAccount(recipientAcct.id, Number(tx.amount || 0));
+}
+}
+
 await syncPortalDataFromSupabase();
 renderAllBalancesAndTransactions();
 renderAdminProfiles();
-notice("Transaction approved via approve_pending_transfer RPC!");
+notice("Transaction approved and balance updated");
 } catch (err) {
 notice(`Approve failed: ${err.message}`);
 }
 }
 
-async function declineOrRejectTransaction(txId, decision) {
+async function declineOrRejectTransaction(txId, decisionStatus) {
 if (currentRole !== "admin") return;
-try {
-const reason = decision === "rejected" ? "Rejected by compliance" : "Declined by compliance";
-const { data: rpcRes, error: rpcErr } = await mateoClient.rpc("reject_pending_transfer", {
-p_transaction_id: txId,
-p_admin_user_id: currentUserId,
-p_reason: reason
-});
-
-if (rpcErr) throw rpcErr;
-if (rpcRes && rpcRes.success === false) {
-notice(`Action failed: ${rpcRes.error}`);
+const tx = (portalState.transactions || []).find((t) => t.id === txId);
+if (!tx) return;
+const st = String(tx.status || "").toLowerCase();
+if (st === "completed" || st === "approved" || st === "reversed" || tx.balanceApplied || tx.balance_applied) {
+notice("Settled or reversed transactions cannot be declined or rejected.");
 return;
 }
 
-if (decision === "declined") {
-await mateoClient
+try {
+const { error } = await mateoClient
 .from("transactions")
-.update({ status: "declined" })
+.update({
+status: decisionStatus,
+reviewed_by_admin: currentUserId,
+reviewed_at: new Date().toISOString()
+})
 .eq("id", txId);
-}
 
+if (error) throw error;
+
+if (tx.accountId) await recalculateAvailableBalanceInDb(tx.accountId);
 await syncPortalDataFromSupabase();
 renderAllBalancesAndTransactions();
 renderAdminProfiles();
-notice(`Transaction ${decision} — pending hold released to Available Balance.`);
+notice(`Transaction marked as ${decisionStatus}`);
 } catch (err) {
-notice(`Update failed: ${err.message}`);
+notice(`Status update failed: ${err.message}`);
 }
 }
 
@@ -5810,50 +5836,58 @@ if (currentRole !== "admin") return;
 const tx = (portalState.transactions || []).find((t) => t.id === txId);
 if (!tx) return;
 const st = String(tx.status || "").toLowerCase();
-if (st !== "completed" && st !== "approved") {
-notice("Only completed/approved transactions can be reversed.");
+if ((st !== "completed" && st !== "approved") || st === "reversed" || String(tx.title || "").startsWith("Reversal –")) {
+notice("Only completed, non-reversed transactions can be reversed.");
 return;
 }
 
-const ok = window.confirm(`Reverse "${tx.title || tx.description}" (${formatEur(tx.amount)})? This will restore/adjust the account balance and mark this transaction as reversed.`);
-if (!ok) return;
+const amt = Number(tx.amount) || 0;
+const reversalDelta = tx.direction === "debit" ? amt : -amt;
 
 try {
+if (tx.accountId) {
+await applyBalanceDeltaToAccount(tx.accountId, reversalDelta);
+}
+
 const { error: updErr } = await mateoClient
 .from("transactions")
-.update({ status: "reversed", balance_applied: false })
-.eq("id", tx.id);
+.update({
+status: "reversed",
+reviewed_by_admin: currentUserId,
+reviewed_at: new Date().toISOString()
+})
+.eq("id", txId);
 if (updErr) throw updErr;
 
-const reversalDelta = tx.direction === "debit" ? Number(tx.amount) : -Number(tx.amount);
-await applyBalanceDeltaToAccount(tx.accountId, reversalDelta);
-
-const refCode = "REV-" + new Date().toISOString().replace(/[-:TZ.]/g, "").slice(0, 14);
+if (tx.accountId) {
+const revTitle = `Reversal – ${tx.title || tx.description || "Transaction"}`;
+const revRef = "REV-" + new Date().toISOString().replace(/[-:TZ.]/g, "").slice(0, 14);
 await mateoClient
 .from("transactions")
 .insert({
 account_id: tx.accountId,
 recipient_name: tx.recipientName || tx.accountName,
-title: `Reversal – ${tx.title || tx.description || "Transaction"}`,
-description: `Reversal of reference ${tx.reference || tx.id}`,
+title: revTitle,
+description: revTitle,
 category: "reversal",
 direction: tx.direction === "debit" ? "credit" : "debit",
-amount: Number(tx.amount),
+amount: amt,
 currency: tx.currency || "EUR",
 status: "completed",
 balance_applied: true,
-reference: refCode,
+reference: revRef,
 occurred_at: new Date().toISOString(),
 created_by_admin: currentUserId
 });
-
 await recalculateAvailableBalanceInDb(tx.accountId);
+}
+
 await syncPortalDataFromSupabase();
 renderAllBalancesAndTransactions();
 renderAdminProfiles();
-notice(`Reversed ${formatEur(tx.amount)} and updated account balance.`);
+notice("Transaction reversed and ledger balance adjusted");
 } catch (err) {
-notice(`Reverse failed: ${err.message}`);
+notice(`Reversal failed: ${err.message}`);
 }
 }
 
@@ -5871,24 +5905,23 @@ document.getElementById("editTxDateForm").addEventListener("submit", async (e) =
 e.preventDefault();
 if (currentRole !== "admin") return;
 const txId = document.getElementById("editTxId").value;
-const dtLocal = document.getElementById("editTxDateTimeInput").value;
-const tx = (portalState.transactions || []).find((t) => t.id === txId);
-if (!tx || !dtLocal) return;
+const localVal = document.getElementById("editTxDateTimeInput").value;
+if (!txId || !localVal) return;
 
-const nextIso = new Date(dtLocal).toISOString();
+const isoStamp = new Date(localVal).toISOString();
 const { error } = await mateoClient
 .from("transactions")
-.update({ occurred_at: nextIso })
-.eq("id", tx.id);
+.update({ occurred_at: isoStamp })
+.eq("id", txId);
 
 if (error) {
-notice(`Date update failed: ${error.message}`);
+notice(`Could not update date/time: ${error.message}`);
 return;
 }
 
+closeModal("editTxDateModal");
 await syncPortalDataFromSupabase();
 renderAllBalancesAndTransactions();
-closeModal("editTxDateModal");
 notice("Transaction date & time updated");
 });
 
@@ -5896,24 +5929,28 @@ async function deleteTransaction(txId) {
 if (currentRole !== "admin") return;
 const tx = (portalState.transactions || []).find((t) => t.id === txId);
 if (!tx) return;
-const ok = window.confirm(`Permanently delete transaction "${tx.title || tx.description}" (${formatEur(tx.amount)})?`);
+
+const ok = window.confirm(`Delete transaction "${tx.title || tx.description || tx.id}" (${formatEur(tx.amount)})?`);
 if (!ok) return;
 
-try {
 const st = String(tx.status || "").toLowerCase();
-const wasSettled = (st === "completed" || st === "approved") && st !== "reversed";
-if (wasSettled) {
-const undoDelta = tx.direction === "credit" ? -Number(tx.amount) : Number(tx.amount);
-await applyBalanceDeltaToAccount(tx.accountId, undoDelta);
+const isSettled = st === "completed" || st === "approved";
+const amt = Number(tx.amount) || 0;
+
+try {
+if (isSettled && tx.accountId) {
+const revertDelta = tx.direction === "credit" ? -amt : amt;
+await applyBalanceDeltaToAccount(tx.accountId, revertDelta);
 }
 
 const { error } = await mateoClient
 .from("transactions")
 .delete()
-.eq("id", tx.id);
+.eq("id", txId);
+
 if (error) throw error;
 
-await recalculateAvailableBalanceInDb(tx.accountId);
+if (tx.accountId) await recalculateAvailableBalanceInDb(tx.accountId);
 await syncPortalDataFromSupabase();
 renderAllBalancesAndTransactions();
 renderAdminProfiles();
@@ -5932,20 +5969,20 @@ renderAdminSupportInbox();
 notice("Admin dashboard refreshed");
 }
 
-document.querySelectorAll(".filter-btn:not(.tx-filter-btn)").forEach((btn) => {
+document.querySelectorAll(".filter-btn[data-filter]").forEach((btn) => {
 btn.addEventListener("click", () => {
-document.querySelectorAll(".filter-btn:not(.tx-filter-btn)").forEach((b) => b.classList.remove("active"));
+document.querySelectorAll(".filter-btn[data-filter]").forEach((b) => b.classList.remove("active"));
 btn.classList.add("active");
-activeFilter = btn.getAttribute("data-filter");
+activeFilter = btn.getAttribute("data-filter") || "all";
 renderAdminProfiles();
 });
 });
 
-document.querySelectorAll(".tx-filter-btn").forEach((btn) => {
+document.querySelectorAll(".tx-filter-btn[data-tx-filter]").forEach((btn) => {
 btn.addEventListener("click", () => {
-document.querySelectorAll(".tx-filter-btn").forEach((b) => b.classList.remove("active"));
+document.querySelectorAll(".tx-filter-btn[data-tx-filter]").forEach((b) => b.classList.remove("active"));
 btn.classList.add("active");
-activeTxFilter = btn.getAttribute("data-tx-filter");
+activeTxFilter = btn.getAttribute("data-tx-filter") || "all";
 renderAdminTransactionsTable();
 });
 });
@@ -5954,7 +5991,6 @@ function setAuthMode(mode) {
 authMode = mode;
 loginError.textContent = "";
 loginNotice.textContent = "";
-
 if (mode === "register") {
 tabRegister.classList.add("active");
 tabSignIn.classList.remove("active");
@@ -5964,8 +6000,8 @@ registerPhoneInput.style.display = "block";
 registerNameInput.required = true;
 registerAccountNameInput.required = true;
 registerPhoneInput.required = true;
-loginPasswordInput.autocomplete = "new-password";
-authSubtitle.textContent = "Register for a Mateo WiZink Bank account (requires admin approval)";
+loginPasswordInput.setAttribute("autocomplete", "new-password");
+authSubtitle.textContent = "Create a customer account (requires administrator approval)";
 authSubmitBtn.textContent = "Create Account";
 } else {
 tabSignIn.classList.add("active");
@@ -5976,7 +6012,7 @@ registerPhoneInput.style.display = "none";
 registerNameInput.required = false;
 registerAccountNameInput.required = false;
 registerPhoneInput.required = false;
-loginPasswordInput.autocomplete = "current-password";
+loginPasswordInput.setAttribute("autocomplete", "current-password");
 authSubtitle.textContent = "Sign in to your digital banking portal";
 authSubmitBtn.textContent = "Sign In";
 }
@@ -5985,98 +6021,150 @@ authSubmitBtn.textContent = "Sign In";
 tabSignIn.addEventListener("click", () => setAuthMode("signin"));
 tabRegister.addEventListener("click", () => setAuthMode("register"));
 
-function showLoginView() {
+function showLoginScreen() {
 stopCustomerInactivityTimer();
-if (realtimeChannel) {
-mateoClient.removeChannel(realtimeChannel);
-realtimeChannel = null;
-}
-if (supportRealtimeChannel) {
-mateoClient.removeChannel(supportRealtimeChannel);
-supportRealtimeChannel = null;
-}
-currentUserId = null;
-sessionProcessedForUser = null;
+closeTxPinModal();
+closeCustomerSupportChat();
 dashboard.style.display = "none";
 pendingScreen.style.display = "none";
 loginScreen.style.display = "flex";
 }
 
-function showPendingApprovalView(fullName) {
+function showPendingScreen(message) {
 stopCustomerInactivityTimer();
+closeTxPinModal();
+closeCustomerSupportChat();
 dashboard.style.display = "none";
 loginScreen.style.display = "none";
 pendingScreen.style.display = "flex";
-pendingMessage.textContent = fullName
-? `Thank you, ${fullName}. Your account is registered and awaiting administrator approval before portal access is enabled.`
-: "Your account is registered and awaiting administrator approval before portal access is enabled.";
+if (message) pendingMessage.textContent = message;
 }
 
 function showApprovedDashboard() {
 pendingScreen.style.display = "none";
 loginScreen.style.display = "none";
-dashboard.style.display = "flex";
+dashboard.style.display = window.innerWidth <= 680 ? "block" : "flex";
 }
 
-async function resolveUserAccess(session) {
-if (!session || !session.user) {
-showLoginView();
-return;
+window.addEventListener("resize", () => {
+if (dashboard.style.display === "block" || dashboard.style.display === "flex") {
+dashboard.style.display = window.innerWidth <= 680 ? "block" : "flex";
 }
-if (authResolveInFlight) return;
-authResolveInFlight = true;
+});
 
-try {
-const user = session.user;
-currentUserId = user.id;
-currentUserEmail = user.email || "";
-
-const { data: profile, error: profErr } = await mateoClient
+async function fetchOrBootstrapProfile(user) {
+const { data: existing, error } = await mateoClient
 .from("profiles")
 .select("*")
 .eq("id", user.id)
 .maybeSingle();
 
-if (profErr) {
-loginError.textContent = `Could not load user profile: ${profErr.message}`;
-showLoginView();
-return;
-}
-
-const effectiveProfile = profile || {
+if (error) {
+return {
 id: user.id,
 email: user.email,
+full_name: user.user_metadata?.full_name || user.email?.split("@")[0] || "Customer",
 account_name: user.user_metadata?.account_name || user.user_metadata?.full_name || "Primary Checking",
-full_name: user.user_metadata?.full_name || "",
 phone: user.user_metadata?.phone || "",
+role: "customer",
+approval_status: "pending",
+_queryError: error.message
+};
+}
+
+if (existing) {
+const metaAcct = user.user_metadata?.account_name;
+const metaName = user.user_metadata?.full_name;
+const metaPhone = user.user_metadata?.phone;
+if (!existing.account_name && (metaAcct || metaName)) {
+existing.account_name = metaAcct || metaName;
+}
+if (!existing.full_name && metaName) {
+existing.full_name = metaName;
+}
+if (!existing.phone && metaPhone) {
+existing.phone = metaPhone;
+}
+return existing;
+}
+
+const fullName = user.user_metadata?.full_name || user.email?.split("@")[0] || "Customer";
+const accountName = user.user_metadata?.account_name || fullName || "Primary Checking";
+const phone = user.user_metadata?.phone || "";
+const newProfile = {
+id: user.id,
+email: user.email,
+full_name: fullName,
+account_name: accountName,
+phone,
 role: "customer",
 approval_status: "pending"
 };
 
-const approvalStatus = (effectiveProfile.approval_status || "pending").toLowerCase();
-const isAdmin = effectiveProfile.role === "admin";
+const { data: inserted } = await mateoClient
+.from("profiles")
+.upsert(newProfile, { onConflict: "id" })
+.select()
+.maybeSingle();
 
-if (!isAdmin && approvalStatus !== "approved") {
-showPendingApprovalView(effectiveProfile.full_name || effectiveProfile.email);
+return inserted || newProfile;
+}
+
+async function resolveUserAccess(session) {
+if (authResolveInFlight) return;
+authResolveInFlight = true;
+try {
+if (!session || !session.user) {
+currentUserId = null;
+currentUserEmail = "";
+sessionProcessedForUser = null;
+stopCustomerInactivityTimer();
+showLoginScreen();
 return;
 }
 
-applyUserHeader(effectiveProfile, user.email);
-portalState = loadPortalState(user.id);
-await syncPortalDataFromSupabase();
-await refreshCustomerPinStatus();
+const user = session.user;
+const isNewUserSession = sessionProcessedForUser !== user.id;
+currentUserId = user.id;
+currentUserEmail = user.email || "";
 
-if (sessionProcessedForUser !== user.id) {
-sessionProcessedForUser = user.id;
-const loginDisplay = recordUserLoginTimestamp(user.id);
-setLastLoginLabel(loginDisplay);
+const profile = await fetchOrBootstrapProfile(user);
+if (profile._queryError) {
+showLoginScreen();
+loginError.textContent = "Profile lookup error: " + profile._queryError;
+return;
 }
 
+const isAdmin = profile.role === "admin";
+const isApproved = isAdmin || profile.approval_status === "approved";
+
+if (!isApproved) {
+const statusText = profile.approval_status === "rejected"
+? "Your account registration was not approved. Please contact Mateo WiZink Bank support for assistance."
+: "Your account is registered and awaiting administrator approval before accessing the banking portal.";
+showPendingScreen(statusText);
+return;
+}
+
+if (isNewUserSession) {
+sessionProcessedForUser = user.id;
+portalState = loadPortalState(user.id);
+setLastLoginLabel(recordUserLoginTimestamp(user.id));
+}
+
+applyUserHeader(profile, user.email);
 showApprovedDashboard();
+await syncPortalDataFromSupabase();
+await loadSupportMessages();
+updateSupportUnreadBadge();
+if (currentRole !== "admin") {
+await refreshCustomerPinStatus();
+resetCustomerInactivityTimer();
+}
 renderAllBalancesAndTransactions();
 setupRealtimeSubscriptions();
-await loadSupportMessages();
-if (currentRole === "admin") {
+
+if (isAdmin) {
 await loadAdminProfiles();
 renderAdminTransactionsTable();
 renderAdminSupportInbox();
@@ -6090,15 +6178,8 @@ loginForm.addEventListener("submit", async (e) => {
 e.preventDefault();
 loginError.textContent = "";
 loginNotice.textContent = "";
-
 const email = loginEmailInput.value.trim();
 const password = loginPasswordInput.value;
-
-if (!email || !password) {
-loginError.textContent = "Please enter both email and password.";
-return;
-}
-
 authSubmitBtn.disabled = true;
 
 try {
@@ -6107,81 +6188,35 @@ const fullName = registerNameInput.value.trim();
 const accountName = registerAccountNameInput.value.trim();
 const phone = registerPhoneInput.value.trim();
 if (!fullName || !accountName || !phone) {
-loginError.textContent = "Please enter your full name, account name, and phone number.";
+loginError.textContent = "Please enter your full name, account label, and phone number.";
 return;
 }
-
-const { data: signUpData, error: signUpErr } = await mateoClient.auth.signUp({
+const { data, error } = await mateoClient.auth.signUp({
 email,
 password,
 options: {
-data: {
-full_name: fullName,
-account_name: accountName,
-phone
-}
+data: { full_name: fullName, account_name: accountName, phone }
 }
 });
-
-if (signUpErr) {
-loginError.textContent = signUpErr.message;
+if (error) {
+loginError.textContent = error.message;
 return;
 }
-
-const newUserId = signUpData?.user?.id;
-if (newUserId) {
-await mateoClient
-.from("profiles")
-.upsert({
-id: newUserId,
-email,
-account_name: accountName,
-full_name: fullName,
-phone,
-role: "customer",
-approval_status: "pending"
-}, { onConflict: "id" });
-
-const suffix = String(Math.floor(1000 + Math.random() * 9000));
-const shortId = String(newUserId).replaceAll("-", "").slice(0, 8).toUpperCase();
-await mateoClient
-.from("accounts")
-.upsert({
-user_id: newUserId,
-account_name: accountName,
-tier: "Standard",
-account_type: "checking",
-account_number_full: `MWB-${shortId}-${suffix}`,
-iban: buildFallbackIban(newUserId, suffix),
-bic_swift: "WZKESMM1",
-last_four: suffix,
-currency: "EUR",
-available_balance: 0,
-current_balance: 0,
-is_primary: true,
-status: "active"
-}, { onConflict: "user_id" });
-}
-
-if (signUpData?.session) {
-await resolveUserAccess(signUpData.session);
+if (data.session) {
+await resolveUserAccess(data.session);
 } else {
 setAuthMode("signin");
-loginEmailInput.value = email;
-loginNotice.textContent = "Account created. Your profile is pending administrator approval before sign-in access is granted.";
+loginNotice.textContent = "Registration submitted. Confirm your email if prompted, then sign in to check approval status.";
 }
 return;
 }
 
 const { data, error } = await mateoClient.auth.signInWithPassword({ email, password });
 if (error) {
-loginError.textContent = error.message || "Invalid email or password.";
+loginError.textContent = error.message;
 return;
 }
-
 await resolveUserAccess(data.session);
-} catch (err) {
-loginError.textContent = err?.message || "Authentication error occurred.";
 } finally {
 authSubmitBtn.disabled = false;
 }
@@ -6190,37 +6225,47 @@ authSubmitBtn.disabled = false;
 refreshApprovalBtn.addEventListener("click", async () => {
 const { data: { session } } = await mateoClient.auth.getSession();
 if (!session) {
-showLoginView();
+showLoginScreen();
 return;
 }
-authResolveInFlight = false;
+sessionProcessedForUser = null;
 await resolveUserAccess(session);
 });
 
 async function signOutUser() {
 stopCustomerInactivityTimer();
+if (realtimeChannel) {
+mateoClient.removeChannel(realtimeChannel);
+realtimeChannel = null;
+}
+if (supportRealtimeChannel) {
+mateoClient.removeChannel(supportRealtimeChannel);
+supportRealtimeChannel = null;
+}
 sessionProcessedForUser = null;
-authResolveInFlight = false;
+currentUserId = null;
 await mateoClient.auth.signOut();
-showLoginView();
+showLoginScreen();
 }
 
 pendingLogoutBtn.addEventListener("click", signOutUser);
 
-mateoClient.auth.onAuthStateChange(async (event, session) => {
-if (event === "SIGNED_OUT" || !session) {
-showLoginView();
+mateoClient.auth.onAuthStateChange((event, session) => {
+if (event === "SIGNED_OUT") {
+sessionProcessedForUser = null;
+currentUserId = null;
+stopCustomerInactivityTimer();
+showLoginScreen();
 return;
 }
-if (event === "SIGNED_IN" || event === "TOKEN_REFRESHED" || event === "USER_UPDATED") {
-await resolveUserAccess(session);
+if (session) {
+resolveUserAccess(session);
 }
 });
 
-(async function initAuthGate() {
-const { data: { session } } = await mateoClient.auth.getSession();
-await resolveUserAccess(session);
-})();
+mateoClient.auth.getSession().then(({ data: { session } }) => {
+resolveUserAccess(session);
+});
 </script>
 </body>
 </html>
